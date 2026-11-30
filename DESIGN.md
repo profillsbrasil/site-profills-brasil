@@ -102,7 +102,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 ### Neutral
 
 - **Navy Base** (`oklch(0.2084 0.0417 266.3592)` ≈ rgb(15,23,43)): fundo de toda a home (`.tema-navy`), hero, navbar e footer nas rotas que terminam em navy.
-- **Navy Faixa** (`oklch(0.2503 0.0417 266.3592)`, o mesmo tom do Navy Card): faixa elevada atrás dos blocos em que a Profills argumenta ou convida. A grade de blueprint passa por cima dela.
+- **Navy Faixa** (`oklch(0.2503 0.0417 266.3592)`, o mesmo tom do Navy Card): faixa elevada que alterna com o navy base, uma seção sim e uma não. A grade de blueprint passa por cima dela.
 - **Navy Card** (`oklch(0.2503 0.0417 266.3592)`): superfície de card elevada (`--card` sob `.tema-navy`), chips de marca.
 - **Navy Recuo** (`rgba(15,23,42,0.6)` — `bg-slate-900/60`): fundo das placas técnicas, um passo _abaixo_ da superfície onde estão; escurece para `/85` no hover.
 - **Azul Claro de Texto** (`oklch(0.8206 0.0417 262)` ≈ #b6c5e2): todo texto secundário/descritivo sobre navy (`--muted-foreground` sob `.tema-navy`; literal `#b6c5e2` fora dela). Contraste 10:1.
@@ -139,7 +139,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 
 ## Layout
 
-Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia larga), `px-4` nas margens. A home alterna navy base e faixas elevadas delimitadas por réguas tracejadas horizontais. A regra é de conteúdo: catálogo (máquinas, embalagens, produtos) fica em navy base, e argumento ou convite ("Como podemos ajudar", "Monte sua fábrica") fica em faixa. Duas faixas nunca se encostam. A última seção antes do footer nunca é faixa elevada: ela fica em navy base, para o footer continuar a página em vez de começar outra. Hero limitado a `min(100vh, 880px)` para a seção seguinte entrar no fold. Grids: bento 3×2 para máquinas em destaque, 2→4 colunas para embalagens; cards de uma mesma linha têm sempre a mesma altura (`h-full` + mídia `flex-1` + descrições `line-clamp-2 min-h-[2lh]`). Breakpoints especiais do hero: `min-[900px]` (duas colunas) e `max-[1180px]` (placa compacta).
+Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia larga), `px-4` nas margens. A home alterna navy base e faixa elevada em toda seção depois do hero, com régua tracejada na fronteira: GT-3000 em base, "Monte sua fábrica" em faixa, "Como podemos ajudar" em base, máquinas em faixa, embalagens em base, "Praticidade" em faixa e serviços em base. Seção nova entra na alternância. A última seção antes do footer nunca é faixa elevada: ela fica em navy base, para o footer continuar a página em vez de começar outra. Hero limitado a `min(100vh, 880px)` para a seção seguinte entrar no fold. Grids: bento 3×2 para máquinas em destaque, 2→4 colunas para embalagens; cards de uma mesma linha têm sempre a mesma altura (`h-full` + mídia `flex-1` + descrições `line-clamp-2 min-h-[2lh]`). Breakpoints especiais do hero: `min-[900px]` (duas colunas) e `max-[1180px]` (placa compacta).
 
 ## Elevation & Depth
 
@@ -206,16 +206,16 @@ Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo �
 
 ### Chip de Marca
 
-- `bg-muted` + borda tracejada `0.25` (um degrau acima da faixa onde os chips ficam), logo monocromática branca (`brightness-0 invert`) a 65% de opacidade → 100% no hover.
+- `bg-card` + borda tracejada `0.25`, logo monocromática branca (`brightness-0 invert`) a 65% de opacidade → 100% no hover.
 - **Hover automático:** overlay de borda accent + brilho pulsam em sequência (ciclo 18s, 2s para cada uma das 9 marcas, keyframes `marca-*-ativa`), sem bloquear o hover real.
 
-### Tabela de argumentos ("Como podemos ajudar")
+### Argumentos com desenho ("Como podemos ajudar")
 
-Três linhas entre duas réguas tracejadas, de borda a borda da coluna. Cada linha tem rótulo em mono, título branco e uma frase em Azul Claro, e recua para `slate-900/60` no hover. Sem ícone e sem card: substitui os três cards de ícone, que o sistema proíbe.
+À esquerda, o desenho de uma estação de envase (`lib/images/home/estacao-envase.webp`) numa Moldura Blueprint com legenda em mono. À direita, título, texto e os três argumentos em lista, separados por linha tracejada. Cada argumento tem uma marca quadrada de 28 px com o número em mono, e a mesma marca aparece sobre a parte do desenho a que ele se refere: 1 no gabinete fechado, 2 no painel, 3 na saída. Uma marca por vez enche de Azul de Ação (keyframe `argumento-ativo`, 4 s cada), e passar o ponteiro num argumento acende a marca dele no desenho. Sem ícone e sem card: substitui os três cards de ícone, que o sistema proíbe. No celular o texto vem antes do desenho.
 
 ### CTA "Monte sua fábrica" (assinatura)
 
-Em faixa, depois das máquinas em destaque. À esquerda, rótulo em mono, título com uma palavra em Azul de Ação, texto e botão branco. À direita, o desenho isométrico da linha (`lib/images/home/linha-isometrica.webp`, traço branco com cotas ilustrativas) numa Moldura Blueprint com legenda em mono. Embaixo, as quatro etapas do projeto em células separadas por linha tracejada, numeradas porque são uma sequência. Uma etapa por vez recua o fundo e enche a linha do topo em Azul de Ação (keyframes `etapa-fundo` e `etapa-linha`, 3,2 s cada); sob reduced motion elas ficam paradas.
+Em faixa, logo depois da GT-3000. À esquerda, título com uma palavra em Azul de Ação, texto e botão branco. À direita, o desenho isométrico da linha (`lib/images/home/linha-isometrica.webp`, traço branco com cotas ilustrativas) numa Moldura Blueprint com legenda em mono. Embaixo, as quatro etapas do projeto numa placa fechada (`bg-slate-900/60`, borda tracejada nos quatro lados, cantoneiras), em células separadas por linha tracejada e numeradas em mono de `1.35rem`, porque são uma sequência. Uma trilha de 2 px em Azul de Ação enche o pé da placa a cada ciclo (keyframe `hero-track`, o mesmo do carrossel do hero), e a etapa da vez recua o fundo e pinta o número de azul, com entrada e saída suaves (`etapa-fundo`, `etapa-numero`). Sob reduced motion fica tudo parado.
 
 ### Carrosséis de card (bento de máquinas)
 

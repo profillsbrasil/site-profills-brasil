@@ -35,20 +35,18 @@ const HomeContent = () => {
       <div className='mx-auto flex h-full w-full flex-col items-center justify-center overflow-x-hidden'>
         <GridPattern />
         <Gt3000 />
-        <div className='w-full border-t border-dashed border-[rgba(148,178,235,0.22)]'>
-          <CarrosselProdutos />
-        </div>
-        <div className={FAIXA}>
-          <CtaAjudarEmpresa />
-        </div>
-        <MaquinasDestaque />
         <div className={FAIXA}>
           <CtaMonteSuaFabrica />
         </div>
-        <ListaEmbalagens />
-        <div className='w-full border-t border-dashed border-[rgba(148,178,235,0.22)]'>
-          <ServicosPersonalizados />
+        <CtaAjudarEmpresa />
+        <div className={FAIXA}>
+          <MaquinasDestaque />
         </div>
+        <ListaEmbalagens />
+        <div className={FAIXA}>
+          <CarrosselProdutos />
+        </div>
+        <ServicosPersonalizados />
       </div>
     </div>
   );

@@ -23,9 +23,6 @@ export default function CtaMonteSuaFabrica() {
         <div className='grid items-center gap-8 md:grid-cols-[5fr_7fr] md:gap-12'>
           <BlurFade delay={0.1} inView>
             <div className='flex flex-col items-start gap-4'>
-              <span className='text-muted-foreground font-mono text-[0.68rem] tracking-wider uppercase'>
-                Projeto de fábrica
-              </span>
               <h2 className='text-3xl font-extrabold tracking-tight text-balance text-white md:text-4xl md:leading-[1.08]'>
                 Monte sua <span className='text-accent'>fábrica</span>
               </h2>
@@ -67,34 +64,51 @@ export default function CtaMonteSuaFabrica() {
           </BlurFade>
         </div>
 
-        <ol className='mt-10 grid grid-cols-2 border-y border-dashed border-[rgba(148,178,235,0.3)] md:mt-12 md:grid-cols-4'>
-          {ETAPAS.map(({ nome, detalhe }, i) => (
-            <li
-              key={nome}
-              style={{ animationDelay: `${i * SEGUNDOS_POR_ETAPA}s` }}
-              className={cn(
-                'relative animate-[etapa-fundo_12.8s_linear_infinite] border-dashed border-[rgba(148,178,235,0.3)] px-4 py-4 transition-colors duration-300 hover:bg-slate-900/60 motion-reduce:animate-none md:px-5',
-                i % 2 === 1 && 'border-l',
-                i >= 2 && 'border-t md:border-t-0',
-                i > 0 && 'md:border-l'
-              )}>
-              <span
-                aria-hidden
-                style={{ animationDelay: `${i * SEGUNDOS_POR_ETAPA}s` }}
-                className='absolute -top-px left-0 h-px w-full origin-left scale-x-0 animate-[etapa-linha_12.8s_linear_infinite] bg-accent motion-reduce:hidden'
-              />
-              <span className='font-mono text-[0.68rem] tracking-wider text-accent'>
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className='mt-1 text-sm font-semibold text-white md:text-base'>
-                {nome}
-              </h3>
-              <p className='text-muted-foreground text-[0.85rem] leading-normal'>
-                {detalhe}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className='relative mt-10 rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-slate-900/60 md:mt-12'>
+          <span
+            aria-hidden
+            className='absolute -top-px -left-px z-10 size-2 border-t border-l border-accent'
+          />
+          <span
+            aria-hidden
+            className='absolute -right-px -bottom-px z-10 size-2 border-r border-b border-accent'
+          />
+          <ol className='grid grid-cols-2 md:grid-cols-4'>
+            {ETAPAS.map(({ nome, detalhe }, i) => (
+              <li
+                key={nome}
+                className={cn(
+                  'relative border-dashed border-[rgba(148,178,235,0.3)] px-4 py-5 md:px-6 md:py-6',
+                  i % 2 === 1 && 'border-l',
+                  i >= 2 && 'border-t md:border-t-0',
+                  i > 0 && 'md:border-l'
+                )}>
+                <span
+                  aria-hidden
+                  style={{ animationDelay: `${i * SEGUNDOS_POR_ETAPA}s` }}
+                  className='absolute inset-0 animate-[etapa-fundo_12.8s_ease-in-out_infinite] bg-slate-900/70 opacity-0 motion-reduce:hidden'
+                />
+                <span className='relative block'>
+                  <span
+                    style={{ animationDelay: `${i * SEGUNDOS_POR_ETAPA}s` }}
+                    className='block animate-[etapa-numero_12.8s_ease-in-out_infinite] font-mono text-[1.35rem] leading-none font-semibold text-white motion-reduce:animate-none'>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className='mt-3 text-sm font-semibold text-white md:text-base'>
+                    {nome}
+                  </h3>
+                  <p className='text-muted-foreground mt-0.5 text-[0.85rem] leading-normal'>
+                    {detalhe}
+                  </p>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <span
+            aria-hidden
+            className='absolute -bottom-px left-0 hidden h-0.5 w-full origin-left animate-[hero-track_12.8s_linear_infinite] bg-accent motion-reduce:hidden md:block'
+          />
+        </div>
       </div>
     </section>
   );
