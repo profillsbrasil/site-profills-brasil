@@ -1,6 +1,6 @@
 # 0002. Analytics da Indicação: só o código do vendedor, evento customizado e espera pelos scripts
 
-Data: 2026-09-02 · Status: aceito · Spec: `docs/superpowers/specs/2026-09-02-indicacao-vendedor-design.md` (seções 8 e 9) · PRs #33 e #34
+Data: 2026-09-02 · Status: aceito · PRs #33 e #34
 
 ## Contexto
 

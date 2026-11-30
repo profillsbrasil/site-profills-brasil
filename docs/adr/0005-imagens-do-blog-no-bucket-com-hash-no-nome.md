@@ -14,7 +14,7 @@ O admin do blog grava imagens em produção (ADR 0004). O disco do serviço `sit
 4. O nome da imagem é `<nome-saneado>-<10 hex do sha256 do conteúdo>.<extensão pelos bytes>`, e a chave é o caminho sem a barra: `blog/<slug>/<arquivo>`. O mesmo arquivo dá o mesmo caminho, então o PUT é idempotente e não há corrida entre dois envios. Não existe tabela de imagens.
 5. `GET /blog/[slug]/[arquivo]` (`app/(site)/blog/[slug]/[arquivo]/route.ts`) serve a imagem sem consultar o banco. Caminho fora do padrão dá 404 sem tocar no armazém; imagem ausente dá 404 com `max-age=60`; armazém fora dá 503 com `no-store`; a imagem sai com `Content-Type` pela extensão validada, `Content-Length`, `nosniff` e `public, max-age=31536000, immutable`.
 6. O `next/image` otimiza a imagem pela rota sem `images.localPatterns`: no `next start` local, `/_next/image?url=%2Fblog%2F...&w=640&q=75` deu 200 com AVIF de 640 px.
-7. A regra `profills/sem-banco-direto` também barra `@aws-sdk/client-s3` fora de `lib/armazem`, `lib/blog` e dos testes.
+7. A regra `profills/sem-banco-direto` também barra `@aws-sdk/client-s3` fora das pastas que a regra libera (`lib/armazem`, `lib/blog`, `lib/banco`, `lib/admin`, `scripts/`) e dos testes.
 
 ## Alternativas rejeitadas
 

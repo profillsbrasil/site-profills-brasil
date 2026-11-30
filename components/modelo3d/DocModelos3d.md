@@ -1,57 +1,24 @@
-# Otimização de Modelos 3D - Profills Site
+# Modelos 3D das embalagens
 
-## 🚀 Solicitei uma otimizacao do componente
+Como o site mostra um `.glb` e como adicionar um modelo novo.
 
-### Antes da Otimização:
+## Como funciona
 
-- **Vazamento de Memória**: 8 instâncias do mesmo modelo (8 × 1.2MB = 9.6MB)
-- **Carregamento Desnecessário**: Todos os modelos carregavam simultaneamente
-- **Performance Degradada**: Chrome consumindo muito recurso
-- **Cleanup Inadequado**: Estilos e recursos não eram limpos corretamente
-
-### Após a Otimização:
-
-- **Cache Compartilhado**: Modelo carregado apenas uma vez e compartilhado
-- **Lazy Loading Inteligente**: Carregamento apenas quando visível
-- **Cleanup Automático**: Recursos liberados quando não há mais instâncias
-- **Performance Monitoramento**: Logging de performance em desenvolvimento
-
-## 📁 Arquivos Criados
-
-### 1. `hooks/useOptimized3DModel.ts`
-
-Hook principal que gerencia:
-
-- Intersection Observer para lazy loading
-- Cache global de modelos
-- Cleanup automático de recursos
-- Contador de instâncias ativas
-
-### 2. `components/modelo3d/optimizedEmbalagem3d.tsx`
-
-Componente otimizado que substitui o `Embalagem3d` original:
-
-- Usa o hook otimizado
-- Placeholder enquanto carrega
-- Props configuráveis para diferentes modelos
-
-### 3. `components/modelo3d/modelViewer3DManager.tsx`
-
-Provider para gerenciamento avançado:
-
-- Context para configurações globais
-- Pré-carregamento de modelos importantes
-- Monitoramento de performance
-
-## 🔧 Como Usar
-
-### Uso Básico (já implementado):
+O `OptimizedEmbalagem3d` (`components/modelo3d/optimizedEmbalagem3d.tsx`) é o único componente que as rotas usam. Ele recebe uma entrada de `lib/data/embalagens3d.ts`, com `glb`, `cameraOrbit` e `poster`.
 
 ```tsx
-import { OptimizedEmbalagem3d } from '@/components/modelo3d/optimizedEmbalagem3d';
+import dynamic from 'next/dynamic';
+
 import { embalagens3d } from '@/lib/data/embalagens3d';
 
-// `embalagem` e `alt` são obrigatórias
+const OptimizedEmbalagem3d = dynamic(
+  () =>
+    import('@/components/modelo3d/optimizedEmbalagem3d').then((m) => ({
+      default: m.OptimizedEmbalagem3d
+    })),
+  { ssr: false }
+);
+
 <OptimizedEmbalagem3d
   embalagem={embalagens3d.pouch}
   alt='Modelo 3D - Pouch'
@@ -59,133 +26,38 @@ import { embalagens3d } from '@/lib/data/embalagens3d';
 />;
 ```
 
-Cada embalagem é uma entrada de `lib/data/embalagens3d.ts` com `glb`, `cameraOrbit` e `poster`. O poster fica em `lib/images/embalagens3d/` e aparece no card até o modelo carregar. Ele é o primeiro quadro do `.glb` naquela `cameraOrbit`: mudar a órbita ou o modelo pede recapturar o poster.
+`embalagem` e `alt` são obrigatórias. As regras `profills/dynamic-3d-sem-ssr` e `profills/sem-3d-direto` reprovam o import sem `dynamic` e o `<model-viewer>` fora desta pasta.
 
-### Uso Avançado com Provider:
+O hook `components/modelo3d/hooks/useOptimized3DModel.ts` cuida do carregamento:
 
-```tsx
-// No layout principal ou página
-import { ModelViewer3DProvider } from '@/components/modelo3d/modelViewer3DManager';
+- Um `IntersectionObserver` (`threshold` 0,1, `rootMargin` 50px) só importa o `@google/model-viewer` quando o card chega perto da tela.
+- O poster fica no card até o modelo carregar.
+- Sem WebGL, o hook não importa o `@google/model-viewer` e o card fica no poster. A checagem vem antes de montar o `<model-viewer>` porque o `onError` dele não pega a falha de contexto do three.js, que sai como `unhandledRejection` a cada quadro.
+- Cinco segundos depois de a última instância sair da página, o hook limpa o cache.
 
-function App() {
-  return (
-    <ModelViewer3DProvider
-      maxCacheSize={10}
-      preloadImportantModels={['/models/destaque.glb']}>
-      {/* Sua aplicação */}
-    </ModelViewer3DProvider>
-  );
-}
-```
+## Adicionar um modelo
 
-## 📊 Configurações de Performance
+1. Exporte o modelo em `.glb`, abaixo de 2 MB. Use compressão Draco e reduza as texturas se o arquivo passar disso.
+2. Grave o arquivo em `public/embalagens-3d/<nome>.glb`.
+3. Capture o poster. Ele é o primeiro quadro do `.glb` na `cameraOrbit` escolhida. Grave em `lib/images/embalagens3d/<nome>.webp` e rode `node tools/imagens/recomprimir.ts --aplicar lib/images/embalagens3d/<nome>.webp`.
+4. Acrescente a entrada em `lib/data/embalagens3d.ts`, com `glb`, `cameraOrbit` e o import do `poster`.
+5. Rode `bun run test`. O `lib/data/maquinas/integridade.test.ts` reprova a máquina que aponta para um `.glb` fora de `public/`.
 
-### Intersection Observer:
+Mudar a `cameraOrbit` ou o `.glb` de uma entrada pede recapturar o poster. Sem isso, o card pula quando o modelo entra no lugar da imagem.
 
-- **threshold: 0.1** - Carrega quando 10% do elemento está visível
-- **rootMargin: "100px"** - Começa a carregar 100px antes de ficar visível
+## Escolher a câmera
 
-### Cache Management:
+O `cameraOrbit` segue o formato do model-viewer: ângulo horizontal, ângulo vertical e distância. Pontos de partida:
 
-- **Cleanup Delay: 5s** - Aguarda 5 segundos antes de limpar cache
-- **Style Sharing** - Estilos compartilhados entre instâncias
+| Embalagem         | `cameraOrbit`      |
+| ----------------- | ------------------ |
+| Caixa             | `40deg 75deg 105%` |
+| Garrafa ou frasco | `30deg 80deg 110%` |
+| Produto largo     | `50deg 70deg 100%` |
+| Vista lateral     | `90deg 75deg 105%` |
 
-### Loading States:
+## Quando o modelo não aparece
 
-- **Placeholder** - Exibe conteúdo enquanto não está visível
-- **Loading Spinner** - Mostra quando está carregando
-- **Error Handling** - Trata erros de carregamento
-
-## 🎯 Adicionando Novos Modelos
-
-### 1. Preparar o Modelo:
-
-```bash
-# Otimize o arquivo GLB/GLTF (recomendado < 2MB)
-# Coloque em /public/models/
-cp meu-modelo.glb public/models/
-```
-
-### 2. Atualizar a Lista:
-
-```tsx
-// Em listaEmbalagens.tsx
-const listaDeEmbalagens = [
-  {
-    title: 'Novo Produto',
-    description: 'Descrição do produto',
-    modelSrc: '/models/novo-produto.glb', // ✅ Novo modelo
-    cameraOrbit: '40deg 75deg 105%' // ✅ Configurar câmera
-  }
-  // ... outros itens
-];
-```
-
-### 3. Configurar Câmera:
-
-```tsx
-// Exemplos de camera-orbit para diferentes tipos:
-// Caixas/Embalagens: "40deg 75deg 105%"
-// Garrafas/Vertiais: "30deg 80deg 110%"
-// Produtos Largos: "50deg 70deg 100%"
-// Vista Lateral: "90deg 75deg 105%"
-```
-
-## 🔍 Monitoramento
-
-### Development Mode:
-
-```javascript
-// Console logs automáticos:
-// [3D Performance] Carregamento concluído - /models/exemplo.glb (1250ms)
-// [3D Performance] Modelo removido do cache - /models/exemplo.glb
-```
-
-### Performance Tips:
-
-1. **Modelos < 2MB** - Para melhor performance
-2. **Formato GLB** - Mais eficiente que GLTF
-3. **Compressão** - Use Draco compression quando possível
-4. **Texturas Otimizadas** - Reduza resolução se necessário
-
-## 🚨 Migração do Código Antigo
-
-### Substituir:
-
-```tsx
-// ❌ ANTES
-import { Embalagem3d } from '@/components/modelo3d/embalagem3d';
-// ✅ DEPOIS
-import { OptimizedEmbalagem3d } from '@/components/modelo3d/optimizedEmbalagem3d';
-
-<Embalagem3d />;
-
-<OptimizedEmbalagem3d modelSrc='/caixa-teste-3d.glb' />;
-```
-
-### Benefícios Imediatos:
-
-- ✅ Redução de ~90% no uso de memória
-- ✅ Carregamento 3-5x mais rápido
-- ✅ Chrome mais responsivo
-- ✅ Experiência do usuário melhorada
-
-## 🛠️ Troubleshooting
-
-### Modelo não carrega:
-
-1. Verificar se o arquivo existe em `/public/`
-2. Verificar console para erros CORS
-3. Testar com modelo menor primeiro
-
-### Performance ainda lenta:
-
-1. Verificar tamanho do modelo (< 2MB recomendado)
-2. Reduzir número de modelos visíveis simultaneamente
-3. Usar `loading="lazy"` mais agressivamente
-
-### Vazamento de memória:
-
-1. Verificar se está usando `OptimizedEmbalagem3d`
-2. Não misturar com componente antigo `Embalagem3d`
-3. Monitorar no DevTools Memory tab
+1. Confira o caminho do `glb` na entrada. Ele começa em `/embalagens-3d/`.
+2. Abra o console. O hook registra a falha de carregamento com `logger.error`.
+3. Confira se o navegador tem WebGL. Sem aceleração de hardware, o card fica no poster de propósito.

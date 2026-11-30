@@ -108,7 +108,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 - **Azul Claro de Texto** (`oklch(0.8206 0.0417 262)` ≈ #b6c5e2): todo texto secundário/descritivo sobre navy (`--muted-foreground` sob `.tema-navy`; literal `#b6c5e2` fora dela). Contraste 10:1.
 - **Tracejado** (`rgba(148,178,235,0.3)` e sutil `0.22`): a cor de toda linha tracejada — bordas de placa, réguas, separadores de seção.
 - **Branco** (#ffffff): títulos e nomes sobre navy; fundo do botão sólido.
-- **Tinta Clara** (`oklch(0.2138 0.0019 286.2347)`): foreground das páginas internas claras (catálogo, formulários), que permanecem em light mode.
+- **Tinta Clara** (`oklch(0.2138 0.0019 286.2347)`): foreground das páginas internas claras (Clientes, Projetos, Sobre), que permanecem em light mode.
 
 ### Named Rules
 
@@ -207,7 +207,7 @@ Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo �
 ### Chip de Marca
 
 - `bg-card` + borda tracejada `0.25`, logo monocromática branca (`brightness-0 invert`) a 65% de opacidade → 100% no hover.
-- **Hover automático:** overlay de borda accent + brilho pulsam em sequência (ciclo 16s, ~2s por chip, keyframes `marca-*-ativa`), sem bloquear o hover real.
+- **Hover automático:** overlay de borda accent + brilho pulsam em sequência (ciclo 18s, 2s para cada uma das 9 marcas, keyframes `marca-*-ativa`), sem bloquear o hover real.
 
 ### CTA "Monte sua fábrica" (assinatura)
 

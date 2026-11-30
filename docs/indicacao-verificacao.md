@@ -1,11 +1,11 @@
 # Indicação de vendedor: como verificar e onde ler os dados
 
-Guia operacional da Indicação (`?ref=CODIGO`) e do seu analytics. Design em `docs/superpowers/specs/2026-09-02-indicacao-vendedor-design.md`, decisões em `docs/adr/0001` e `docs/adr/0002`, glossário em `GLOSSARY.md`.
+Guia operacional da Indicação (`?ref=CODIGO`) e do seu analytics. Decisões em `docs/adr/0001` e `docs/adr/0002`, glossário em `GLOSSARY.md`.
 
 ## O que acontece quando alguém abre um link de vendedor
 
 1. `proxy.ts` lê `?ref`, consulta o CRM com a chave do servidor, grava o cookie `profills_indicacao` (JWT assinado, 30 dias) e responde 302 para a mesma URL sem `?ref`.
-2. O browser lê o cookie na hidratação; o card Vendas/Peças do rodapé, o link do hero e os dois botões "Falar com um especialista" das fichas de máquina passam a usar o e-mail e o WhatsApp do vendedor. Suporte, Compras, JSON-LD e a landing do sorteio não mudam.
+2. O browser lê o cookie na hidratação; o setor Vendas e peças do rodapé, o link do hero e os dois botões "Falar com um especialista" das fichas de máquina e do fim de cada post do blog passam a usar o e-mail e o WhatsApp do vendedor. Suporte, Compras, JSON-LD e a landing do sorteio não mudam.
 3. Uma vez por aba, sai `indicacao_chegada` (GA4) e `IndicacaoChegada` (Meta) com `codigo_vendedor`.
 4. Em qualquer um dos cinco formulários, o handler revalida o código no CRM, manda o e-mail só ao vendedor (com "Indicado por") e devolve `indicacao: { codigo } | null`; o browser dispara `indicacao_lead`/`IndicacaoLead` com `codigo_vendedor` e `formulario` (`nenhum` quando não há indicação).
 
@@ -55,5 +55,5 @@ Gerenciador de Eventos → pixel `1567963658356669`. A aba "Testar eventos" most
 ## Pendências
 
 - Conferir `IndicacaoChegada` e `IndicacaoLead` no Gerenciador de Eventos do Meta.
-- Decidir se o HTML estático deve trazer o contato padrão antes da hidratação (hoje sai sem `href`, decisão 9 da spec, contestada em revisão).
+- Decidir se o HTML estático deve trazer o contato padrão antes da hidratação (hoje sai sem `href` para todo visitante, ADR 0001, contestado em revisão).
 - Rate limit para `?ref` fica no CRM ou num proxy na frente da Railway, se um dia preocupar.

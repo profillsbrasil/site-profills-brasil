@@ -1,6 +1,6 @@
 # Site Profills Brasil
 
-Site institucional que apresenta as máquinas da Profills e converte visitantes em leads para o time comercial. Este glossário fixa os termos do domínio; decisões de implementação ficam em `docs/superpowers/specs/`.
+Site institucional que apresenta as máquinas da Profills e converte visitantes em leads para o time comercial. Este glossário fixa os termos do domínio; decisões de implementação ficam em `docs/adr/`.
 
 ## Language
 
@@ -27,7 +27,7 @@ Visitante cuja Indicação está ativa; vê os Contatos comerciais do Vendedor e
 ### Contatos
 
 **Contato comercial**:
-Telefone, WhatsApp ou e-mail do site cujo destino é vender ao cliente: botões "Falar com um especialista", card Vendas/Peças do rodapé e destinatário dos formulários.
+Telefone, WhatsApp ou e-mail do site cujo destino é vender ao cliente: botões "Falar com um especialista", setor Vendas e peças do rodapé e destinatário dos formulários.
 _Avoid_: contato de vendas, contato do consultor
 
 **Contato padrão**:
