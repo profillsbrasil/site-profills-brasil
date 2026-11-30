@@ -33,7 +33,7 @@ components/
 ├── magicui/              ← efeitos visuais Magic UI (registry @magicui no components.json)
 ├── blocks/               ← blocos compostos reutilizáveis (scrollHint, progress-indicator…)
 ├── blog/                 ← ConteudoPost: o renderizador único dos blocos do post, na leitura pública e na prévia do admin
-├── layout/               ← navegacao.ts (fonte única dos itens das navbars; navbar.paridade.test.tsx trava desktop e mobile nela), navbarDesktop (placa flutuante, estado em placa.ts), navbarMobile (barra de abas no pé e folhas do vaul; abas em abasCelular.ts, estado em estadoCelular.ts), linkDaArvore, footer, gridPatternBg(Mobile), socialLinks
+├── layout/               ← navegacao.ts (fonte única dos itens das navbars; navbar.paridade.test.tsx trava desktop e mobile nela), navbarDesktop (placa flutuante, estado em placa.ts), navbarMobile (barra de abas no pé e folhas do vaul; abas em abasCelular.ts, estado em estadoCelular.ts), linkDaArvore, footer (em trilhos, navy ou claro pelo fim da página, em temaDoPe.ts; cores nas variáveis `--rodape-*` e a cruz azul no utilitário `marca-registro` do globals.css), gridPatternBg(Mobile), socialLinks
 └── modelo3d/             ← domínio 3D: caixaHome3d, embalagem3d, WebGLFallback, hooks/
 
 lib/
@@ -148,6 +148,7 @@ Contexto único: `GLOSSARY.md` e `docs/adr/` na raiz. Ver `docs/agents/domain.md
 - Imagens do blog: vivem no bucket da Railway (S3 privado, sem URL pública) e saem por `GET /blog/<slug>/<arquivo>`, nunca de `public/blog/`. O nome leva o hash do conteúdo, então reenviar o mesmo arquivo devolve o mesmo caminho e o cache é `immutable`. Sem `AWS_*` o `bun dev` grava em `.dados/armazem`; fora do dev, sem elas, o upload devolve o erro de configuração e a rota responde 503. `AWS_S3_URL_STYLE` aceita `virtual-hosted` (padrão) ou `path`. O `next/image` otimiza a imagem pela rota sem `localPatterns`. Apagar um rascunho apaga também as imagens da pasta dele que nenhum outro post usa; o resto dos órfãos fica no bucket e aparece como "Sem uso" na tela Imagens do admin (ADR 0005).
 - `text-animate` existe em `ui/` e `magicui/` — verificar qual variante a rota vizinha já usa antes de importar.
 - Tema é light-mode único com seções dark (`bg-secondary`) — não há toggle dark/light.
+- Rota nova em `app/(site)` entra em `TEMA_POR_ROTA` (o teste reprova a que faltar). Se o fim da página tiver cor diferente do topo, entra também em `temaDoPe.ts`, senão o footer sai no tema errado.
 - Conteúdo do site é em pt-BR.
 - Eventos de Indicação só saem de `lib/analytics/`; nomes e parâmetros são contrato com o admin do GA4 (dimensões `codigo_vendedor`, `formulario`). O PageView do Pixel e o `page_view` do GA continuam em `components/layout/metaPixel.tsx` e no `GoogleAnalytics` do root layout.
 - Verificar analytics em produção exige navegador comum: browser automatizado (`HeadlessChrome`) é descartado pelo Pixel antes de sair pela rede e cai na exclusão automática de bots do GA4 (o hit sai com 204 e não aparece no relatório); o Brave do dono bloqueia o `gtag.js` mesmo com Shields desligado. Detalhes em `docs/indicacao-verificacao.md`.

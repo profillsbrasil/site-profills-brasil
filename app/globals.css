@@ -375,6 +375,40 @@ input[type='number']::-webkit-outer-spin-button {
   --logo-recorte-simbolo: inset(13.33% 85.35% 19.56% 2.44%);
 }
 
+/* Marca de registro: a cruz azul de 11 px onde duas linhas tracejadas se cruzam. Posicionar com -top-1.5 e -left-1.5 (ou -right-1.5) no elemento que tem a linha. */
+@utility marca-registro {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 1px 100% no-repeat;
+}
+
+/* Footer. O data-tema sai de temaDoPe(pathname): a cor do fim da página, que em Download e Serviços difere do topo. */
+.rodape {
+  --rodape-fundo: oklch(0.2084 0.0417 266.3592);
+  --rodape-titulo: oklch(1 0 0);
+  --rodape-texto: #b6c5e2;
+  --rodape-texto-2: rgb(182 197 226 / 0.7);
+  --rodape-tracejado: rgba(148, 178, 235, 0.3);
+  --rodape-tracejado-sutil: rgba(148, 178, 235, 0.22);
+  --rodape-grade: rgb(148 163 184 / 0.1);
+  --rodape-zap: #25d366;
+}
+
+.rodape[data-tema='claro'] {
+  --rodape-fundo: oklch(1 0 0);
+  --rodape-titulo: oklch(0.2084 0.0417 266.3592);
+  --rodape-texto: oklch(0.45 0.035 266);
+  --rodape-texto-2: oklch(0.5 0.03 266);
+  --rodape-tracejado: rgba(15, 23, 43, 0.3);
+  --rodape-tracejado-sutil: rgba(15, 23, 43, 0.16);
+  --rodape-grade: rgba(15, 23, 43, 0.06);
+  --rodape-zap: #128c4a;
+}
+
 /* Sem transição até a hidratação: quem chega já rolado vê a placa compacta sem encolher (useCompacta). */
 .placa-navbar[data-sem-transicao] * {
   transition: none;

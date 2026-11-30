@@ -64,6 +64,13 @@ components:
     backgroundColor: '{colors.navy-card}'
     rounded: '{rounded.xs}'
     padding: '12px'
+  botao-icone:
+    textColor: '#25d366'
+    rounded: '{rounded.xs}'
+    size: '44px'
+  marca-registro:
+    backgroundColor: '{colors.azul-acao}'
+    size: '11px'
 ---
 
 # Design System: Profills Brasil
@@ -94,7 +101,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 
 ### Neutral
 
-- **Navy Base** (`oklch(0.2084 0.0417 266.3592)` ≈ rgb(15,23,43)): fundo de toda a home (`.tema-navy`), hero, navbar e footer (`--secondary`).
+- **Navy Base** (`oklch(0.2084 0.0417 266.3592)` ≈ rgb(15,23,43)): fundo de toda a home (`.tema-navy`), hero, navbar e footer nas rotas que terminam em navy.
 - **Navy Faixa** (`oklch(0.2380 0.0430 266)`): faixas elevadas que criam o ritmo claro↔escuro entre seções.
 - **Navy Card** (`oklch(0.2503 0.0417 266.3592)`): superfície de card elevada (`--card` sob `.tema-navy`), chips de marca.
 - **Navy Recuo** (`rgba(15,23,42,0.6)` — `bg-slate-900/60`): fundo das placas técnicas, um passo _abaixo_ da superfície onde estão; escurece para `/85` no hover.
@@ -105,7 +112,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 
 ### Named Rules
 
-**A Regra da Cor Explícita.** Dentro de `.tema-navy`, use os tokens semânticos (`text-muted-foreground`, `bg-card`, `border-border`). Fora dela — hero e footer, que vivem em `bg-secondary` — os tokens resolvem para o tema claro: use cores literais (`#b6c5e2`, `rgba(148,178,235,·)`), como o hero faz. A navbar desktop é a exceção: as cores dela são variáveis `--placa-*` do `globals.css`, trocadas pelo `data-tema` que `temaDoTopo` dá a cada rota (navy ou claro).
+**A Regra da Cor Explícita.** Dentro de `.tema-navy`, use os tokens semânticos (`text-muted-foreground`, `bg-card`, `border-border`). Fora dela — no hero, que vive em `bg-secondary` — os tokens resolvem para o tema claro: use cores literais (`#b6c5e2`, `rgba(148,178,235,·)`). A navbar desktop e o footer são a exceção: as cores deles são variáveis do `globals.css` (`--placa-*` e `--rodape-*`), trocadas por um `data-tema` de navy ou claro. A navbar lê a cor do topo da página em `temaDoTopo`; o footer lê a cor do fim em `temaDoPe`, que só difere do topo em Download e Serviços.
 
 **A Regra do Accent Raro.** O Azul de Ação nunca vira fundo de seção nem cor de texto corrido. Ele pontua: um botão, uma borda acesa, uma palavra no título.
 
@@ -132,7 +139,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 
 ## Layout
 
-Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia larga), `px-4` nas margens. A home alterna navy base e faixas elevadas delimitadas por réguas tracejadas horizontais — o ritmo é claro↔escuro por tom, não por espaçamento extra. Hero limitado a `min(100vh, 880px)` para a seção seguinte entrar no fold. Grids: bento 3×2 para máquinas em destaque, 2→4 colunas para embalagens; cards de uma mesma linha têm sempre a mesma altura (`h-full` + mídia `flex-1` + descrições `line-clamp-2 min-h-[2lh]`). Breakpoints especiais do hero: `min-[900px]` (duas colunas) e `max-[1180px]` (placa compacta).
+Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia larga), `px-4` nas margens. A home alterna navy base e faixas elevadas delimitadas por réguas tracejadas horizontais — o ritmo é claro↔escuro por tom, não por espaçamento extra. A última seção antes do footer nunca é faixa elevada: ela fica em navy base, para o footer continuar a página em vez de começar outra. Hero limitado a `min(100vh, 880px)` para a seção seguinte entrar no fold. Grids: bento 3×2 para máquinas em destaque, 2→4 colunas para embalagens; cards de uma mesma linha têm sempre a mesma altura (`h-full` + mídia `flex-1` + descrições `line-clamp-2 min-h-[2lh]`). Breakpoints especiais do hero: `min-[900px]` (duas colunas) e `max-[1180px]` (placa compacta).
 
 ## Elevation & Depth
 
@@ -144,7 +151,13 @@ Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia l
 
 ## Shapes
 
-Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo — cards, botões, chips, molduras, imagens. Bordas de 1px; a _textura_ da borda carrega significado: **tracejada** = fronteira em repouso, **sólida em Azul de Ação** = estado ativo/hover. Cantoneiras de cota (spans de 8×8px com borda accent em cantos opostos) assinam as molduras de mídia. A marca "+" em mono decora o canto das placas técnicas como marca de registro de prancheta.
+Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo — cards, botões, chips, molduras, imagens. Bordas de 1px; a _textura_ da borda carrega significado: **tracejada** = fronteira em repouso, **sólida em Azul de Ação** = estado ativo/hover. Cantoneiras de cota (spans de 8×8px com borda accent em cantos opostos) assinam as molduras de mídia. A marca "+" em mono decora o canto das placas técnicas como marca de registro de prancheta. Onde duas linhas tracejadas se cruzam, a marca é a cruz azul de 11 px do utilitário `marca-registro`.
+
+### Named Rules
+
+**A Regra da Linha Inteira.** Linha divisória vai de borda a borda do que ela divide (tela, trilho ou quadro) ou não existe. Linha recuada dentro de uma superfície é proibida.
+
+**A Regra do Azul com Função.** Sobre linhas, o Azul de Ação só aparece em três lugares: cantoneira de quadro, ponta de cota e cruzamento de linhas. Nunca como enfeite solto.
 
 ## Components
 
@@ -153,14 +166,37 @@ Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo �
 - **Superfície:** `bg-slate-900/60`, borda tracejada `rgba(148,178,235,0.3)`, `rounded-xs`, "+" mono no canto superior direito.
 - **Hover:** borda tracejada → **sólida** Azul de Ação; fundo escurece para `/85`. Transição `transition-colors duration-300`.
 - **Conteúdo:** chip de ícone `bg-accent/10` com ícone accent + título branco; descrição em Azul Claro.
-- Usada em: cards de "Como podemos ajudar", marquee GT-3000, contatos do footer, texto de Serviços Personalizados.
+- Usada em: cards de "Como podemos ajudar", marquee GT-3000.
 
 ### Moldura Blueprint (produto clicável com mídia)
 
 - **Quadro:** mídia (foto/carrossel/3D) direto sobre o navy, borda tracejada + cantoneiras accent em cantos opostos; hover clareia a borda para `rgba(148,178,235,0.55)`.
 - **Rodapé:** única superfície (`bg-slate-900/60`, borda tracejada sutil sem topo), nome branco + descrição Azul Claro + specs com ícones accent.
 - **Uniformidade:** card `flex h-full flex-col`, quadro `flex-1`, descrição `line-clamp-2 min-h-[2lh]`.
-- Usada em: bento de Máquinas em Destaque, grid de Nossas Embalagens, foto de Serviços Personalizados.
+- Usada em: bento de Máquinas em Destaque, grid de Nossas Embalagens.
+
+### Card de Processo (Serviços em inox)
+
+- **Estrutura:** foto 4:3 no topo, separada por linha tracejada de borda a borda do card; embaixo, nome branco com seta e uma frase em Azul Claro. Cantoneiras accent em cantos opostos.
+- **Hover:** borda tracejada → sólida accent, fundo `slate-900/60` → `/85`, seta desliza 4px e vira accent.
+- **Cabeçalho da seção:** título à esquerda com uma palavra em Azul de Ação, descrição curta embaixo e botão branco sólido alinhado à direita, na base do título.
+- **Grade:** 4 colunas a partir de 1024 px, 2 colunas abaixo, onde a frase some e fica só o nome.
+- Usado em: Serviços Personalizados da home (`servicosPersonalizados.tsx`), um card por processo.
+
+### Trilhos
+
+- **O que são:** duas linhas tracejadas verticais nas bordas da coluna de conteúdo (`max-w-6xl`), com a grade da página passando por trás. Substituem o quadro fechado quando o bloco precisa continuar a página.
+- **Faixas:** dentro dos trilhos, cada faixa é separada por linha tracejada de trilho a trilho. Células lado a lado são separadas por linha vertical da altura da faixa.
+- **Marca de registro:** todo cruzamento de linha horizontal com trilho ou divisória recebe a cruz azul (`marca-registro`, posicionada com `-top-1.5` e `-left-1.5` ou `-right-1.5`). Abaixo de 1024 px as células empilham e as marcas somem.
+- **Fim aberto:** os trilhos terminam na última faixa. O que vem depois (texto legal) fica solto sob uma linha tracejada, sem fechar a caixa.
+- Usado em: footer. Combina com a Moldura Blueprint: a moldura fecha um objeto, os trilhos conduzem a página.
+
+### Botão de Ícone
+
+- Quadrado de 44 px, borda tracejada, ícone de 20 px na cor do serviço (WhatsApp em `#25d366` sobre navy e `#128c4a` sobre claro), sem rótulo visível e com `aria-label` completo.
+- **Hover e foco:** fundo Azul de Ação cheio, borda sólida, ícone branco.
+- Fica na direita da célula, centrado na altura do bloco de texto, com pelo menos 16 px de folga do texto.
+- Usado em: WhatsApp de cada setor no footer.
 
 ### Botões
 
@@ -183,7 +219,7 @@ Sem setas visíveis: cada card alterna máquina↔embalagem sozinho, em interval
 
 ### Navigation & Footer
 
-Navbar desktop (de 1024 px para cima): a placa flutuante, solta 12 px do topo na coluna de 1216 px, em Navy Card com borda tracejada e duas cantoneiras. Rolando 24 px, ela baixa de 64 para 48 px, vira vidro e o logo recolhe ao símbolo; volta ao tamanho cheio só a 4 px do topo. Com o ponteiro sobre a placa ou um menu aberto, ela não muda de tamanho: a mudança entra quando o ponteiro sai e o menu fecha. Os menus abrem uma gaveta única da largura da placa, e "Monte a sua" fica sempre visível à direita como dois botões brancos. Abaixo de 1024 px, navy em toda rota, inclusive nas claras: barra de abas de 64 px no pé (Início, Máquinas, Montar, Blog e Menu), com Montar no quadrado azul de 50 px no centro, e faixa de 48 px com o logo no topo, que some ao rolar 12 px para baixo e volta ao rolar 12 px para cima. Máquinas, Montar e Menu abrem folhas que sobem por trás da barra; a barra segue tocável e troca a folha. Os itens das duas vêm de `components/layout/navegacao.ts`. Footer sobre Navy Base em todas as páginas: fronteira superior tracejada (sem fades de gradiente), contatos em placas técnicas, sociais em chips tracejados, divisores tracejados.
+Navbar desktop (de 1024 px para cima): a placa flutuante, solta 12 px do topo na coluna de 1216 px, em Navy Card com borda tracejada e duas cantoneiras. Rolando 24 px, ela baixa de 64 para 48 px, vira vidro e o logo recolhe ao símbolo; volta ao tamanho cheio só a 4 px do topo. Com o ponteiro sobre a placa ou um menu aberto, ela não muda de tamanho: a mudança entra quando o ponteiro sai e o menu fecha. Os menus abrem uma gaveta única da largura da placa, e "Monte a sua" fica sempre visível à direita como dois botões brancos. Abaixo de 1024 px, navy em toda rota, inclusive nas claras: barra de abas de 64 px no pé (Início, Máquinas, Montar, Blog e Menu), com Montar no quadrado azul de 50 px no centro, e faixa de 48 px com o logo no topo, que some ao rolar 12 px para baixo e volta ao rolar 12 px para cima. Máquinas, Montar e Menu abrem folhas que sobem por trás da barra; a barra segue tocável e troca a folha. Os itens das duas vêm de `components/layout/navegacao.ts`. Footer em trilhos, sem quadro, na mesma coluna de 1152 px das seções. Primeira faixa: logo, navegação (Máquinas, Serviços, Clientes, Blog, Sobre) e ícones sociais de 20 px sem caixa. Segunda faixa: três setores iguais (Vendas e peças, Suporte técnico, Compras), cada um com nome, e-mail em mono e um Botão de Ícone de WhatsApp. Abaixo dos trilhos, sob uma linha tracejada, o texto legal aberto: ©, CNPJ que copia ao clicar, Política de Privacidade e o logo da Pro-Fills Cartons. O footer tem dois temas, navy e claro, e segue a cor do fim da página (`temaDoPe`): no claro o fundo é branco, o tracejado é navy a 30%, o logo é o colorido e o da Cartons é o de letras navy (`public/profills-cartons-escuro.png`). O contato de Vendas vem de `useContatoComercial()`, porque a Indicação troca o e-mail e o WhatsApp.
 
 ## Do's and Don'ts
 
@@ -194,6 +230,10 @@ Navbar desktop (de 1024 px para cima): a placa flutuante, solta 12 px do topo na
 - **Do** dar fallback estático a toda animação (`useReducedMotion` em JS, `motion-reduce:` em CSS).
 - **Do** importar imagens estaticamente (`lib/images/`) e logos de fornecedor com fundo transparente (tratamento `brightness-0 invert` exige).
 - **Do** medir uniformidade de cards por linha ao criar grids novos (padrão `flex-1` + `min-h-[2lh]`).
+- **Do** alinhar título de seção à esquerda, com uma palavra em Azul de Ação, e pôr a ação à direita na mesma linha.
+- **Do** usar trilhos com marca de registro quando o bloco precisa continuar a página, e moldura com cantoneiras quando ele é um objeto fechado.
+- **Do** dar a itens irmãos (setores, processos) a mesma largura e a mesma estrutura; hierarquia entre eles vem de ordem, não de tamanho.
+- **Do** alinhar footer e seções na mesma coluna (`max-w-6xl`).
 
 ### Don't:
 
@@ -202,4 +242,9 @@ Navbar desktop (de 1024 px para cima): a placa flutuante, solta 12 px do topo na
 - **Don't** usar texto branco translúcido (`text-white/60`, `secondary-foreground/50`) para hierarquia — o secundário é o Azul Claro `#b6c5e2`.
 - **Don't** usar gradientes de fade como transição entre seções — fronteira aqui é linha, não névoa.
 - **Don't** arredondar além de `rounded-xs` (2px); `rounded-lg`/`full` quebram a estética de prancheta.
+- **Don't** centralizar título, texto e botão de uma seção em coluna — é o padrão de template que esta linguagem substituiu.
+- **Don't** fechar o footer ou a última seção numa caixa, nem pôr faixa elevada logo acima do footer: o fim da página vira um card avulso.
+- **Don't** repetir ícone em quadradinho `bg-accent/10` + título + duas linhas em três cards iguais.
+- **Don't** pôr um botão maior que os irmãos dentro de uma grade de células iguais: ele empurra as outras e quebra o alinhamento.
+- **Don't** recuar linha divisória dentro de card, quadro ou seção (A Regra da Linha Inteira).
 - **Don't** declarar `leading-*` antes de `text-[...]` arbitrário dentro de `cn()` (A Regra do Leading Depois).

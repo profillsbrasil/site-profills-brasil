@@ -63,12 +63,11 @@ describe('lucide social icon regression', () => {
     expect(youTube.querySelector('svg')).not.toHaveAttribute('stroke-width');
   });
 
-  it('renders larger social icons in the footer', () => {
+  it('renders the social icons at text scale in the footer', () => {
     render(createElement(Footer));
 
     expect(screen.getByLabelText('Instagram').querySelector('svg')).toHaveClass(
-      'size-8',
-      'md:size-10'
+      'size-5'
     );
   });
 
