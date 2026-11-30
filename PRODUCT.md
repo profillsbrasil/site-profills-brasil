@@ -16,12 +16,12 @@ Donos de fábricas e indústrias de todos os portes (pequenas, médias e grandes
 ### Aesthetic Direction
 
 - **Tom visual:** Industrial premium — limpo, tecnológico, com presença forte. Não minimalista demais, mas sem excesso decorativo
-- **Tema:** Home em navy blueprint ("A Prancheta Industrial" — ver DESIGN.md) com navbar/footer navy em todo o site; páginas internas (catálogo, formulários) em light mode
+- **Tema:** Home em navy blueprint ("A Prancheta Industrial" — ver DESIGN.md) com navbar e footer que seguem a cor da página (navy ou claro); páginas internas claras (Clientes, Sobre, Projetos) em light mode
 - **Anti-referências:** Nada que pareça amador, genérico ou artesanal. Evitar estética "template gratuito"
 - **Paleta base:**
   - **Primary/Foreground:** Dark navy (~oklch 0.21 0.002 286) — textos e elementos principais
   - **Accent:** Azul vibrante (~oklch 0.62 0.19 260) — CTAs, destaques, ícones
-  - **Secondary:** Azul escuro profundo (~oklch 0.21 0.04 266) — navbar, footer, hero sections
+  - **Secondary:** Azul escuro profundo (~oklch 0.21 0.04 266) — hero, navbar e footer nas páginas navy
   - **Superfícies escuras:** Slate-800/900 para seções de contraste
   - **Detalhes contextuais:** Cyan, emerald, orange para diferenciação funcional (vendas, suporte, compras)
   - **Background claro:** Branco com variações sutis de stone/neutral
@@ -37,6 +37,6 @@ Donos de fábricas e indústrias de todos os portes (pequenas, médias e grandes
 
 3. **Modernidade com propósito** — Animações, 3D e efeitos visuais existem para demonstrar capacidade tecnológica, não como decoração. Cada interação sofisticada deve servir ao entendimento do produto ou reforçar o posicionamento de inovação.
 
-4. **Consistência robusta** — Design system coeso usando tokens CSS, componentes shadcn/ui e padrões repetíveis. Seções escuras (slate-900 com grid pattern) para hero/navbar/footer, seções claras para conteúdo. Accent azul como fio condutor.
+4. **Consistência robusta** — Design system coeso usando tokens CSS, componentes shadcn/ui e padrões repetíveis. Seções escuras (navy com grid pattern) para hero e home, seções claras para conteúdo; navbar e footer trocam de tema com a página. Accent azul como fio condutor.
 
 5. **Performance primeiro** — O público acessa de contextos variados (escritório, fábrica, celular). Otimizar carregamento, lazy loading de modelos 3D e vídeos, responsividade real — não apenas "funciona no mobile", mas "funciona bem no mobile".

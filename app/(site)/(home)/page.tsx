@@ -41,7 +41,7 @@ const HomeContent = () => {
           <CarrosselProdutos />
         </div>
         <ListaEmbalagens />
-        <div className='w-full border-y border-dashed border-[rgba(148,178,235,0.22)] bg-[oklch(0.2380_0.0430_266)]'>
+        <div className='w-full border-t border-dashed border-[rgba(148,178,235,0.22)]'>
           <ServicosPersonalizados />
         </div>
       </div>

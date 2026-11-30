@@ -14,6 +14,10 @@ vi.mock('./gridPatternBg', () => ({ GridPattern: () => null }));
 
 vi.mock('next/image', () => ({ default: 'img' }));
 
+const rota = vi.hoisted(() => ({ atual: '/' }));
+
+vi.mock('next/navigation', () => ({ usePathname: () => rota.atual }));
+
 function jwtFalso(payload: IndicacaoPayload) {
   const b64 = (s: string) => Buffer.from(s, 'utf8').toString('base64url');
 
@@ -21,6 +25,7 @@ function jwtFalso(payload: IndicacaoPayload) {
 }
 
 afterEach(() => {
+  rota.atual = '/';
   document.cookie = 'profills_indicacao=; max-age=0; path=/';
 });
 
@@ -78,6 +83,19 @@ describe('Footer', () => {
     ).toContain('wa.me');
     expect(html).toContain('mailto:suporte@profillsdobrasil.com.br');
     expect(html).toContain('mailto:compras@profillsdobrasil.com.br');
+  });
+
+  it.each([
+    ['/', 'navy'],
+    ['/maquinas', 'navy'],
+    ['/sobre', 'claro'],
+    ['/download', 'claro'],
+    ['/servicos-personalizados', 'claro'],
+    ['/projetos/profills-erp', 'claro']
+  ])('em %s o footer sai no tema %s', (pathname, tema) => {
+    rota.atual = pathname;
+    renderFooter();
+    expect(screen.getByRole('contentinfo')).toHaveAttribute('data-tema', tema);
   });
 
   it('leva ao blog', () => {
