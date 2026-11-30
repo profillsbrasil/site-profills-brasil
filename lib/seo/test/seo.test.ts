@@ -3,6 +3,10 @@ import sitemap from '@/app/sitemap';
 import { listarPublicados } from '@/lib/blog/leitura';
 import type { ResumoPublicado } from '@/lib/blog/tipos';
 import { maquinasCatalogo } from '@/lib/data/maquinas';
+import {
+  familiasEmbalagem,
+  maquinasDaFamilia
+} from '@/lib/data/maquinas/familias';
 import { montarLlmsTxt } from '@/lib/seo/llms';
 import {
   descricaoDaMeta,
@@ -226,6 +230,45 @@ describe('texto das máquinas', () => {
   it('não publica nota interna do cadastro', () => {
     for (const maquina of maquinasCatalogo) {
       expect(JSON.stringify(maquina)).not.toMatch(/cadastrar como|citado na/);
+    }
+  });
+});
+
+describe('famílias por embalagem', () => {
+  it('toda família tem duas máquinas ou mais e slug único', () => {
+    const slugs = familiasEmbalagem.map((familia) => familia.slug);
+
+    expect(new Set(slugs).size).toBe(slugs.length);
+
+    for (const familia of familiasEmbalagem) {
+      expect(maquinasDaFamilia(familia).length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('nenhum slug de família colide com slug de máquina', () => {
+    for (const familia of familiasEmbalagem) {
+      expect(
+        maquinasCatalogo.some((maquina) => maquina.slug === familia.slug)
+      ).toBe(false);
+    }
+  });
+
+  it('título e descrição cabem nos limites do buscador', () => {
+    for (const familia of familiasEmbalagem) {
+      expect(familia.seo.titulo.length).toBeLessThanOrEqual(60);
+      expect(familia.seo.descricao.length).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('entram no sitemap e no llms.txt', async () => {
+    const urls = await urlsDoSitemap();
+    const texto = montarLlmsTxt();
+
+    for (const familia of familiasEmbalagem) {
+      const url = `${SITE_URL}/maquinas/embalagem/${familia.slug}`;
+
+      expect(urls).toContain(url);
+      expect(texto).toContain(`(${url})`);
     }
   });
 });

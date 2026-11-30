@@ -3,6 +3,7 @@ import { unstable_rethrow } from 'next/navigation';
 
 import { listarPublicados } from '@/lib/blog/leitura';
 import { maquinasCatalogo } from '@/lib/data/maquinas';
+import { familiasEmbalagem } from '@/lib/data/maquinas/familias';
 import { SITE_URL } from '@/lib/seo/site';
 import { logger } from '@/lib/utils/logger';
 
@@ -55,6 +56,9 @@ async function postsDoBlog() {
 export default async function sitemap() {
   const mapa: MetadataRoute.Sitemap = [
     ...rotasEstaticas.map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...familiasEmbalagem.map((familia) => ({
+      url: `${SITE_URL}/maquinas/embalagem/${familia.slug}`
+    })),
     ...maquinasCatalogo.map((maquina) => ({
       url: `${SITE_URL}/maquinas/${maquina.slug}`
     })),

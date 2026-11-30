@@ -71,6 +71,7 @@ app/(site)/blog/[slug]/[arquivo]/route.ts ← serve as imagens do blog do armaz�
 lib/analytics/            ← eventos de GA4 e Meta (só código do vendedor, nunca dado pessoal)
 lib/seo/                  ← site.ts (URL, nome, CNPJ e razão social, fonte única do rodapé e do JSON-LD), metadata.ts (metadataDaPagina, limite de 60 no título e 160 na descrição), schemas.ts (JSON-LD), llms.ts (texto de /llms.txt) e indexnow.ts (aviso ao Bing quando um post é publicado ou despublicado)
 components/seo/           ← JsonLd e SchemaDaPagina (WebPage + trilha de uma página institucional)
+app/(site)/maquinas/embalagem/[tipo]/ ← página por tipo de embalagem (sachê, pouch, frasco…); as famílias e os textos vivem em lib/data/maquinas/familias.ts, e só entra tipo com duas máquinas ou mais
 app/llms.txt/route.ts     ← índice do site para assistentes de IA, estático, gerado do registry das máquinas
 app/indexnow.txt/route.ts ← devolve a `INDEXNOW_KEY` (pública por protocolo); 404 sem ela
 ```

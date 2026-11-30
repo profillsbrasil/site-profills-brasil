@@ -151,11 +151,14 @@ export function breadcrumbSchema(itens: { nome: string; path: string }[]) {
 }
 
 /** Lista do catálogo — ajuda o Google a entender o índice de máquinas. */
-export function catalogoSchema(maquinas: MaquinaCatalogo[]) {
+export function catalogoSchema(
+  maquinas: MaquinaCatalogo[],
+  nome = 'Catálogo de máquinas Profills'
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Catálogo de máquinas Profills',
+    name: nome,
     numberOfItems: maquinas.length,
     itemListElement: maquinas.map((maquina, indice) => ({
       '@type': 'ListItem',
