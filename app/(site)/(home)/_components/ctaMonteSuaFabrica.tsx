@@ -2,63 +2,110 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { BlurFade } from '@/components/ui/blur-fade';
-import { Button } from '@/components/ui/button';
-import { TextAnimate } from '@/components/ui/text-animate';
-import CollabBro from '@/lib/images/extras/Collab-bro.png';
+import etapaConsultoria from '@/lib/images/home/etapa-consultoria.webp';
+import etapaFabricacao from '@/lib/images/home/etapa-fabricacao.webp';
+import etapaInstalacao from '@/lib/images/home/etapa-instalacao.webp';
+import etapaProjeto from '@/lib/images/home/etapa-projeto.webp';
+import linhaIsometrica from '@/lib/images/home/linha-isometrica.webp';
+import { cn } from '@/lib/utils';
 
 import { ArrowRight } from 'lucide-react';
 
+const ETAPAS = [
+  {
+    nome: 'Consultoria técnica',
+    detalhe: 'especializada',
+    desenho: etapaConsultoria
+  },
+  {
+    nome: 'Projeto personalizado',
+    detalhe: 'para sua necessidade',
+    desenho: etapaProjeto
+  },
+  {
+    nome: 'Fabricação',
+    detalhe: 'de máquinas sob medida',
+    desenho: etapaFabricacao
+  },
+  {
+    nome: 'Instalação',
+    detalhe: 'e treinamento completo',
+    desenho: etapaInstalacao
+  }
+];
+
 export default function CtaMonteSuaFabrica() {
   return (
-    <div className='mx-auto w-full max-w-6xl px-4 py-10'>
-      <BlurFade delay={0.1} inView className='w-full'>
-        <div className='flex flex-col items-center gap-8 md:flex-row md:gap-10'>
-          <div className='w-3/5 max-w-[360px] flex-none md:w-2/5 md:self-center'>
-            <Image
-              src={CollabBro}
-              alt='Monte sua fábrica'
-              sizes='(max-width: 768px) 60vw, 360px'
-              className='h-auto w-full animate-[hero-flutua_6s_ease-in-out_infinite] motion-reduce:animate-none'
-            />
+    <section className='relative z-10 w-full px-4'>
+      <BlurFade delay={0.1} inView className='mx-auto max-w-6xl'>
+        <div className='relative rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-slate-900/60'>
+          <span
+            aria-hidden
+            className='absolute -top-px -left-px z-10 size-2 border-t border-l border-accent'
+          />
+          <span
+            aria-hidden
+            className='absolute -right-px -bottom-px z-10 size-2 border-r border-b border-accent'
+          />
+
+          <div className='grid md:grid-cols-[5fr_6fr]'>
+            <div className='flex flex-col items-start justify-center gap-3.5 p-6 md:p-7'>
+              <h2 className='text-3xl font-extrabold tracking-tight text-balance text-white md:text-4xl md:leading-[1.08]'>
+                Monte sua <span className='text-accent'>fábrica</span>
+              </h2>
+              <p className='text-muted-foreground max-w-[44ch] text-sm leading-relaxed md:text-base'>
+                Planeje sua linha de produção do zero: da escolha das máquinas
+                ao layout fabril. Nossa equipe projeta junto com você.
+              </p>
+              <Link
+                href='/montar-fabrica'
+                className='group mt-1 inline-flex w-full items-center justify-center gap-2.5 rounded-xs bg-white px-5 py-3 text-[0.95rem] font-semibold whitespace-nowrap text-slate-900 transition-colors hover:bg-[#e6ecf7] focus-visible:ring-1 focus-visible:ring-accent focus-visible:outline-none md:w-auto'>
+                Começar meu projeto
+                <ArrowRight className='size-4.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none' />
+              </Link>
+            </div>
+            <div className='h-44 border-t border-dashed border-[rgba(148,178,235,0.3)] px-6 py-4 md:h-60 md:border-t-0 md:border-l md:px-7 md:py-5'>
+              <Image
+                src={linhaIsometrica}
+                alt=''
+                sizes='(max-width: 768px) 100vw, 560px'
+                className='size-full object-contain'
+              />
+            </div>
           </div>
 
-          <div className='relative flex w-full flex-1 flex-col justify-center gap-4 rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-slate-900/60 p-8 transition-colors duration-300 hover:border-solid hover:border-accent hover:bg-slate-900/85 md:p-10'>
-            <span
-              aria-hidden
-              className='absolute -top-px -left-px z-10 h-2 w-2 border-t border-l border-accent'
-            />
-            <span
-              aria-hidden
-              className='absolute -right-px -bottom-px z-10 h-2 w-2 border-r border-b border-accent'
-            />
-            <TextAnimate
-              animation='blurInUp'
-              by='word'
-              as='h2'
-              once
-              startOnView
-              className='text-2xl font-extrabold tracking-wider text-white uppercase md:text-3xl'>
-              Monte sua fábrica
-            </TextAnimate>
-            <p className='text-muted-foreground max-w-[48ch] text-sm leading-relaxed md:text-base'>
-              Planeje sua linha de produção do zero: da escolha das máquinas ao
-              layout fabril. Nossa equipe projeta junto com você.
-            </p>
-            <Link
-              href='/montar-fabrica'
-              className='z-10 mt-1 w-full cursor-pointer md:w-fit md:self-end'>
-              <Button
-                size='lg'
-                className='group border-border hover:border-accent/30 z-10 w-full rounded-xs border !bg-white font-semibold !text-slate-900 shadow-md transition-all duration-300 hover:scale-[1.02] md:w-auto'>
-                <span className='text-sm md:text-base'>
-                  Começar meu projeto
-                </span>
-                <ArrowRight className='group-hover:text-accent ml-2 h-5 w-5 text-slate-900 transition-transform duration-300 group-hover:translate-x-1 md:h-6 md:w-6' />
-              </Button>
-            </Link>
-          </div>
+          <ol className='grid grid-cols-2 border-t border-dashed border-[rgba(148,178,235,0.3)] md:grid-cols-4'>
+            {ETAPAS.map(({ nome, detalhe, desenho }, i) => (
+              <li
+                key={nome}
+                className={cn(
+                  'grid items-start gap-2 border-dashed border-[rgba(148,178,235,0.3)] p-4 md:grid-cols-[5.25rem_1fr] md:items-center md:gap-3.5 md:px-[1.1rem]',
+                  i % 2 === 1 && 'border-l',
+                  i >= 2 && 'border-t md:border-t-0',
+                  i > 0 && 'md:border-l'
+                )}>
+                <Image
+                  src={desenho}
+                  alt=''
+                  sizes='84px'
+                  className='size-[4.5rem] object-contain md:size-[5.25rem]'
+                />
+                <div>
+                  <span className='block font-mono text-[0.95rem] leading-none font-semibold text-accent'>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className='mt-1.5 text-sm font-semibold text-white md:text-base md:leading-snug'>
+                    {nome}
+                  </h3>
+                  <p className='text-muted-foreground text-[0.85rem] leading-normal'>
+                    {detalhe}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </BlurFade>
-    </div>
+    </section>
   );
 }

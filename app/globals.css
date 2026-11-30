@@ -277,6 +277,19 @@ input[type='number']::-webkit-outer-spin-button {
   }
 }
 
+/* Balões de "Como podemos ajudar": cada argumento ocupa 1/3 do ciclo. */
+@keyframes argumento-ativo {
+  0%,
+  35%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  30% {
+    opacity: 1;
+  }
+}
+
 @keyframes marca-logo-ativa {
   0%,
   11.1%,

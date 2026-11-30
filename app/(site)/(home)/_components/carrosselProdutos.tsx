@@ -10,7 +10,6 @@ import {
   CarouselItem
 } from '@/components/carouselHome';
 import { BlurFade } from '@/components/ui/blur-fade';
-import { TextAnimate } from '@/components/ui/text-animate';
 import caixaTintaDerramando from '@/lib/images/carousel/caixa-tinta-derramando.jpg';
 import caixaCha from '@/lib/images/carousel/cha.jpg';
 import caixaCloro from '@/lib/images/carousel/cloro-piscina.jpg';
@@ -71,25 +70,24 @@ const produtos = [
   }
 ];
 
+function Cabecalho() {
+  return (
+    <div>
+      <h2 className='text-2xl font-extrabold tracking-tight text-balance text-white md:text-4xl md:leading-[1.1]'>
+        Praticidade no <span className='text-accent'>dia a dia</span>
+      </h2>
+      <p className='text-muted-foreground mt-2.5 max-w-[52ch] text-sm md:text-base'>
+        Diversos produtos já aproveitam as vantagens das embalagens Gable-Top
+      </p>
+    </div>
+  );
+}
+
 export default function carrosselProdutos() {
   return (
     <>
-      <div className='z-10 mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-5 md:hidden'>
-        <div className='flex flex-col gap-2'>
-          <TextAnimate
-            animation='blurInUp'
-            by='word'
-            as='h2'
-            once
-            startOnView
-            className='text-2xl font-bold mb-2'>
-            Praticidade no dia a dia
-          </TextAnimate>
-          <p className='text-muted-foreground text-sm'>
-            Diversos produtos já aproveitam as vantagens das embalagens
-            Gable-Top
-          </p>
-        </div>
+      <div className='z-10 mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-12 md:hidden'>
+        <Cabecalho />
         <div className='grid grid-cols-2 gap-3'>
           {produtos.slice(0, 4).map((produto, i) => (
             <BlurFade key={produto.id} delay={0.1 + i * 0.1} inView>
@@ -109,37 +107,35 @@ export default function carrosselProdutos() {
         </Link>
       </div>
 
-      <div className='z-10 mx-auto hidden h-1/2 w-full max-w-6xl flex-col justify-center gap-5 px-4 py-5 md:flex'>
-        <div className='flex flex-col gap-2'>
-          <TextAnimate
-            animation='blurInUp'
-            by='word'
-            as='h2'
-            once
-            startOnView
-            className='text-3xl font-bold mb-2'>
-            Praticidade no dia a dia
-          </TextAnimate>
-          <p className='text-muted-foreground text-base'>
-            Diversos produtos já aproveitam as vantagens das embalagens
-            Gable-Top
-          </p>
+      <div className='z-10 hidden w-full px-4 py-16 md:block'>
+        <div className='mx-auto flex w-full max-w-6xl flex-col justify-center gap-7'>
+          <Cabecalho />
+          <div className='relative rounded-xs border border-dashed border-[rgba(148,178,235,0.3)]'>
+            <span
+              aria-hidden
+              className='absolute -top-px -left-px z-10 size-2 border-t border-l border-accent'
+            />
+            <span
+              aria-hidden
+              className='absolute -right-px -bottom-px z-10 size-2 border-r border-b border-accent'
+            />
+            <Carousel plugins={[Autoplay({ delay: 5000 })]}>
+              <AnimatedContainer delay={0.3}>
+                <CarouselContent className='h-full'>
+                  {produtos.map((produto) => (
+                    <CarouselItem key={produto.id}>
+                      <Image
+                        src={produto.imageProduct}
+                        alt={produto.name}
+                        className='h-full w-full rounded-xs object-contain'
+                      />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </AnimatedContainer>
+            </Carousel>
+          </div>
         </div>
-        <Carousel plugins={[Autoplay({ delay: 5000 })]}>
-          <AnimatedContainer delay={0.3}>
-            <CarouselContent className='h-full w-full'>
-              {produtos.map((produto) => (
-                <CarouselItem key={produto.id}>
-                  <Image
-                    src={produto.imageProduct}
-                    alt={produto.name}
-                    className='h-full w-full rounded-xs object-contain'
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </AnimatedContainer>
-        </Carousel>
       </div>
     </>
   );
