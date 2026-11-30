@@ -84,11 +84,6 @@ export const linhaProducaoCompletaEnvase: MaquinaCatalogo = {
       {
         rotulo: 'Energia, ar e utilidades',
         valor: 'Dimensionados no projeto executivo'
-      },
-      {
-        rotulo: 'Observação',
-        valor:
-          'Não há ficha técnica única no catálogo; cadastrar como solução de engenharia, não como máquina padronizada'
       }
     ]
   }

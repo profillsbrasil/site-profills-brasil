@@ -80,7 +80,7 @@ describe('lucide social icon regression', () => {
     const cnpjButton = screen.getByRole('button', { name: /copiar cnpj/i });
     fireEvent.click(cnpjButton);
 
-    expect(writeTextMock).toHaveBeenCalledWith('02.202.294/0001-60');
+    expect(writeTextMock).toHaveBeenCalledWith('22.198.308/0001-26');
     expect(await screen.findByText('CNPJ copiado')).toBeInTheDocument();
   });
 });

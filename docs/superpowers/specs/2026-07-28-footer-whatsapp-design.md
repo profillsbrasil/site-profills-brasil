@@ -22,11 +22,11 @@ Redesigns foram apresentados e descartados pelo usuário.
 - Números por setor em constantes no topo do arquivo (padrão já usado em
   `app/(standalone)/sorteio-fispal-2026/page.tsx`).
 
-| Setor | Número | Mensagem pré-preenchida |
-| --- | --- | --- |
-| Vendas/Peças | **A CONFIRMAR** | Olá! Vim pelo site da Profills e quero falar com Vendas/Peças. |
-| Suporte e Assistência Técnica | **A CONFIRMAR** | Olá! Vim pelo site da Profills e preciso de suporte técnico. |
-| Compras (Fornecedores) | **A CONFIRMAR** | Olá! Vim pelo site da Profills e quero falar com Compras. |
+| Setor                         | Número          | Mensagem pré-preenchida                                        |
+| ----------------------------- | --------------- | -------------------------------------------------------------- |
+| Vendas/Peças                  | **A CONFIRMAR** | Olá! Vim pelo site da Profills e quero falar com Vendas/Peças. |
+| Suporte e Assistência Técnica | **A CONFIRMAR** | Olá! Vim pelo site da Profills e preciso de suporte técnico.   |
+| Compras (Fornecedores)        | **A CONFIRMAR** | Olá! Vim pelo site da Profills e quero falar com Compras.      |
 
 ### 2. Fade do grid no topo (1 linha)
 
@@ -44,6 +44,7 @@ verificar antes de apontar). `target='_blank' rel='noopener noreferrer'`.
 ### 4. Acessibilidade dos links de WhatsApp
 
 Três links com texto idêntico são ambíguos pra leitor de tela:
+
 - `aria-label='Conversar no WhatsApp com <setor>'` em cada um;
 - `target='_blank' rel='noopener noreferrer'` (wa.me é externo).
 

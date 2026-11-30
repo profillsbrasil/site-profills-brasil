@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useOptimized3DModel } from '@/components/modelo3d/hooks/useOptimized3DModel';
+
 import { WebGLFallback } from '@/components/modelo3d/WebGLFallback';
+import { useOptimized3DModel } from '@/components/modelo3d/hooks/useOptimized3DModel';
 
 interface CaixaHome3dProps {
   modelSrc?: string;
@@ -27,7 +28,7 @@ export function CaixaHome3d({
   placeholder,
   isMobile = false,
   posterSrc,
-  blurDataURL,
+  blurDataURL
 }: CaixaHome3dProps) {
   const {
     containerRef,
@@ -94,34 +95,36 @@ export function CaixaHome3d({
             '--poster-color': 'transparent',
             opacity: isLoaded && isVisible ? 1 : 0,
             pointerEvents: isVisible ? 'auto' : 'none',
-            transition: 'opacity 200ms',
+            transition: 'opacity 200ms'
           }}
           className={isVisible && !isMobile ? 'hover:scale-[1.02]' : ''}>
           {/* @ts-expect-error Tag fechamento do model-viewer não tem tipos nativos para React */}
         </model-viewer>
       )}
 
-      {!posterSrc && webglSupported !== false && (!shouldRender || !isLoaded) && (
-        <div
-          className='flex w-full items-center justify-center'
-          style={{ height: isMobile ? '320px' : '100%' }}>
-          {placeholder || (
-            <div
-              data-testid='caixa-home-3d-placeholder'
-              className='flex min-h-[220px] w-full max-w-sm flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-6 py-8 text-center shadow-[0_20px_80px_rgba(15,23,42,0.35)] backdrop-blur-sm'>
-              <div className='relative flex h-14 w-14 items-center justify-center rounded-full border border-accent/30 bg-accent/10'>
-                <div className='h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent' />
+      {!posterSrc &&
+        webglSupported !== false &&
+        (!shouldRender || !isLoaded) && (
+          <div
+            className='flex w-full items-center justify-center'
+            style={{ height: isMobile ? '320px' : '100%' }}>
+            {placeholder || (
+              <div
+                data-testid='caixa-home-3d-placeholder'
+                className='flex min-h-[220px] w-full max-w-sm flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-6 py-8 text-center shadow-[0_20px_80px_rgba(15,23,42,0.35)] backdrop-blur-sm'>
+                <div className='relative flex h-14 w-14 items-center justify-center rounded-full border border-accent/30 bg-accent/10'>
+                  <div className='h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent' />
+                </div>
+                <span className='mt-4 text-sm font-semibold tracking-wide text-white'>
+                  Carregando modelo 3D...
+                </span>
+                <span className='mt-2 text-xs leading-relaxed text-white/60'>
+                  Preparando a visualização interativa da embalagem.
+                </span>
               </div>
-              <span className='mt-4 text-sm font-semibold tracking-wide text-white'>
-                Carregando modelo 3D...
-              </span>
-              <span className='mt-2 text-xs leading-relaxed text-white/60'>
-                Preparando a visualização interativa da embalagem.
-              </span>
-            </div>
-          )}
-        </div>
-      )}
+            )}
+          </div>
+        )}
       {!posterSrc && webglSupported === false && (
         <WebGLFallback variant='dark' />
       )}

@@ -2,8 +2,10 @@ import { type PostPublicado, assuntos } from '@/lib/blog/tipos';
 import type { MaquinaCatalogo } from '@/lib/data/maquinas';
 
 import {
+  CNPJ,
   EMAIL_COMERCIAL,
   OG_IMAGE,
+  RAZAO_SOCIAL,
   REDES_SOCIAIS,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -21,15 +23,28 @@ export function organizacaoSchema() {
     '@type': 'Organization',
     '@id': ORGANIZACAO_ID,
     name: SITE_NAME,
+    legalName: RAZAO_SOCIAL,
+    alternateName: ['Profills', 'Profills do Brasil'],
+    taxID: CNPJ,
     url: SITE_URL,
     logo: urlAbsoluta('/logo.png'),
     description: SITE_DESCRIPTION,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Curitiba',
-      addressRegion: 'PR',
-      addressCountry: 'BR'
-    },
+    address: [
+      {
+        '@type': 'PostalAddress',
+        addressLocality: 'Curitiba',
+        addressRegion: 'PR',
+        addressCountry: 'BR'
+      },
+      {
+        '@type': 'PostalAddress',
+        streetAddress: 'Avenida São Paulo, 454, Jardim São Lucas',
+        postalCode: '18767-024',
+        addressLocality: 'Cerqueira César',
+        addressRegion: 'SP',
+        addressCountry: 'BR'
+      }
+    ],
     areaServed: { '@type': 'Country', name: 'Brasil' },
     contactPoint: [
       {
@@ -91,6 +106,33 @@ export function maquinaSchema(maquina: MaquinaCatalogo) {
       '@type': 'Product',
       name: produto
     }))
+  };
+}
+
+/** Página institucional, ligada ao site e à organização pelos `@id`. */
+export function paginaSchema({
+  titulo,
+  descricao,
+  path,
+  tipo = 'WebPage'
+}: {
+  titulo: string;
+  descricao: string;
+  path: string;
+  tipo?: 'WebPage' | 'CollectionPage' | 'Blog';
+}) {
+  const url = urlAbsoluta(path);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': tipo,
+    '@id': `${url}#pagina`,
+    url,
+    name: titulo,
+    description: descricao,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': ORGANIZACAO_ID }
   };
 }
 

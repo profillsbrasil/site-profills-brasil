@@ -16,15 +16,15 @@ Falta um ponto pra apresentar o vínculo com a empresa parceira. A solução pre
 
 ## Decisões de design
 
-| Aspecto | Decisão | Justificativa |
-|---|---|---|
-| **Posição** | Entre os cards de contato (2) e o bloco "Conecte-se conosco" (3) | Funciona como ponte entre conteúdo de relacionamento (contatos) e comunidade (social). Não empurra o conteúdo principal pra baixo. |
-| **Tratamento visual** | Divisor central: logo centralizado com duas linhas finas em gradiente nos lados | Cria uma divisória elegante e dá destaque ao logo sem competir com a hierarquia existente. |
-| **Tamanho do logo** | `h-8` mobile / `h-10` desktop (~32–40px), `w-auto` | Escala média — não compete com o logo Profills principal no topo (`h-12`/`h-16`) e não some como detalhe. |
-| **Label** | "Conheça também" acima do logo, uppercase, tracking 0.2em, cor `secondary-foreground/45` | Discreto e consistente com a tipografia secundária do footer. |
-| **Link** | `href="#"` (destino ainda não definido) | Aprovado pelo usuário. Trocar quando o site da parceira existir. |
-| **Hover** | `group-hover:brightness-110` no logo + `group-hover:text-accent` no label | Sutil, consistente com os hovers existentes do footer (cards e ícones de social usam o mesmo accent). |
-| **Animação de entrada** | `BlurFade delay={0.4}` | Encaixa no ritmo: cards de contato vão de 0.2 a 0.4, social é 0.5. |
+| Aspecto                 | Decisão                                                                                  | Justificativa                                                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Posição**             | Entre os cards de contato (2) e o bloco "Conecte-se conosco" (3)                         | Funciona como ponte entre conteúdo de relacionamento (contatos) e comunidade (social). Não empurra o conteúdo principal pra baixo. |
+| **Tratamento visual**   | Divisor central: logo centralizado com duas linhas finas em gradiente nos lados          | Cria uma divisória elegante e dá destaque ao logo sem competir com a hierarquia existente.                                         |
+| **Tamanho do logo**     | `h-8` mobile / `h-10` desktop (~32–40px), `w-auto`                                       | Escala média — não compete com o logo Profills principal no topo (`h-12`/`h-16`) e não some como detalhe.                          |
+| **Label**               | "Conheça também" acima do logo, uppercase, tracking 0.2em, cor `secondary-foreground/45` | Discreto e consistente com a tipografia secundária do footer.                                                                      |
+| **Link**                | `href="#"` (destino ainda não definido)                                                  | Aprovado pelo usuário. Trocar quando o site da parceira existir.                                                                   |
+| **Hover**               | `group-hover:brightness-110` no logo + `group-hover:text-accent` no label                | Sutil, consistente com os hovers existentes do footer (cards e ícones de social usam o mesmo accent).                              |
+| **Animação de entrada** | `BlurFade delay={0.4}`                                                                   | Encaixa no ritmo: cards de contato vão de 0.2 a 0.4, social é 0.5.                                                                 |
 
 ## Implementação
 

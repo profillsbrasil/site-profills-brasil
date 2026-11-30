@@ -9,6 +9,32 @@ const CARD_SOCIAL = {
   alt: 'Profills Brasil: máquinas envasadoras e embaladoras industriais'
 };
 
+const LIMITE_TITULO = 60;
+
+const LIMITE_DESCRICAO = 160;
+
+/**
+ * Título da aba. O template do layout acrescenta a marca; quando a soma passa
+ * de 60 caracteres, o título sai sozinho para o buscador não cortar.
+ */
+export function tituloDaAba(titulo: string) {
+  const comMarca = `${titulo} | ${SITE_NAME}`;
+
+  return comMarca.length > LIMITE_TITULO ? { absolute: titulo } : titulo;
+}
+
+/** Descrição para a meta tag, cortada na última palavra que cabe em 160. */
+export function descricaoDaMeta(descricao: string) {
+  const texto = descricao.trim();
+
+  if (texto.length <= LIMITE_DESCRICAO) return texto;
+
+  const corte = texto.slice(0, LIMITE_DESCRICAO - 1);
+  const ultimoEspaco = corte.lastIndexOf(' ');
+
+  return `${corte.slice(0, ultimoEspaco).replace(/[,;:.]$/, '')}…`;
+}
+
 /**
  * Metadata de uma página do site. Declarar `openGraph` num segmento filho
  * substitui o objeto inteiro herdado do layout: imagem, siteName e locale
@@ -27,7 +53,7 @@ export function metadataDaPagina({
   const tituloComMarca = `${titulo} | ${SITE_NAME}`;
 
   const metadata: Metadata = {
-    title: titulo,
+    title: tituloDaAba(titulo),
     description: descricao,
     alternates: { canonical: path },
     openGraph: {

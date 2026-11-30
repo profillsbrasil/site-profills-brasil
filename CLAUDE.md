@@ -69,6 +69,9 @@ scripts/banco-migrar.mjs  ← pre-deploy da Railway (`node scripts/banco-migrar.
 .dados/                   ← fora do Git: o PGlite (.dados/pglite) e as imagens (.dados/armazem) do bun dev
 app/(site)/blog/[slug]/[arquivo]/route.ts ← serve as imagens do blog do armazém, sem banco, com cache imutável
 lib/analytics/            ← eventos de GA4 e Meta (só código do vendedor, nunca dado pessoal)
+lib/seo/                  ← site.ts (URL, nome, CNPJ e razão social, fonte única do rodapé e do JSON-LD), metadata.ts (metadataDaPagina, limite de 60 no título e 160 na descrição), schemas.ts (JSON-LD) e llms.ts (texto de /llms.txt)
+components/seo/           ← JsonLd e SchemaDaPagina (WebPage + trilha de uma página institucional)
+app/llms.txt/route.ts     ← índice do site para assistentes de IA, estático, gerado do registry das máquinas
 ```
 
 ## Onde colocar cada coisa
@@ -146,4 +149,5 @@ Contexto único: `GLOSSARY.md` e `docs/adr/` na raiz. Ver `docs/agents/domain.md
 - Conteúdo do site é em pt-BR.
 - Eventos de Indicação só saem de `lib/analytics/`; nomes e parâmetros são contrato com o admin do GA4 (dimensões `codigo_vendedor`, `formulario`). O PageView do Pixel e o `page_view` do GA continuam em `components/layout/metaPixel.tsx` e no `GoogleAnalytics` do root layout.
 - Verificar analytics em produção exige navegador comum: browser automatizado (`HeadlessChrome`) é descartado pelo Pixel antes de sair pela rede e cai na exclusão automática de bots do GA4 (o hit sai com 204 e não aparece no relatório); o Brave do dono bloqueia o `gtag.js` mesmo com Shields desligado. Detalhes em `docs/indicacao-verificacao.md`.
+- Robô de busca e assistente de IA leem o HTML servido, sem JavaScript: número animado sai do servidor com o valor final (`NumberTicker`), resposta de FAQ em accordion usa `forceMount`, e dado que a página promete (capacidade, nome de cliente) precisa existir em texto, não só em `alt` ou JSON-LD. Imagem com legenda ou título ao lado fica com `alt=''` de propósito (teste em `components/blog/conteudo-post.test.tsx`).
 - Contato comercial (telefone, WhatsApp, e-mail de vendas) nunca é hardcoded: vem de `useContatoComercial()` no client ou de `CONTATO_PADRAO` no servidor, porque a Indicação (`?ref=`) troca esses valores por visitante. Suporte, Compras e JSON-LD usam sempre `CONTATO_PADRAO`.

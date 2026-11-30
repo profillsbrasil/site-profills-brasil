@@ -11,11 +11,13 @@ export const SITE_URL = (
 export const SITE_NAME = 'Profills Brasil';
 
 export const SITE_DESCRIPTION =
-  'Fabricante de máquinas envasadoras e embaladoras para líquidos, pastosos, pós e sólidos. Projetamos a linha inteira, do sachê ao fim de linha, e montamos a planta da sua fábrica.';
+  'Fabricante de envasadoras e embaladoras para líquidos, pastosos, pós e sólidos. Projetamos a linha inteira, do sachê ao fim de linha, e a planta da fábrica.';
 
 export const SITE_LOCALE = 'pt_BR';
 
-export const CNPJ = '02.202.294/0001-60';
+export const CNPJ = '22.198.308/0001-26';
+
+export const RAZAO_SOCIAL = 'Profills Brasil Indústria e Fabricação Ltda';
 
 export const TELEFONE_VENDAS = `+${CONTATO_PADRAO.vendas.telefone}`;
 
@@ -25,7 +27,8 @@ export const REDES_SOCIAIS = [
   'https://www.facebook.com/profillsbrasil/',
   'https://www.instagram.com/profillsdobrasil/',
   'https://www.linkedin.com/company/profillsdobrasil/',
-  'https://www.youtube.com/channel/UCQhaNOzqbkYnZlknSd79zEw'
+  'https://www.youtube.com/channel/UCQhaNOzqbkYnZlknSd79zEw',
+  'https://www.mfrural.com.br/profills'
 ];
 
 /** Monta URL absoluta a partir de um path do site. */

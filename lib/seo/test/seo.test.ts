@@ -3,7 +3,12 @@ import sitemap from '@/app/sitemap';
 import { listarPublicados } from '@/lib/blog/leitura';
 import type { ResumoPublicado } from '@/lib/blog/tipos';
 import { maquinasCatalogo } from '@/lib/data/maquinas';
-import { metadataDaPagina } from '@/lib/seo/metadata';
+import { montarLlmsTxt } from '@/lib/seo/llms';
+import {
+  descricaoDaMeta,
+  metadataDaPagina,
+  tituloDaAba
+} from '@/lib/seo/metadata';
 import {
   breadcrumbSchema,
   catalogoSchema,
@@ -12,7 +17,7 @@ import {
   organizacaoSchema,
   websiteSchema
 } from '@/lib/seo/schemas';
-import { SITE_URL } from '@/lib/seo/site';
+import { CNPJ, RAZAO_SOCIAL, SITE_DESCRIPTION, SITE_URL } from '@/lib/seo/site';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -122,12 +127,6 @@ describe('metadataDaPagina', () => {
 });
 
 describe('JSON-LD', () => {
-  it('não declara identidade jurídica que o repo não sustenta', () => {
-    const org = organizacaoSchema();
-    expect(org).not.toHaveProperty('legalName');
-    expect(org).not.toHaveProperty('taxID');
-  });
-
   it('liga o WebSite à Organization pelo mesmo @id', () => {
     expect(websiteSchema().publisher).toEqual({
       '@id': organizacaoSchema()['@id']
@@ -164,5 +163,69 @@ describe('JSON-LD', () => {
     ]);
 
     expect(faq.mainEntity[0].acceptedAnswer.text).toBe('Sim. No local.');
+  });
+});
+
+describe('limites de título e descrição', () => {
+  it('mantém o template da marca enquanto cabe em 60 caracteres', () => {
+    expect(tituloDaAba('Sobre a Profills')).toBe('Sobre a Profills');
+  });
+
+  it('solta o título sozinho quando a marca estouraria 60 caracteres', () => {
+    const longo = 'Envasadora de sachês 3 soldas para pós e sólidos TC3SC';
+
+    expect(tituloDaAba(longo)).toEqual({ absolute: longo });
+  });
+
+  it('corta a descrição na última palavra que cabe em 160', () => {
+    const curta = descricaoDaMeta('palavra '.repeat(40));
+
+    expect(curta.length).toBeLessThanOrEqual(160);
+    expect(curta.endsWith('palavra…')).toBe(true);
+  });
+
+  it('nenhuma máquina passa de 160 caracteres na descrição', () => {
+    for (const maquina of maquinasCatalogo) {
+      expect(maquina.seo.descricao.length).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('a descrição do site cabe em 160 caracteres', () => {
+    expect(SITE_DESCRIPTION.length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe('identidade da empresa', () => {
+  it('declara no JSON-LD a razão social e o CNPJ da política de privacidade', () => {
+    const org = organizacaoSchema();
+
+    expect(org.taxID).toBe('22.198.308/0001-26');
+    expect(org.taxID).toBe(CNPJ);
+    expect(org.legalName).toBe(RAZAO_SOCIAL);
+  });
+});
+
+describe('llms.txt', () => {
+  const texto = montarLlmsTxt();
+
+  it('abre com o título e o resumo no formato llmstxt.org', () => {
+    const [titulo, , resumo] = texto.split('\n');
+
+    expect(titulo).toBe('# Profills Brasil');
+    expect(resumo.startsWith('> ')).toBe(true);
+  });
+
+  it('lista todas as máquinas com URL absoluta', () => {
+    for (const maquina of maquinasCatalogo) {
+      expect(texto).toContain(`(${SITE_URL}/maquinas/${maquina.slug})`);
+    }
+  });
+});
+
+describe('texto das máquinas', () => {
+  it('não publica nota interna do cadastro', () => {
+    for (const maquina of maquinasCatalogo) {
+      expect(JSON.stringify(maquina)).not.toMatch(/cadastrar como|citado na/);
+    }
   });
 });

@@ -68,11 +68,11 @@ Novo arquivo (ex.: `components/modelo3d/hooks/webglSupport.ts`).
 
 `CaixaHome3d` e `OptimizedEmbalagem3d` passam a tratar:
 
-| Estado            | Condição                              | Render                          |
-|-------------------|---------------------------------------|---------------------------------|
-| Carregando        | `webglSupported !== false && !isLoaded`| spinner / placeholder atual     |
-| Carregado         | `isLoaded`                            | `<model-viewer>`                |
-| **Indisponível**  | `webglSupported === false`            | placeholder de fallback novo    |
+| Estado           | Condição                                | Render                       |
+| ---------------- | --------------------------------------- | ---------------------------- |
+| Carregando       | `webglSupported !== false && !isLoaded` | spinner / placeholder atual  |
+| Carregado        | `isLoaded`                              | `<model-viewer>`             |
+| **Indisponível** | `webglSupported === false`              | placeholder de fallback novo |
 
 - O `<model-viewer>` só renderiza com `webglSupported === true`.
 - Novo placeholder de fallback (componente compartilhado, ex.:

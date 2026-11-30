@@ -22,7 +22,6 @@ export const envasadoraGableTopGt: MaquinaCatalogo = {
   descritivo:
     'A Linha GT foi desenvolvida para o envase em embalagens cartonadas gable top. O equipamento utiliza dosagem volumétrica, esterilização por lâmpada germicida ultravioleta e sistema de solda por barra quente, ar quente e pressão. Compatível com volumes de 250 a 2.000 ml, atende operações que buscam diferenciação de embalagem, boa área de comunicação da marca e processo controlado por CLP e IHM touchscreen.',
   recursos: [
-    'Modelo GT-3000 citado na linha completa do catálogo',
     'Datação por inkjet ou hot stamping',
     'Esterilização por lâmpada germicida UV',
     'Solda por barra quente, ar quente e pressão',

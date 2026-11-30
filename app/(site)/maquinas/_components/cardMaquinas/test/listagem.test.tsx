@@ -14,10 +14,12 @@ vi.mock('next/image', () => ({
   default: 'img'
 }));
 
+const LINKS_DOS_CARDS = 'a[href^="/maquinas/"]:not(#comparativo a)';
+
 describe('listagem de máquinas no registry', () => {
   it('renderiza um card por máquina do registry em "Todas"', () => {
     const { container } = render(<Maquinas />);
-    const links = container.querySelectorAll('a[href^="/maquinas/"]');
+    const links = container.querySelectorAll(LINKS_DOS_CARDS);
     expect(links.length).toBe(maquinasCatalogo.length);
   });
 
@@ -34,7 +36,7 @@ describe('listagem de máquinas no registry', () => {
       (m) => m.categoria === 'Stand-up pouch'
     );
 
-    const links = container.querySelectorAll('a[href^="/maquinas/"]');
+    const links = container.querySelectorAll(LINKS_DOS_CARDS);
     expect(links.length).toBe(esperado.length);
 
     for (const m of esperado) {
@@ -77,7 +79,7 @@ describe('listagem de máquinas no registry', () => {
     );
 
     expect(esperado.length).toBeGreaterThan(0);
-    const links = container.querySelectorAll('a[href^="/maquinas/"]');
+    const links = container.querySelectorAll(LINKS_DOS_CARDS);
     expect(links.length).toBe(esperado.length);
   });
 

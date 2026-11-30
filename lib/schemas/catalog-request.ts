@@ -1,6 +1,6 @@
-import { z } from 'zod';
-
 import { validateDocument } from '@/lib/utils/validate-document';
+
+import { z } from 'zod';
 
 export const catalogRequestSchema = z.object({
   name: z

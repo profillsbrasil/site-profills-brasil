@@ -13,6 +13,7 @@
 ### Task 1: Re-timing e altura do DesktopHero
 
 **Files:**
+
 - Modify: `app/(site)/(home)/_components/scrollExpansionHero.tsx` (função `DesktopHero`, linhas ~103-221)
 - Test: `app/(site)/(home)/_components/__tests__/scrollExpansionHero.test.tsx` (sem alteração — só executar)
 
@@ -26,17 +27,17 @@ Expected: PASS (4 testes verdes). Os testes mockam `useTransform`/`useScroll` e 
 Substituir o bloco de comentário + transforms por:
 
 ```tsx
-  // Timeline (600vh = 500vh de scroll real ≈ 5 voltas de roda):
-  // Cards saem cedo, vídeo entra e fica fixo (opacity:1) por ~440vh de hold,
-  // até a section sticky desgrudar e revelar o conteúdo.
-  const leftX = useTransform(scrollYProgress, [0, 0.1], [0, -300]);
-  const rightX = useTransform(scrollYProgress, [0, 0.1], [0, 300]);
-  const cardsOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
+// Timeline (600vh = 500vh de scroll real ≈ 5 voltas de roda):
+// Cards saem cedo, vídeo entra e fica fixo (opacity:1) por ~440vh de hold,
+// até a section sticky desgrudar e revelar o conteúdo.
+const leftX = useTransform(scrollYProgress, [0, 0.1], [0, -300]);
+const rightX = useTransform(scrollYProgress, [0, 0.1], [0, 300]);
+const cardsOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
 
-  const videoOpacity = useTransform(scrollYProgress, [0.04, 0.12], [0, 1]);
-  const videoScale = useTransform(scrollYProgress, [0, 1], [0.8, 1.05]);
+const videoOpacity = useTransform(scrollYProgress, [0.04, 0.12], [0, 1]);
+const videoScale = useTransform(scrollYProgress, [0, 1], [0.8, 1.05]);
 
-  const gridOpacity = useTransform(scrollYProgress, [0.05, 0.3], [1, 0]);
+const gridOpacity = useTransform(scrollYProgress, [0.05, 0.3], [1, 0]);
 ```
 
 Nota: a linha `const lightBgOpacity = useTransform(...)` é removida neste passo.
@@ -46,17 +47,17 @@ Nota: a linha `const lightBgOpacity = useTransform(...)` é removida neste passo
 Trocar:
 
 ```tsx
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    setCardsHidden(v > 0.03);
-  });
+useMotionValueEvent(scrollYProgress, 'change', (v) => {
+  setCardsHidden(v > 0.03);
+});
 ```
 
 por:
 
 ```tsx
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    setCardsHidden(v > 0.1);
-  });
+useMotionValueEvent(scrollYProgress, 'change', (v) => {
+  setCardsHidden(v > 0.1);
+});
 ```
 
 - [ ] **Step 4: Aumentar a altura da section (linha ~145)**
@@ -72,11 +73,13 @@ Trocar `<section ref={heroRef} className='relative h-[140vh]'>` por:
 Remover este bloco inteiro:
 
 ```tsx
-        {/* Background claro (crossfade) */}
-        <motion.div
-          className='absolute inset-0 bg-white'
-          style={{ opacity: lightBgOpacity }}
-        />
+{
+  /* Background claro (crossfade) */
+}
+<motion.div
+  className='absolute inset-0 bg-white'
+  style={{ opacity: lightBgOpacity }}
+/>;
 ```
 
 Manter o `<div className='absolute inset-0 bg-secondary' />` (background escuro base) e o bloco `gridOpacity` logo abaixo.

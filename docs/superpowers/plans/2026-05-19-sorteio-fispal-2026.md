@@ -17,6 +17,7 @@
 Mover todas as rotas atuais para um group `(site)` com o chrome, e enxugar o layout raiz. Sem isso a app não compila com a estrutura nova, então é um único task coeso.
 
 **Files:**
+
 - Modify: `app/layout.tsx`
 - Create: `app/(site)/layout.tsx`
 - Create: `app/(standalone)/layout.tsx`
@@ -159,6 +160,7 @@ git commit -m "refactor: separa chrome do site em route groups"
 ### Task 2: Criar a página /sorteio-fispal-2026
 
 **Files:**
+
 - Create: `app/(standalone)/sorteio-fispal-2026/page.tsx`
 
 - [ ] **Step 1: Criar `app/(standalone)/sorteio-fispal-2026/page.tsx`**
@@ -171,13 +173,11 @@ import Image from 'next/image';
 
 import { GridPattern } from '@/components/layout/gridPatternBg';
 import { Button } from '@/components/ui/button';
-
 import logoProfills from '@/public/logo-branco.png';
 
 // ===== Placeholders — preencher quando o folder do sorteio chegar =====
 const WHATSAPP_NUMERO = '5519999999999'; // TODO: número real, formato internacional
-const WHATSAPP_MENSAGEM =
-  'Olá! Quero participar do Sorteio FISPAL 2026.'; // TODO: mensagem final
+const WHATSAPP_MENSAGEM = 'Olá! Quero participar do Sorteio FISPAL 2026.'; // TODO: mensagem final
 // ======================================================================
 
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
@@ -214,9 +214,7 @@ export default function SorteioFispal2026() {
         </p>
       </div>
 
-      <Button
-        asChild
-        className='z-10 bg-blue-600 text-white hover:bg-blue-700'>
+      <Button asChild className='z-10 bg-blue-600 text-white hover:bg-blue-700'>
         <a href={whatsappUrl} target='_blank' rel='noopener noreferrer'>
           Participar pelo WhatsApp
         </a>
@@ -242,6 +240,7 @@ Expected: build conclui; na lista de rotas aparece `/sorteio-fispal-2026`.
 
 Run: `bun run dev` (background) e abrir `http://localhost:3000/sorteio-fispal-2026`.
 Expected:
+
 - Página SEM navbar e SEM footer.
 - Fundo azul escuro com o grid pattern visível.
 - Logo, título "Sorteio FISPAL 2026", card "Regras em breve", botão "Participar pelo WhatsApp".
@@ -268,6 +267,7 @@ Expected: ambos passam sem erro.
 - [ ] **Step 2: Conferir matriz de rotas**
 
 Na saída do `bun run build`, confirmar:
+
 - `/`, `/maquinas`, `/sobre`, `/clientes`, `/projetos`, `/montar-fabrica`, `/montar-maquina`, `/servicos-personalizados`, `/download` — URLs inalteradas.
 - `/sorteio-fispal-2026` — presente.
 
@@ -280,6 +280,7 @@ Se desejado, aplicar o sub-comando `/impeccable polish` na página `/sorteio-fis
 ## Notas para o futuro
 
 Quando o card/folder do sorteio chegar:
+
 1. Preencher `WHATSAPP_NUMERO` e `WHATSAPP_MENSAGEM`.
 2. Substituir o bloco `{/* TODO: ... */}` do card pelo conteúdo das regras.
 3. Preencher a nota legal, se houver.

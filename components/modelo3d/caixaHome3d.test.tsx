@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 
 import { CaixaHome3d } from './caixaHome3d';
 import { useOptimized3DModel } from './hooks/useOptimized3DModel';
+import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('./hooks/useOptimized3DModel', () => ({
-  useOptimized3DModel: vi.fn(),
+  useOptimized3DModel: vi.fn()
 }));
 
 const mockedUseOptimized3DModel = vi.mocked(useOptimized3DModel);
@@ -21,7 +21,7 @@ describe('CaixaHome3d', () => {
       hasBeenLoaded: false,
       webglSupported: true,
       handleModelLoad: vi.fn(),
-      handleModelError: vi.fn(),
+      handleModelError: vi.fn()
     });
 
     const { container } = render(
@@ -32,13 +32,15 @@ describe('CaixaHome3d', () => {
       src: '/caixa-teste-3d.glb',
       threshold: 0.1,
       rootMargin: '100px',
-      eager: true,
+      eager: true
     });
     expect(screen.getByText(/carregando modelo 3d/i)).toBeInTheDocument();
-    expect(screen.getByTestId('caixa-home-3d-placeholder')).toHaveClass('bg-white/5');
+    expect(screen.getByTestId('caixa-home-3d-placeholder')).toHaveClass(
+      'bg-white/5'
+    );
     expect(container.firstChild).toHaveClass('h-[320px]');
     expect(container.querySelector('[style*="height: 320px"]')).toHaveStyle({
-      height: '320px',
+      height: '320px'
     });
   });
 
@@ -52,7 +54,7 @@ describe('CaixaHome3d', () => {
       hasBeenLoaded: false,
       webglSupported: false,
       handleModelLoad: vi.fn(),
-      handleModelError: vi.fn(),
+      handleModelError: vi.fn()
     });
 
     render(<CaixaHome3d isMobile={true} />);
