@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -81,18 +82,29 @@ export default async function FamiliaPage({ params }: FamiliaPageProps) {
       />
       <GridPattern />
       <div className='relative z-10 mx-auto w-full max-w-7xl'>
-        <Link
-          href='/maquinas'
-          className='text-muted-foreground/70 hover:text-accent focus-visible:text-accent font-mono text-[13px] tracking-wider uppercase transition-colors focus-visible:outline-none'>
-          Catálogo de máquinas
-        </Link>
-        <h1 className='mt-3 text-3xl leading-tight font-bold text-balance text-white md:text-5xl'>
-          {familia.titulo}
-        </h1>
-        <div className='text-muted-foreground mt-5 flex max-w-3xl flex-col gap-4 text-base text-pretty md:text-lg'>
-          {familia.introducao.map((paragrafo) => (
-            <p key={paragrafo}>{paragrafo}</p>
-          ))}
+        <div className='flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12'>
+          <div className='lg:w-[55%]'>
+            <Link
+              href='/maquinas'
+              className='text-muted-foreground/70 hover:text-accent focus-visible:text-accent font-mono text-[13px] tracking-wider uppercase transition-colors focus-visible:outline-none'>
+              Catálogo de máquinas
+            </Link>
+            <h1 className='mt-3 text-3xl leading-tight font-bold text-balance text-white md:text-5xl'>
+              {familia.titulo}
+            </h1>
+            <div className='text-muted-foreground mt-5 flex flex-col gap-4 text-base text-pretty md:text-lg'>
+              {familia.introducao.map((paragrafo) => (
+                <p key={paragrafo}>{paragrafo}</p>
+              ))}
+            </div>
+          </div>
+          <Image
+            src={familia.sketch.imagem}
+            alt={familia.sketch.alt}
+            preload
+            sizes='(min-width: 1024px) 560px, 100vw'
+            className='mx-auto w-full max-w-xl mix-blend-screen lg:w-[45%]'
+          />
         </div>
 
         <h2 className='mt-10 text-xl font-bold text-white md:text-2xl'>

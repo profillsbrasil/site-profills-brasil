@@ -42,7 +42,7 @@ lib/
 ├── schemas/              ← schemas zod dos forms — compartilhados entre client e route.ts
 ├── emails/<form>/        ← template + envio nodemailer; _shared/ tem transporter e template-engine
 ├── data/                 ← dados estruturados de conteúdo (listaClientes); data/maquinas/ é a fonte única das máquinas — registry por slug, 1 arquivo por máquina
-└── images/<categoria>/   ← imagens importadas no código (catalogo2026, projetos, logoClientes…); blog/ guarda os sketches do fundo do blog, nunca capa de post; privacidade/ guarda os desenhos da política
+└── images/<categoria>/   ← imagens importadas no código (catalogo2026, projetos, logoClientes…); blog/ guarda os sketches do fundo do blog, nunca capa de post, e familias/ os das páginas por embalagem (gerados por IA no mesmo traço, com cotas ilustrativas); privacidade/ guarda os desenhos da política
 
 public/                   ← só o que precisa de URL direta: videos/, embalagens-3d/*.glb, logos, geojson
 private/downloads/        ← arquivos NÃO públicos (catálogo 77MB), servidos via api/download/[token] com JWT
