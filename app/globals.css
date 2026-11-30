@@ -277,34 +277,6 @@ input[type='number']::-webkit-outer-spin-button {
   }
 }
 
-/* Etapas de "Monte sua fábrica": a trilha do pé enche uma vez por ciclo
-   (hero-track) e cada etapa ocupa 1/4 dele (delay escalonado no componente).
-   Na vez dela, o fundo recua e o número vira Azul de Ação, com entrada e
-   saída suaves. */
-@keyframes etapa-fundo {
-  0%,
-  27%,
-  100% {
-    opacity: 0;
-  }
-  3%,
-  23% {
-    opacity: 1;
-  }
-}
-
-@keyframes etapa-numero {
-  0%,
-  27%,
-  100% {
-    color: #fff;
-  }
-  3%,
-  23% {
-    color: var(--accent);
-  }
-}
-
 /* Balões de "Como podemos ajudar": cada argumento ocupa 1/3 do ciclo. */
 @keyframes argumento-ativo {
   0%,

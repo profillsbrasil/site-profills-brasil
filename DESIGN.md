@@ -215,7 +215,7 @@ Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo �
 
 ### CTA "Monte sua fábrica" (assinatura)
 
-Em faixa, logo depois da GT-3000. À esquerda, título com uma palavra em Azul de Ação, texto e botão branco. À direita, o desenho isométrico da linha (`lib/images/home/linha-isometrica.webp`, traço branco com cotas ilustrativas) numa Moldura Blueprint com legenda em mono. Embaixo, as quatro etapas do projeto numa placa fechada (`bg-slate-900/60`, borda tracejada nos quatro lados, cantoneiras), em células separadas por linha tracejada e numeradas em mono de `1.35rem`, porque são uma sequência. Uma trilha de 2 px em Azul de Ação enche o pé da placa a cada ciclo (keyframe `hero-track`, o mesmo do carrossel do hero), e a etapa da vez recua o fundo e pinta o número de azul, com entrada e saída suaves (`etapa-fundo`, `etapa-numero`). Sob reduced motion fica tudo parado.
+Em faixa, logo depois da GT-3000. Uma folha só, fechada: placa (`bg-slate-900/60`, borda tracejada nos quatro lados, cantoneiras) dividida por linhas tracejadas de borda a borda. Em cima, a célula de texto (título com uma palavra em Azul de Ação, texto e botão branco) e a célula do desenho isométrico da linha (`lib/images/home/linha-isometrica.webp`), com 240 px de altura e sem legenda. Embaixo, as quatro etapas do projeto, cada uma com um desenho de 84 px (`lib/images/home/etapa-*.webp`) ao lado do número em mono, do nome e de uma linha de texto. São numeradas porque são uma sequência. Nada se move: a seção não tem destaque automático. No celular a célula do desenho desce para baixo do texto e as etapas ficam em duas colunas.
 
 ### Carrosséis de card (bento de máquinas)
 
