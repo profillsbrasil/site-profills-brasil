@@ -1,8 +1,6 @@
 import Image from 'next/image';
 
-import { Highlighter } from '@/components/magicui/highlighter';
 import { BlurFade } from '@/components/ui/blur-fade';
-import { TextAnimate } from '@/components/ui/text-animate';
 import logoAutonics from '@/lib/images/fornecedores/Autonics.png';
 import logoFesto from '@/lib/images/fornecedores/Festo.png';
 import logoHiwin from '@/lib/images/fornecedores/Hiwin.png';
@@ -12,8 +10,6 @@ import logoPanasonic from '@/lib/images/fornecedores/Panasonic.png';
 import logoSewEurodrive from '@/lib/images/fornecedores/SEWeurodrive.png';
 import logoSmc from '@/lib/images/fornecedores/SMC.png';
 import logoWeg from '@/lib/images/fornecedores/weg.png';
-
-import { Clock, Settings, Shield } from 'lucide-react';
 
 const fornecedores = [
   {
@@ -56,107 +52,89 @@ const fornecedores = [
   }
 ];
 
-const cards = [
+const argumentos = [
   {
-    title: 'Conformidade garantida',
-    description:
-      'Processo de envase higiênico, dentro dos padrões da Anvisa, sem contato do produto com micro-organismos.',
-    icon: <Shield className='h-5 w-5 text-accent' />
+    rotulo: 'Norma',
+    titulo: 'Conformidade garantida',
+    descricao:
+      'Processo de envase higiênico, dentro dos padrões da Anvisa, sem contato do produto com micro-organismos.'
   },
   {
-    title: 'Otimização de tempo',
-    description:
-      'Mais tempo para focar em outras áreas do negócio, como vendas e abertura de novos mercados.',
-    icon: <Clock className='h-5 w-5 text-accent' />
+    rotulo: 'Tempo',
+    titulo: 'Otimização de tempo',
+    descricao:
+      'Mais tempo para focar em outras áreas do negócio, como vendas e abertura de novos mercados.'
   },
   {
-    title: 'Automatização completa',
-    description:
-      'Automatiza o envase, reduz desperdício e aumenta o volume produzido.',
-    icon: <Settings className='h-5 w-5 text-accent' />
+    rotulo: 'Volume',
+    titulo: 'Automatização completa',
+    descricao:
+      'Automatiza o envase, reduz desperdício e aumenta o volume produzido.'
   }
 ];
 
 export default function CtaAjudarEmpresa() {
   return (
-    <section className='relative z-10 px-4 py-16 md:py-24'>
+    <section className='relative z-10 px-4 py-14 md:py-20'>
       <div className='mx-auto max-w-6xl'>
-        <div className='mb-10 flex flex-col items-center text-center md:mb-14'>
-          <h2 className='mb-4 flex flex-col gap-1 text-2xl leading-tight font-bold md:flex-row md:gap-2 md:text-3xl'>
-            <TextAnimate
-              animation='blurInUp'
-              by='word'
-              as='span'
-              once
-              startOnView
-              className='text-2xl font-bold md:text-3xl'>
-              Como podemos
-            </TextAnimate>
-            <Highlighter
-              action='underline'
-              animationDuration={4000}
-              textColor='text-2xl font-bold text-accent md:text-3xl'>
-              ajudar sua empresa?
-            </Highlighter>
+        <div className='mb-7 md:mb-9'>
+          <h2 className='text-2xl font-extrabold tracking-tight text-balance text-white md:text-4xl md:leading-[1.1]'>
+            Como podemos <span className='text-accent'>ajudar</span> sua
+            empresa?
           </h2>
-          <p className='text-muted-foreground mx-auto max-w-2xl text-sm md:text-base'>
-            Veja como automatizar o envase reduz custos, adequa a operação às
-            normas e libera tempo para o resto do seu negócio
+          <p className='text-muted-foreground mt-2.5 max-w-[52ch] text-sm md:text-base'>
+            Automatizar o envase reduz custos, adequa a operação às normas e
+            libera tempo para o resto do seu negócio.
           </p>
         </div>
 
-        <div className='mb-12 grid grid-cols-1 gap-5 md:mb-16 md:grid-cols-3'>
-          {cards.map((card, index) => (
-            <BlurFade
-              key={index}
-              delay={0.1 + index * 0.1}
-              inView
-              className='h-full'>
-              <div className='relative flex h-full flex-col rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-slate-900/60 p-6 transition-colors duration-300 hover:border-solid hover:border-accent hover:bg-slate-900/85'>
-                <span
-                  aria-hidden
-                  className='absolute top-0.5 right-1.5 font-mono text-xs text-[rgba(148,178,235,0.4)]'>
-                  +
-                </span>
-                <div className='mb-4 flex items-center gap-4'>
-                  <div className='rounded-xs bg-accent/10 p-3'>{card.icon}</div>
-                  <h3 className='text-base font-semibold text-white'>
-                    {card.title}
+        <ul className='border-y border-dashed border-[rgba(148,178,235,0.3)]'>
+          {argumentos.map(({ rotulo, titulo, descricao }, index) => (
+            <li
+              key={titulo}
+              className='border-dashed border-[rgba(148,178,235,0.22)] not-first:border-t'>
+              <BlurFade delay={0.1 + index * 0.1} inView>
+                <div className='grid gap-1.5 px-1 py-4 transition-colors duration-300 hover:bg-slate-900/60 md:grid-cols-[7rem_17rem_1fr] md:items-baseline md:gap-6 md:px-4 md:py-5'>
+                  <span className='text-muted-foreground font-mono text-[0.68rem] tracking-wider uppercase'>
+                    {rotulo}
+                  </span>
+                  <h3 className='text-base font-semibold text-white md:text-[1.05rem]'>
+                    {titulo}
                   </h3>
+                  <p className='text-muted-foreground text-sm leading-relaxed md:text-[0.95rem]'>
+                    {descricao}
+                  </p>
                 </div>
-                <p className='text-muted-foreground text-sm leading-relaxed'>
-                  {card.description}
-                </p>
-              </div>
-            </BlurFade>
+              </BlurFade>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className='w-full max-w-6xl'>
-          <div className='mb-8 text-center'>
-            <h3 className='text-foreground text-xl font-semibold md:text-2xl'>
+        <div className='mt-10 md:mt-12'>
+          <div className='mb-4 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6'>
+            <h3 className='text-lg font-semibold text-white md:text-xl'>
               As melhores marcas do mercado
             </h3>
-            <p className='text-muted-foreground mt-2 text-sm md:text-base'>
+            <p className='text-muted-foreground text-sm md:text-base'>
               A qualidade começa na escolha dos melhores componentes
             </p>
           </div>
-          <div className='grid grid-cols-3 gap-4 md:flex md:w-full md:items-center md:justify-center md:gap-6'>
+          <div className='grid grid-cols-3 gap-3 md:grid-cols-9'>
             {fornecedores.map((fornecedor, i) => (
               <div
                 key={fornecedor.alt}
-                className='group relative flex h-16 w-full items-center justify-center rounded-xs border border-dashed border-[rgba(148,178,235,0.25)] bg-card p-3 transition-colors duration-300 hover:border-accent/60 md:h-20 md:w-1/6'>
+                className='group bg-muted relative flex h-16 w-full items-center justify-center rounded-xs border border-dashed border-[rgba(148,178,235,0.25)] p-3 transition-colors duration-300 hover:border-accent/60 md:h-[4.5rem]'>
                 <span
                   aria-hidden
                   style={{ animationDelay: `${i * 2}s` }}
-                  className='pointer-events-none absolute -inset-px rounded-xs border border-accent opacity-0 motion-reduce:hidden animate-[marca-borda-ativa_18s_linear_infinite]'
+                  className='pointer-events-none absolute -inset-px animate-[marca-borda-ativa_18s_linear_infinite] rounded-xs border border-accent opacity-0 motion-reduce:hidden'
                 />
                 <Image
                   src={fornecedor.logo}
                   alt={fornecedor.alt}
                   sizes='(max-width: 768px) 25vw, 12vw'
                   style={{ animationDelay: `${i * 2}s` }}
-                  className='h-full w-full object-contain opacity-65 brightness-0 invert transition-opacity duration-300 group-hover:opacity-100 motion-reduce:animate-none animate-[marca-logo-ativa_18s_linear_infinite]'
+                  className='h-full w-full animate-[marca-logo-ativa_18s_linear_infinite] object-contain opacity-65 brightness-0 invert transition-opacity duration-300 group-hover:opacity-100 motion-reduce:animate-none'
                 />
               </div>
             ))}

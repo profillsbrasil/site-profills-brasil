@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' }
 };
 
+const FAIXA =
+  'w-full border-y border-dashed border-[rgba(148,178,235,0.22)] bg-[oklch(0.2503_0.0417_266.3592)]';
+
 export default function Home() {
   return (
     <div className='relative h-full w-full'>
@@ -32,13 +35,15 @@ const HomeContent = () => {
       <div className='mx-auto flex h-full w-full flex-col items-center justify-center overflow-x-hidden'>
         <GridPattern />
         <Gt3000 />
-        <div className='w-full border-y border-dashed border-[rgba(148,178,235,0.22)] bg-[oklch(0.2380_0.0430_266)]'>
+        <div className='w-full border-t border-dashed border-[rgba(148,178,235,0.22)]'>
+          <CarrosselProdutos />
+        </div>
+        <div className={FAIXA}>
           <CtaAjudarEmpresa />
         </div>
-        <CtaMonteSuaFabrica />
         <MaquinasDestaque />
-        <div className='w-full border-y border-dashed border-[rgba(148,178,235,0.22)] bg-[oklch(0.2380_0.0430_266)]'>
-          <CarrosselProdutos />
+        <div className={FAIXA}>
+          <CtaMonteSuaFabrica />
         </div>
         <ListaEmbalagens />
         <div className='w-full border-t border-dashed border-[rgba(148,178,235,0.22)]'>

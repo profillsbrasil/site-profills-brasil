@@ -277,6 +277,32 @@ input[type='number']::-webkit-outer-spin-button {
   }
 }
 
+/* Etapas de "Monte sua fábrica": cada etapa ocupa 1/4 do ciclo (delay escalonado
+   no componente). O fundo recua e a linha do topo enche na vez dela. */
+@keyframes etapa-fundo {
+  0%,
+  25% {
+    background-color: rgba(15, 23, 42, 0.6);
+  }
+  25.1%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes etapa-linha {
+  0% {
+    transform: scaleX(0);
+  }
+  25% {
+    transform: scaleX(1);
+  }
+  25.1%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes marca-logo-ativa {
   0%,
   11.1%,
