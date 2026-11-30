@@ -9,8 +9,7 @@ export default function robots() {
       allow: '/',
       disallow: ['/api/', '/catalogo.pdf', '/admin/']
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL
+    sitemap: `${SITE_URL}/sitemap.xml`
   };
 
   return regras;
