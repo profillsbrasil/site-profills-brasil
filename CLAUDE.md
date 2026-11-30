@@ -42,7 +42,7 @@ lib/
 ├── schemas/              ← schemas zod dos forms — compartilhados entre client e route.ts
 ├── emails/<form>/        ← template + envio nodemailer; _shared/ tem transporter e template-engine
 ├── data/                 ← dados estruturados de conteúdo (listaClientes); data/maquinas/ é a fonte única das máquinas — registry por slug, 1 arquivo por máquina
-└── images/<categoria>/   ← imagens importadas no código (catalogo2026, projetos, logoClientes…); blog/ guarda os sketches do fundo do blog, nunca capa de post; privacidade/ guarda os desenhos da política
+└── images/<categoria>/   ← imagens importadas no código (catalogo2026, projetos, logoClientes…); blog/ guarda os sketches do fundo do blog, nunca capa de post, e familias/ os das páginas por embalagem (gerados por IA no mesmo traço, com cotas ilustrativas); privacidade/ guarda os desenhos da política
 
 public/                   ← só o que precisa de URL direta: videos/, embalagens-3d/*.glb, logos, geojson
 private/downloads/        ← arquivos NÃO públicos (catálogo 77MB), servidos via api/download/[token] com JWT
@@ -71,6 +71,7 @@ app/(site)/blog/[slug]/[arquivo]/route.ts ← serve as imagens do blog do armaz�
 lib/analytics/            ← eventos de GA4 e Meta (só código do vendedor, nunca dado pessoal)
 lib/seo/                  ← site.ts (URL, nome, CNPJ e razão social, fonte única do rodapé e do JSON-LD), metadata.ts (metadataDaPagina, limite de 60 no título e 160 na descrição), schemas.ts (JSON-LD), llms.ts (texto de /llms.txt) e indexnow.ts (aviso ao Bing quando um post é publicado ou despublicado)
 components/seo/           ← JsonLd e SchemaDaPagina (WebPage + trilha de uma página institucional)
+app/(site)/maquinas/embalagem/[tipo]/ ← página por tipo de embalagem (sachê, pouch, frasco…); as famílias e os textos vivem em lib/data/maquinas/familias.ts, e só entra tipo com duas máquinas ou mais
 app/llms.txt/route.ts     ← índice do site para assistentes de IA, estático, gerado do registry das máquinas
 app/indexnow.txt/route.ts ← devolve a `INDEXNOW_KEY` (pública por protocolo); 404 sem ela
 ```

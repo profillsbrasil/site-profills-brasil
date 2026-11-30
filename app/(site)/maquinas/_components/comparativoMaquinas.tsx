@@ -1,18 +1,9 @@
-import Link from 'next/link';
-
 import { categoriasCatalogo, maquinasCatalogo } from '@/lib/data/maquinas';
-import { categoriasProdutoInfo } from '@/lib/data/maquinas/categorias-produto';
 
-const milhar = new Intl.NumberFormat('pt-BR');
+import { LinksFamilias } from './linksFamilias';
+import { TabelaMaquinas } from './tabelaMaquinas';
 
-const classeCabecalho =
-  'text-muted-foreground/70 px-4 py-3 text-left font-mono text-[13px] font-normal tracking-wider uppercase';
-
-/**
- * Tabela estática das máquinas, renderizada no servidor: quem lê só o HTML
- * (buscador, assistente de IA) encontra embalagem, produto e capacidade de
- * todas elas numa página.
- */
+/** Fecha /maquinas com o catálogo inteiro em texto e os links das famílias. */
 export function ComparativoMaquinas() {
   return (
     <section
@@ -28,55 +19,11 @@ export function ComparativoMaquinas() {
           pastosos, pós, grãos e sólidos. A tabela reúne a embalagem, o tipo de
           produto e a capacidade máxima de cada uma, conforme o catálogo 2026.
         </p>
-        <div className='mt-5 overflow-x-auto border border-dashed border-[rgba(148,178,235,0.35)] bg-slate-900/60'>
-          <table className='w-full min-w-[720px] border-collapse text-sm'>
-            <thead>
-              <tr className='border-b border-[rgba(148,178,235,0.25)]'>
-                <th scope='col' className={classeCabecalho}>
-                  Máquina
-                </th>
-                <th scope='col' className={classeCabecalho}>
-                  Embalagem
-                </th>
-                <th scope='col' className={classeCabecalho}>
-                  Produto
-                </th>
-                <th scope='col' className={`${classeCabecalho} text-right`}>
-                  Capacidade
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {maquinasCatalogo.map((maquina) => (
-                <tr
-                  key={maquina.slug}
-                  className='border-b border-[rgba(148,178,235,0.12)] last:border-0'>
-                  <th scope='row' className='px-4 py-3 text-left font-normal'>
-                    <Link
-                      href={`/maquinas/${maquina.slug}`}
-                      className='hover:text-accent focus-visible:text-accent font-semibold text-white transition-colors focus-visible:outline-none'>
-                      {maquina.nomeCompleto}
-                    </Link>
-                  </th>
-                  <td className='text-muted-foreground px-4 py-3'>
-                    {maquina.embalagensCompativeis.join(', ')}
-                  </td>
-                  <td className='text-muted-foreground px-4 py-3'>
-                    {maquina.aplicacoes.categorias
-                      .map(
-                        (categoria) => categoriasProdutoInfo[categoria].rotulo
-                      )
-                      .join(', ')}
-                  </td>
-                  <td className='px-4 py-3 text-right font-mono whitespace-nowrap text-white tabular-nums'>
-                    {maquina.capacidadeMaxima
-                      ? `até ${milhar.format(maquina.capacidadeMaxima)} un/h`
-                      : 'sob projeto'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className='mt-5'>
+          <LinksFamilias />
+        </div>
+        <div className='mt-5'>
+          <TabelaMaquinas maquinas={maquinasCatalogo} />
         </div>
       </div>
     </section>

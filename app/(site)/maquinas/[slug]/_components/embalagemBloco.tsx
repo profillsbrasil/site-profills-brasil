@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { AnimatedContainer } from '@/components/AnimatedContainer';
 import type { MaquinaCatalogo } from '@/lib/data/maquinas';
@@ -16,7 +17,13 @@ const OptimizedEmbalagem3d = dynamic(
   { ssr: false }
 );
 
-export function EmbalagemBloco({ maquina }: { maquina: MaquinaCatalogo }) {
+export function EmbalagemBloco({
+  maquina,
+  familias = []
+}: {
+  maquina: MaquinaCatalogo;
+  familias?: { slug: string; titulo: string }[];
+}) {
   if (!maquina.imagens) return null;
 
   return (
@@ -40,6 +47,22 @@ export function EmbalagemBloco({ maquina }: { maquina: MaquinaCatalogo }) {
               </div>
             ))}
           </dl>
+          {familias.length > 0 && (
+            <p className='text-muted-foreground mt-5 max-w-md text-sm'>
+              Compare com as outras máquinas da família:{' '}
+              {familias.map((familia, indice) => (
+                <span key={familia.slug}>
+                  {indice > 0 && ', '}
+                  <Link
+                    href={`/maquinas/embalagem/${familia.slug}`}
+                    className='text-accent font-semibold hover:underline focus-visible:underline focus-visible:outline-none'>
+                    {familia.titulo}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </div>
 
         <div className='relative w-full border border-dashed border-[rgba(148,178,235,0.35)] p-4 md:w-1/2'>

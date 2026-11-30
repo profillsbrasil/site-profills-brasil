@@ -1,5 +1,6 @@
 import { CONTATO_PADRAO } from '@/lib/data/contatos';
 import { maquinasCatalogo } from '@/lib/data/maquinas';
+import { familiasEmbalagem } from '@/lib/data/maquinas/familias';
 
 import { RAZAO_SOCIAL, SITE_DESCRIPTION, SITE_NAME, urlAbsoluta } from './site';
 
@@ -69,6 +70,16 @@ export function montarLlmsTxt() {
     '## Páginas principais',
     '',
     ...paginas.map((pagina) => linha(pagina.nome, pagina.path, pagina.resumo)),
+    '',
+    '## Máquinas por embalagem',
+    '',
+    ...familiasEmbalagem.map((familia) =>
+      linha(
+        familia.titulo,
+        `/maquinas/embalagem/${familia.slug}`,
+        familia.seo.descricao
+      )
+    ),
     '',
     '## Máquinas',
     '',
