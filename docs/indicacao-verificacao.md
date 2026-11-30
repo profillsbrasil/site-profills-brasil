@@ -5,7 +5,7 @@ Guia operacional da Indicação (`?ref=CODIGO`) e do seu analytics. Decisões em
 ## O que acontece quando alguém abre um link de vendedor
 
 1. `proxy.ts` lê `?ref`, consulta o CRM com a chave do servidor, grava o cookie `profills_indicacao` (JWT assinado, 30 dias) e responde 302 para a mesma URL sem `?ref`.
-2. O browser lê o cookie na hidratação; o setor Vendas e peças do rodapé, o link do hero e os dois botões "Falar com um especialista" das fichas de máquina e do fim de cada post do blog passam a usar o e-mail e o WhatsApp do vendedor. Suporte, Compras, JSON-LD e a landing do sorteio não mudam.
+2. O browser lê o cookie na hidratação; o setor Vendas e peças do rodapé, o link do hero e os dois botões "Falar com um especialista" das fichas de máquina e do fim de cada post do blog passam a usar o e-mail e o WhatsApp do vendedor. Suporte, Compras e JSON-LD não mudam.
 3. Uma vez por aba, sai `indicacao_chegada` (GA4) e `IndicacaoChegada` (Meta) com `codigo_vendedor`.
 4. Em qualquer um dos cinco formulários, o handler revalida o código no CRM, manda o e-mail só ao vendedor (com "Indicado por") e devolve `indicacao: { codigo } | null`; o browser dispara `indicacao_lead`/`IndicacaoLead` com `codigo_vendedor` e `formulario` (`nenhum` quando não há indicação).
 

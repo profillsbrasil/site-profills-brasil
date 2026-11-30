@@ -17,7 +17,6 @@ import HeroPd from '@/app/(site)/projetos/profills-pd/_components/hero';
 import HeroSchool from '@/app/(site)/projetos/profills-school/_components/hero';
 import HeroSustentabilidade from '@/app/(site)/projetos/profills-sustentabilidade/_components/hero';
 import CardsPerfil from '@/app/(site)/sobre/_components/cardsPerfil';
-import SorteioFispal2026 from '@/app/(standalone)/sorteio-fispal-2026/page';
 import { getMaquinaBySlug } from '@/lib/data/maquinas';
 
 import { renderToString } from 'react-dom/server';
@@ -84,12 +83,7 @@ const TOPOS: [string, ReactElement, string?][] = [
     '/projetos/profills-sustentabilidade Hero',
     <HeroSustentabilidade key='h' />
   ],
-  ['/sobre CardsPerfil', <CardsPerfil key='h' />],
-  [
-    '/sorteio-fispal-2026 hero',
-    <SorteioFispal2026 key='h' />,
-    ':scope > div > section:first-child'
-  ]
+  ['/sobre CardsPerfil', <CardsPerfil key='h' />]
 ];
 
 describe('topo de página nasce visível no HTML do servidor', () => {

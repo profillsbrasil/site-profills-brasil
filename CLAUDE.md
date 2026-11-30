@@ -39,7 +39,7 @@ app/
 │   ├── blog/             ← listagem e leitura públicas por lib/blog/leitura.ts; [slug]/[arquivo]/route.ts serve as imagens do armazém
 │   ├── politica-de-privacidade/ ← o texto fica em _components/secoes.tsx
 │   └── catalogo.pdf/     ← serve o PDF de private/downloads/ sem token (fora do robots)
-├── (standalone)/         ← páginas sem casca (landings)
+├── (standalone)/         ← páginas sem navbar nem footer
 │   └── admin/            ← admin do blog atrás de login: entrar/, blog/ (lista, novo, [slug], imagens/, assuntos/)
 ├── api/                  ← handlers dos formulários (zod e e-mail); download/[token] serve o catálogo por JWT
 ├── llms.txt/, indexnow.txt/, sitemap.ts, robots.ts
@@ -119,7 +119,7 @@ Teste que precisa de node (banco, `jose`, `NextRequest`, `fetch`, disco) termina
 
 ### Contato e Indicação
 
-- Contato comercial (telefone, WhatsApp, e-mail de vendas) vem de `useContatoComercial()` no client ou de `CONTATO_PADRAO` no servidor, porque a Indicação (`?ref=`) troca esses valores por visitante. Suporte, Compras, JSON-LD e landing standalone usam sempre `CONTATO_PADRAO` ou número próprio.
+- Contato comercial (telefone, WhatsApp, e-mail de vendas) vem de `useContatoComercial()` no client ou de `CONTATO_PADRAO` no servidor, porque a Indicação (`?ref=`) troca esses valores por visitante. Suporte, Compras e JSON-LD usam sempre `CONTATO_PADRAO`.
 - Eventos de Indicação só saem de `lib/analytics/`, e só com o código do Vendedor, nunca dado pessoal. Nomes e parâmetros são contrato com o admin do GA4 (dimensões `codigo_vendedor`, `formulario`).
 - Verificar analytics em produção exige navegador comum. O Pixel descarta browser automatizado, o GA4 o exclui como bot, e o Brave bloqueia o `gtag.js`. Detalhes em `docs/indicacao-verificacao.md`.
 
