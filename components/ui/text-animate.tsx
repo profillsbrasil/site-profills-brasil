@@ -310,6 +310,7 @@ const TextAnimateBase = ({
   ...props
 }: TextAnimateProps) => {
   const MotionComponent = motionElements[Component];
+  const rotuloBasta = /^h[1-6]$/.test(Component);
 
   let segments: string[] = [];
 
@@ -386,7 +387,9 @@ const TextAnimateBase = ({
         viewport={{ once }}
         aria-label={accessible ? children : undefined}
         {...props}>
-        {accessible && <span className='sr-only'>{children}</span>}
+        {accessible && !rotuloBasta && (
+          <span className='sr-only'>{children}</span>
+        )}
         {segments.map((segment, i) => (
           <m.span
             key={`${by}-${segment}-${i}`}

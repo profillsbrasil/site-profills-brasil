@@ -6,55 +6,25 @@ import { maquinasCatalogo } from '@/lib/data/maquinas';
 import { SITE_URL } from '@/lib/seo/site';
 import { logger } from '@/lib/utils/logger';
 
-type Rota = {
-  path: string;
-  priority: number;
-  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
-};
-
-const rotasEstaticas: Rota[] = [
-  { path: '/', priority: 1, changeFrequency: 'weekly' },
-  { path: '/maquinas', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/montar-fabrica', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/montar-maquina', priority: 0.8, changeFrequency: 'monthly' },
-  {
-    path: '/servicos-personalizados',
-    priority: 0.7,
-    changeFrequency: 'monthly'
-  },
-  { path: '/sobre', priority: 0.6, changeFrequency: 'yearly' },
-  { path: '/clientes', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/download', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/blog', priority: 0.6, changeFrequency: 'weekly' },
-  {
-    path: '/politica-de-privacidade',
-    priority: 0.3,
-    changeFrequency: 'yearly'
-  },
-  { path: '/projetos/profills-hub', priority: 0.5, changeFrequency: 'yearly' },
-  { path: '/projetos/profills-erp', priority: 0.5, changeFrequency: 'yearly' },
-  { path: '/projetos/profills-bank', priority: 0.5, changeFrequency: 'yearly' },
-  {
-    path: '/projetos/profills-locacao',
-    priority: 0.5,
-    changeFrequency: 'yearly'
-  },
-  {
-    path: '/projetos/profills-marketplace',
-    priority: 0.5,
-    changeFrequency: 'yearly'
-  },
-  { path: '/projetos/profills-pd', priority: 0.5, changeFrequency: 'yearly' },
-  {
-    path: '/projetos/profills-school',
-    priority: 0.5,
-    changeFrequency: 'yearly'
-  },
-  {
-    path: '/projetos/profills-sustentabilidade',
-    priority: 0.5,
-    changeFrequency: 'yearly'
-  }
+const rotasEstaticas = [
+  '/',
+  '/maquinas',
+  '/montar-fabrica',
+  '/montar-maquina',
+  '/servicos-personalizados',
+  '/sobre',
+  '/clientes',
+  '/download',
+  '/blog',
+  '/politica-de-privacidade',
+  '/projetos/profills-hub',
+  '/projetos/profills-erp',
+  '/projetos/profills-bank',
+  '/projetos/profills-locacao',
+  '/projetos/profills-marketplace',
+  '/projetos/profills-pd',
+  '/projetos/profills-school',
+  '/projetos/profills-sustentabilidade'
 ];
 
 async function postsDoBlog() {
@@ -63,9 +33,7 @@ async function postsDoBlog() {
 
     const entradas: MetadataRoute.Sitemap = posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.atualizadoEm),
-      changeFrequency: 'monthly',
-      priority: 0.6
+      lastModified: new Date(post.atualizadoEm)
     }));
 
     return entradas;
@@ -79,21 +47,16 @@ async function postsDoBlog() {
   }
 }
 
+/**
+ * Só o post do blog leva `lastModified`, que vem do banco. Página estática e
+ * máquina saem sem data: uma data que muda a cada geração faz o buscador
+ * desconsiderar todas, inclusive as verdadeiras.
+ */
 export default async function sitemap() {
-  const lastModified = new Date();
-
   const mapa: MetadataRoute.Sitemap = [
-    ...rotasEstaticas.map((rota) => ({
-      url: `${SITE_URL}${rota.path}`,
-      lastModified,
-      changeFrequency: rota.changeFrequency,
-      priority: rota.priority
-    })),
+    ...rotasEstaticas.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...maquinasCatalogo.map((maquina) => ({
-      url: `${SITE_URL}/maquinas/${maquina.slug}`,
-      lastModified,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8
+      url: `${SITE_URL}/maquinas/${maquina.slug}`
     })),
     ...(await postsDoBlog())
   ];

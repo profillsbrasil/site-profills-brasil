@@ -69,9 +69,10 @@ scripts/banco-migrar.mjs  ← pre-deploy da Railway (`node scripts/banco-migrar.
 .dados/                   ← fora do Git: o PGlite (.dados/pglite) e as imagens (.dados/armazem) do bun dev
 app/(site)/blog/[slug]/[arquivo]/route.ts ← serve as imagens do blog do armazém, sem banco, com cache imutável
 lib/analytics/            ← eventos de GA4 e Meta (só código do vendedor, nunca dado pessoal)
-lib/seo/                  ← site.ts (URL, nome, CNPJ e razão social, fonte única do rodapé e do JSON-LD), metadata.ts (metadataDaPagina, limite de 60 no título e 160 na descrição), schemas.ts (JSON-LD) e llms.ts (texto de /llms.txt)
+lib/seo/                  ← site.ts (URL, nome, CNPJ e razão social, fonte única do rodapé e do JSON-LD), metadata.ts (metadataDaPagina, limite de 60 no título e 160 na descrição), schemas.ts (JSON-LD), llms.ts (texto de /llms.txt) e indexnow.ts (aviso ao Bing quando um post é publicado ou despublicado)
 components/seo/           ← JsonLd e SchemaDaPagina (WebPage + trilha de uma página institucional)
 app/llms.txt/route.ts     ← índice do site para assistentes de IA, estático, gerado do registry das máquinas
+app/indexnow.txt/route.ts ← devolve a `INDEXNOW_KEY` (pública por protocolo); 404 sem ela
 ```
 
 ## Onde colocar cada coisa
@@ -112,7 +113,7 @@ Antes de redesenhar qualquer coisa, procurar spec/plan existente sobre o tema �
 - `components/modelo3d/DocModelos3d.md` — como adicionar/otimizar modelos 3D e configurar câmera.
 - `skills-lock.json` — skills de repo instaladas (magic-ui, shadcn, ui-sdk, unslop, vercel-react-best-practices).
 - UI SDK (`@ui-sdk/react` e `@ui-sdk/core`, da `vercel-labs/ui`) está em beta (0.1.0-beta.10): a API sai da skill `ui-sdk`, de `node_modules/@ui-sdk/react/docs/llms.txt` e dos `.d.ts` do pacote instalado, nunca de memória. O `@layer ui-sdk;` no topo do `globals.css` deixa as classes do site vencerem o CSS que ela injeta.
-- `.env.example` — as env vars dos forms, downloads, Indicação e banco (`GMAIL_*`, `SITE_URL`, `CATALOG_TOKEN_SECRET`, `CRM_BASE_URL`, `CRM_EXTERNAL_API_KEY`, `INDICACAO_COOKIE_SECRET`, `DATABASE_URL`, `ADMIN_*`); copiar para `.env` local. Sem `DATABASE_URL`, o `bun dev` usa o PGlite.
+- `.env.example` — as env vars dos forms, downloads, Indicação e banco (`GMAIL_*`, `SITE_URL`, `CATALOG_TOKEN_SECRET`, `CRM_BASE_URL`, `CRM_EXTERNAL_API_KEY`, `INDICACAO_COOKIE_SECRET`, `DATABASE_URL`, `ADMIN_*`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `INDEXNOW_KEY`); copiar para `.env` local. Sem `DATABASE_URL`, o `bun dev` usa o PGlite.
 - `GLOSSARY.md` — glossário do domínio (Indicação, Vendedor, Contato comercial…); usar esses termos em código e docs.
 
 ## Agent skills
@@ -149,5 +150,6 @@ Contexto único: `GLOSSARY.md` e `docs/adr/` na raiz. Ver `docs/agents/domain.md
 - Conteúdo do site é em pt-BR.
 - Eventos de Indicação só saem de `lib/analytics/`; nomes e parâmetros são contrato com o admin do GA4 (dimensões `codigo_vendedor`, `formulario`). O PageView do Pixel e o `page_view` do GA continuam em `components/layout/metaPixel.tsx` e no `GoogleAnalytics` do root layout.
 - Verificar analytics em produção exige navegador comum: browser automatizado (`HeadlessChrome`) é descartado pelo Pixel antes de sair pela rede e cai na exclusão automática de bots do GA4 (o hit sai com 204 e não aparece no relatório); o Brave do dono bloqueia o `gtag.js` mesmo com Shields desligado. Detalhes em `docs/indicacao-verificacao.md`.
+- No sitemap só o post do blog leva `lastModified` (vem do banco); página estática e máquina saem sem data, porque data gerada a cada pedido faz o buscador ignorar todas. `priority` e `changefreq` não voltam: nenhum buscador relevante lê.
 - Robô de busca e assistente de IA leem o HTML servido, sem JavaScript: número animado sai do servidor com o valor final (`NumberTicker`), resposta de FAQ em accordion usa `forceMount`, e dado que a página promete (capacidade, nome de cliente) precisa existir em texto, não só em `alt` ou JSON-LD. Imagem com legenda ou título ao lado fica com `alt=''` de propósito (teste em `components/blog/conteudo-post.test.tsx`).
 - Contato comercial (telefone, WhatsApp, e-mail de vendas) nunca é hardcoded: vem de `useContatoComercial()` no client ou de `CONTATO_PADRAO` no servidor, porque a Indicação (`?ref=`) troca esses valores por visitante. Suporte, Compras e JSON-LD usam sempre `CONTATO_PADRAO`.

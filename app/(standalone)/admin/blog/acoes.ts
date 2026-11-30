@@ -1,6 +1,7 @@
 'use server';
 
 import { refresh } from 'next/cache';
+import { after } from 'next/server';
 
 import { abrirAdminBlog } from '@/lib/blog/admin';
 import { MOTIVO_SEM_SESSAO, comMotivo } from '@/lib/blog/erro';
@@ -16,6 +17,7 @@ import {
   intencaoSchema,
   slugSchema
 } from '@/lib/schemas/post-blog';
+import { avisarIndexNow } from '@/lib/seo/indexnow';
 
 import { z } from 'zod';
 
@@ -72,9 +74,15 @@ export async function gravarPost(
     return { ok: false, erro: tentativa.motivo } satisfies ResultadoGravacao;
   }
 
+  const guardado = tentativa.valor;
+
+  if (guardado.estado === 'publicado' || qual.data === 'despublicar') {
+    after(() => avisarIndexNow([`/blog/${guardado.slug}`, '/blog']));
+  }
+
   if (atualizarRota) refresh();
 
-  return { ok: true, guardado: tentativa.valor } satisfies ResultadoGravacao;
+  return { ok: true, guardado } satisfies ResultadoGravacao;
 }
 
 const pedidoApagarSchema = z.object({
