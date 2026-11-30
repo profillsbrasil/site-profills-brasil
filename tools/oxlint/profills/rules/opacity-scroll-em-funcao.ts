@@ -36,7 +36,7 @@ export const opacityScrollEmFuncaoRule = defineRule({
     },
     messages: {
       opacityArray:
-        '`useTransform(progresso, [..], [..])` em `opacity` vira ScrollTimeline nativa e renderiza invertido. Use a forma de função: `useTransform(() => ...)`. Ver docs/superpowers/specs/2026-05-19-hero-video-viewtimeline-bug-design.md.'
+        '`useTransform(progresso, [..], [..])` em `opacity` vira ViewTimeline nativa e renderiza invertido. Use a forma de função: `useTransform(() => ...)`.'
     }
   },
   create(context) {

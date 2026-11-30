@@ -1,6 +1,6 @@
 # 0001. Indicação resolvida no proxy e gravada em cookie assinado; troca de contatos no client
 
-Data: 2026-09-02 · Status: aceito · Spec: `docs/superpowers/specs/2026-09-02-indicacao-vendedor-design.md`
+Data: 2026-09-02 · Status: aceito · PRs #32 e #35
 
 ## Contexto
 
@@ -8,9 +8,10 @@ O site precisa mostrar os contatos do Vendedor para quem entrou por `?ref=CODIGO
 
 ## Decisão
 
-1. Um `proxy.ts` captura `?ref`, consulta o CRM no servidor, grava um cookie JWT assinado com nome, e-mail, telefone e código do Vendedor, e redireciona para a URL sem `?ref`. Renova os dados a cada 24 h e apaga o cookie quando o CRM responde 404.
+1. Um `proxy.ts` captura `?ref`, consulta o CRM no servidor, grava um cookie JWT assinado com nome, e-mail, telefone e código do Vendedor, e redireciona para a URL sem `?ref`. Renova os dados a cada 24 h e apaga o cookie quando o CRM responde 404 ou quando a assinatura não confere.
 2. O browser lê o cookie na hidratação e distribui o Vendedor por React Context; os componentes de contato comercial trocam o número e o e-mail no client. Nenhuma página passa a ser dinâmica.
 3. Não existe endpoint público de consulta por código além do próprio `?ref=`; um código conhecido continua resolvendo para nome, e-mail e telefone (é a natureza de um link de indicação), mas o cookie assinado evita um segundo endpoint enumerável e mantém a chave do CRM no servidor.
+4. A consulta ao CRM passa por um `Map` em memória, com validade de 5 min e teto de 500 códigos. Há um `Map` por bundle, porque o proxy e os route handlers não dividem memória. O CRM roda num pool pequeno de conexões e não tem rate limit, então é o `Map` que segura a repetição de um mesmo código.
 
 ## Alternativas rejeitadas
 
@@ -21,7 +22,7 @@ O site precisa mostrar os contatos do Vendedor para quem entrou por `?ref=CODIGO
 ## Consequências
 
 - O proxy roda em toda requisição de página; sem `?ref` e sem cookie vencido ele retorna imediatamente.
-- O visitante com cookie vê o número oculto por um instante até a hidratação.
+- Todo visitante, com ou sem cookie, recebe o HTML sem `href` e sem número nos Contatos comerciais até a hidratação. Assim o Visitante indicado nunca vê o Contato padrão. Mostrar o Contato padrão antes da hidratação foi rejeitado. A revisão contestou, e o dono manteve.
 - Um Vendedor desligado pode continuar aparecendo por até 24 h; os Leads não sofrem, porque cada envio revalida o código no CRM.
 - Quem quiser trocar a arquitetura depois precisa mexer no proxy, no provider e nos 5 route handlers.
-- Enumeração de códigos via `?ref` é possível; o teto do cache limita memória, e rate limit fica fora de escopo (spec §7).
+- Enumeração de códigos via `?ref` é possível; o teto do cache limita memória, e rate limit fica fora de escopo. Se um dia preocupar, ele entra no CRM ou num proxy na frente da Railway.

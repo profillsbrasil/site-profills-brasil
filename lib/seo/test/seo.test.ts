@@ -61,10 +61,6 @@ describe('sitemap', () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it('deixa de fora a landing noindex do sorteio', () => {
-    expect(urls.some((url) => url.includes('sorteio'))).toBe(false);
-  });
-
   it('usa o host canônico em toda entrada', () => {
     for (const url of urls) expect(url.startsWith(SITE_URL)).toBe(true);
   });

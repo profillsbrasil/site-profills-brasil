@@ -55,7 +55,6 @@
     ".opencode/**",
     ".pi/**",
     ".roo/**",
-    ".superpowers/**",
     ".windsurf/**",
     // Vendorizado de dmmulroy/anti-slop: os comentários são do upstream e somem a cada atualização se editados aqui.
     "tools/oxlint/anti-slop/**"

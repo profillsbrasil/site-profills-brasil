@@ -2,7 +2,7 @@
  * Mapa id antigo → slug novo. Fonte única dos redirects 301.
  * SEM imports de imagem/registry: este módulo é consumido pelo next.config.ts.
  * Cobre os 32 legacyIds 1–17 e 19–33 (id18 → /maquinas é caso especial via
- * REDIRECT_REMOVIDAS, abaixo). Fonte: tabela mestra do spec (tabelas.md).
+ * REDIRECT_REMOVIDAS, abaixo).
  */
 export const maquinaRedirects: { legacyId: number; slug: string }[] = [
   { legacyId: 1, slug: 'envasadora-saches-liquidos-linha-tp' },

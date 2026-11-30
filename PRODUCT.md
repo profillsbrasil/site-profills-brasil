@@ -22,12 +22,11 @@ Donos de fábricas e indústrias de todos os portes (pequenas, médias e grandes
   - **Primary/Foreground:** Dark navy (~oklch 0.21 0.002 286) — textos e elementos principais
   - **Accent:** Azul vibrante (~oklch 0.62 0.19 260) — CTAs, destaques, ícones
   - **Secondary:** Azul escuro profundo (~oklch 0.21 0.04 266) — hero, navbar e footer nas páginas navy
-  - **Superfícies escuras:** Slate-800/900 para seções de contraste
-  - **Detalhes contextuais:** Cyan, emerald, orange para diferenciação funcional (vendas, suporte, compras)
+  - **Valores exatos:** os tokens e as superfícies navy estão em `DESIGN.md`, que vence esta lista em caso de diferença
   - **Background claro:** Branco com variações sutis de stone/neutral
 - **Tipografia:** Geist Sans (corpo) / Geist Mono (dados técnicos) — moderna, geométrica, boa legibilidade
 - **Componentes:** shadcn/ui (estilo New York, base Stone) com Radix UI primitives
-- **Animações:** Framer Motion para transições, Three.js/model-viewer para modelos 3D de produtos
+- **Animações:** motion para transições, model-viewer para os modelos 3D de produtos
 
 ### Design Principles
 
