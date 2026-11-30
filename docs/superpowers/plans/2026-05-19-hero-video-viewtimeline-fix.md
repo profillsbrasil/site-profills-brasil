@@ -13,6 +13,7 @@
 ### Task 1: Converter opacity para forma de função e encurtar a seção
 
 **Files:**
+
 - Modify: `app/(site)/(home)/_components/scrollExpansionHero.tsx` (função `DesktopHero`)
 - Test: `app/(site)/(home)/_components/__tests__/scrollExpansionHero.test.tsx` (sem alteração — só executar)
 
@@ -28,17 +29,17 @@ Expected: PASS (4 testes verdes). Os testes mockam `useTransform` e não depende
 Trocar a linha:
 
 ```tsx
-  const cardsOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
+const cardsOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
 ```
 
 por:
 
 ```tsx
-  const cardsOpacity = useTransform(() => {
-    const p = scrollYProgress.get();
-    if (p >= 0.06) return 0;
-    return 1 - p / 0.06;
-  });
+const cardsOpacity = useTransform(() => {
+  const p = scrollYProgress.get();
+  if (p >= 0.06) return 0;
+  return 1 - p / 0.06;
+});
 ```
 
 - [ ] **Step 3: Garantir `videoOpacity` na forma de função**
@@ -46,13 +47,13 @@ por:
 A declaração de `videoOpacity` deve ser exatamente:
 
 ```tsx
-  // Vídeo entra em 0.04 com leve sobreposição ao fim do fade dos cards (0.06) — crossfade intencional
-  const videoOpacity = useTransform(() => {
-    const p = scrollYProgress.get();
-    if (p <= 0.04) return 0;
-    if (p >= 0.12) return 1;
-    return (p - 0.04) / 0.08;
-  });
+// Vídeo entra em 0.04 com leve sobreposição ao fim do fade dos cards (0.06) — crossfade intencional
+const videoOpacity = useTransform(() => {
+  const p = scrollYProgress.get();
+  if (p <= 0.04) return 0;
+  if (p >= 0.12) return 1;
+  return (p - 0.04) / 0.08;
+});
 ```
 
 Se já estiver assim, nenhuma mudança neste passo.
@@ -62,18 +63,18 @@ Se já estiver assim, nenhuma mudança neste passo.
 Trocar a linha:
 
 ```tsx
-  const gridOpacity = useTransform(scrollYProgress, [0.05, 0.3], [1, 0]);
+const gridOpacity = useTransform(scrollYProgress, [0.05, 0.3], [1, 0]);
 ```
 
 por:
 
 ```tsx
-  const gridOpacity = useTransform(() => {
-    const p = scrollYProgress.get();
-    if (p <= 0.05) return 1;
-    if (p >= 0.3) return 0;
-    return 1 - (p - 0.05) / 0.25;
-  });
+const gridOpacity = useTransform(() => {
+  const p = scrollYProgress.get();
+  if (p <= 0.05) return 1;
+  if (p >= 0.3) return 0;
+  return 1 - (p - 0.05) / 0.25;
+});
 ```
 
 `leftX`, `rightX` e `videoScale` permanecem inalterados (são transforms, funcionam).
@@ -83,17 +84,17 @@ por:
 Trocar o comentário das três linhas:
 
 ```tsx
-  // Timeline (300vh = 200vh de scroll real ≈ 2 voltas de roda):
-  // Cards saem cedo, vídeo entra e fica fixo (opacity:1) por ~175vh de hold,
-  // até a section sticky desgrudar e revelar o conteúdo.
+// Timeline (300vh = 200vh de scroll real ≈ 2 voltas de roda):
+// Cards saem cedo, vídeo entra e fica fixo (opacity:1) por ~175vh de hold,
+// até a section sticky desgrudar e revelar o conteúdo.
 ```
 
 por:
 
 ```tsx
-  // Timeline (200vh = 100vh de scroll real ≈ 1 volta de roda):
-  // Cards saem cedo, vídeo entra e fica fixo (opacity:1) por ~85vh de hold,
-  // até a section sticky desgrudar e revelar o conteúdo.
+// Timeline (200vh = 100vh de scroll real ≈ 1 volta de roda):
+// Cards saem cedo, vídeo entra e fica fixo (opacity:1) por ~85vh de hold,
+// até a section sticky desgrudar e revelar o conteúdo.
 ```
 
 E trocar:

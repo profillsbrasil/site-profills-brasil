@@ -14,7 +14,7 @@ import ProfillFabrica from './_components/profillfabrica';
 export const metadata: Metadata = metadataDaPagina({
   titulo: 'Sobre a Profills',
   descricao:
-    'Matriz em Curitiba, unidade fabril em Cerqueira César e mais de 300 clientes no Brasil e na América do Sul. Conheça a estrutura e o suporte da Profills.',
+    'Matriz em Curitiba, unidade fabril em Cerqueira César e mais de 1.200 clientes no Brasil e na América do Sul. Conheça a estrutura e o suporte da Profills.',
   path: '/sobre'
 });
 

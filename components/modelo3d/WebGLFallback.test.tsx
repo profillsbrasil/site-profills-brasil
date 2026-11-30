@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 
 import { WebGLFallback } from './WebGLFallback';
+import { describe, expect, it } from 'vitest';
 
 describe('WebGLFallback', () => {
   it('renderiza a mensagem de indisponibilidade', () => {

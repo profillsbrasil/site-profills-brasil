@@ -6,11 +6,12 @@ import { metadataDaPagina } from '@/lib/seo/metadata';
 import { breadcrumbSchema, catalogoSchema } from '@/lib/seo/schemas';
 
 import CatalogoMaquinas from './_components/catalogoMaquinas';
+import { ComparativoMaquinas } from './_components/comparativoMaquinas';
 
 export const metadata: Metadata = metadataDaPagina({
   titulo: 'Catálogo de máquinas envasadoras e embaladoras',
   descricao:
-    'Envasadoras, embaladoras, enfardadeiras e envolvedoras para líquidos, pastosos, pós e sólidos. Filtre por tipo de produto e de embalagem e compare as capacidades.',
+    'Envasadoras, embaladoras, enfardadeiras e envolvedoras para líquidos, pastosos, pós e sólidos. Filtre por produto e embalagem e compare as capacidades.',
   path: '/maquinas'
 });
 
@@ -28,6 +29,7 @@ export default function MaquinasPage() {
         Catálogo de máquinas envasadoras e embaladoras Profills
       </h1>
       <CatalogoMaquinas />
+      <ComparativoMaquinas />
     </>
   );
 }

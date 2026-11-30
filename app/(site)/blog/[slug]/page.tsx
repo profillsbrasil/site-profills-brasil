@@ -10,6 +10,7 @@ import { JsonLd } from '@/components/seo/jsonLd';
 import { minutosDeLeitura, outrosPosts } from '@/lib/blog/apresentacao';
 import { lerPublicado, listarPublicados } from '@/lib/blog/leitura';
 import { assuntos } from '@/lib/blog/tipos';
+import { descricaoDaMeta, tituloDaAba } from '@/lib/seo/metadata';
 import { breadcrumbSchema, postBlogSchema } from '@/lib/seo/schemas';
 import { OG_IMAGE, SITE_LOCALE, SITE_NAME } from '@/lib/seo/site';
 
@@ -42,8 +43,8 @@ export async function generateMetadata({ params }: PostPageProps) {
     : { url: OG_IMAGE, width: 1200, height: 630, alt: post.titulo };
 
   const metadata: Metadata = {
-    title: post.titulo,
-    description: post.resumo,
+    title: tituloDaAba(post.titulo),
+    description: descricaoDaMeta(post.resumo),
     alternates: { canonical: url },
     openGraph: {
       type: 'article',

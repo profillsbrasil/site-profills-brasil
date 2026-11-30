@@ -78,11 +78,6 @@ export const automacaoIndustrialRoboticaIntegrada: MaquinaCatalogo = {
       {
         rotulo: 'Energia, ar e segurança',
         valor: 'Dimensionados no projeto executivo'
-      },
-      {
-        rotulo: 'Observação',
-        valor:
-          'Não há ficha técnica única no catálogo; cadastrar como solução personalizada'
       }
     ]
   }

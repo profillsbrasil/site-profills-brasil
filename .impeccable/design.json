@@ -8,37 +8,95 @@
         "role": "neutral",
         "displayName": "Navy Base",
         "canonical": "oklch(0.2084 0.0417 266.3592)",
-        "tonalRamp": ["oklch(0.15 0.04 266)", "oklch(0.21 0.042 266)", "oklch(0.25 0.042 266)", "oklch(0.35 0.042 266)", "oklch(0.5 0.05 264)", "oklch(0.62 0.06 262)", "oklch(0.82 0.042 262)", "oklch(0.95 0.02 262)"]
+        "tonalRamp": [
+          "oklch(0.15 0.04 266)",
+          "oklch(0.21 0.042 266)",
+          "oklch(0.25 0.042 266)",
+          "oklch(0.35 0.042 266)",
+          "oklch(0.5 0.05 264)",
+          "oklch(0.62 0.06 262)",
+          "oklch(0.82 0.042 262)",
+          "oklch(0.95 0.02 262)"
+        ]
       },
       "azul-acao": {
         "role": "primary",
         "displayName": "Azul de Ação",
         "canonical": "oklch(0.6207 0.1894 259.9358)",
-        "tonalRamp": ["oklch(0.25 0.12 260)", "oklch(0.35 0.15 260)", "oklch(0.45 0.18 260)", "oklch(0.55 0.19 260)", "oklch(0.62 0.19 260)", "oklch(0.72 0.15 259)", "oklch(0.82 0.1 258)", "oklch(0.92 0.05 256)"]
+        "tonalRamp": [
+          "oklch(0.25 0.12 260)",
+          "oklch(0.35 0.15 260)",
+          "oklch(0.45 0.18 260)",
+          "oklch(0.55 0.19 260)",
+          "oklch(0.62 0.19 260)",
+          "oklch(0.72 0.15 259)",
+          "oklch(0.82 0.1 258)",
+          "oklch(0.92 0.05 256)"
+        ]
       },
       "azul-claro-texto": {
         "role": "neutral",
         "displayName": "Azul Claro de Texto",
         "canonical": "oklch(0.8206 0.0417 262)",
-        "tonalRamp": ["oklch(0.3 0.042 262)", "oklch(0.42 0.042 262)", "oklch(0.55 0.042 262)", "oklch(0.68 0.042 262)", "oklch(0.82 0.042 262)", "oklch(0.88 0.032 262)", "oklch(0.93 0.02 262)", "oklch(0.97 0.01 262)"]
+        "tonalRamp": [
+          "oklch(0.3 0.042 262)",
+          "oklch(0.42 0.042 262)",
+          "oklch(0.55 0.042 262)",
+          "oklch(0.68 0.042 262)",
+          "oklch(0.82 0.042 262)",
+          "oklch(0.88 0.032 262)",
+          "oklch(0.93 0.02 262)",
+          "oklch(0.97 0.01 262)"
+        ]
       },
       "navy-faixa": {
         "role": "neutral",
         "displayName": "Navy Faixa",
         "canonical": "oklch(0.2380 0.0430 266)",
-        "tonalRamp": ["oklch(0.16 0.043 266)", "oklch(0.2 0.043 266)", "oklch(0.238 0.043 266)", "oklch(0.3 0.043 266)", "oklch(0.45 0.05 264)", "oklch(0.6 0.055 263)", "oklch(0.78 0.045 262)", "oklch(0.93 0.02 262)"]
+        "tonalRamp": [
+          "oklch(0.16 0.043 266)",
+          "oklch(0.2 0.043 266)",
+          "oklch(0.238 0.043 266)",
+          "oklch(0.3 0.043 266)",
+          "oklch(0.45 0.05 264)",
+          "oklch(0.6 0.055 263)",
+          "oklch(0.78 0.045 262)",
+          "oklch(0.93 0.02 262)"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Título do hero em duas linhas; variante compacta via container query (7cqi) para linhas longas." },
-      "data": { "displayName": "Data (Mono)", "purpose": "Valores de spec e índices; exclusiva do Geist Mono." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título do hero em duas linhas; variante compacta via container query (7cqi) para linhas longas."
+      },
+      "data": {
+        "displayName": "Data (Mono)",
+        "purpose": "Valores de spec e índices; exclusiva do Geist Mono."
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-entrada", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Easing exponencial de entrada do Reveal do hero (máscaras sobem em cascata de 0.04s)." },
-      { "name": "marca-borda-ativa", "value": "16s linear infinite, delay i*2s", "purpose": "Hover automático dos chips de marca: overlay de borda accent pulsa em sequência." },
-      { "name": "hover-superficie", "value": "transition-colors 300ms", "purpose": "Transição padrão tracejado→sólido accent em placas, molduras e chips." },
-      { "name": "hero-flutua", "value": "translateY(-10px) alternado", "purpose": "Flutuação da embalagem no palco do hero." }
+      {
+        "name": "ease-entrada",
+        "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Easing exponencial de entrada do Reveal do hero (máscaras sobem em cascata de 0.04s)."
+      },
+      {
+        "name": "marca-borda-ativa",
+        "value": "16s linear infinite, delay i*2s",
+        "purpose": "Hover automático dos chips de marca: overlay de borda accent pulsa em sequência."
+      },
+      {
+        "name": "hover-superficie",
+        "value": "transition-colors 300ms",
+        "purpose": "Transição padrão tracejado→sólido accent em placas, molduras e chips."
+      },
+      {
+        "name": "hero-flutua",
+        "value": "translateY(-10px) alternado",
+        "purpose": "Flutuação da embalagem no palco do hero."
+      }
     ],
     "breakpoints": [
       { "name": "md", "value": "768px" },
@@ -116,10 +174,26 @@
       "Movimento funcional e discreto, sempre com fallback para prefers-reduced-motion"
     ],
     "rules": [
-      { "name": "A Regra da Cor Explícita", "body": "Dentro de .tema-navy, tokens semânticos; fora dela (hero, navbar, footer em bg-secondary), cores literais como #b6c5e2 — os tokens resolvem para o tema claro.", "section": "colors" },
-      { "name": "A Regra do Accent Raro", "body": "O Azul de Ação nunca vira fundo de seção nem texto corrido. Ele pontua: um botão, uma borda acesa, uma palavra no título.", "section": "colors" },
-      { "name": "A Regra do Leading Depois", "body": "Em cn(), leading-* sempre depois de text-[tamanho arbitrário] — o tailwind-merge descarta um leading declarado antes.", "section": "typography" },
-      { "name": "A Regra da Sombra Zero", "body": "Nenhum shadow sobre navy. Elevação = tom + borda. Card chapado? Suba um degrau de tom.", "section": "elevation" }
+      {
+        "name": "A Regra da Cor Explícita",
+        "body": "Dentro de .tema-navy, tokens semânticos; fora dela (hero, navbar, footer em bg-secondary), cores literais como #b6c5e2 — os tokens resolvem para o tema claro.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Accent Raro",
+        "body": "O Azul de Ação nunca vira fundo de seção nem texto corrido. Ele pontua: um botão, uma borda acesa, uma palavra no título.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Leading Depois",
+        "body": "Em cn(), leading-* sempre depois de text-[tamanho arbitrário] — o tailwind-merge descarta um leading declarado antes.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Sombra Zero",
+        "body": "Nenhum shadow sobre navy. Elevação = tom + borda. Card chapado? Suba um degrau de tom.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do separar seções e superfícies com linha tracejada rgba(148,178,235,0.22–0.3) — é a assinatura do sistema.",

@@ -5,6 +5,7 @@ import { BotaoEspecialista } from '@/components/indicacao/botaoEspecialista';
 import { GridPattern } from '@/components/layout/gridPatternBg';
 import { JsonLd } from '@/components/seo/jsonLd';
 import { getMaquinaBySlug, maquinasCatalogo } from '@/lib/data/maquinas';
+import { tituloDaAba } from '@/lib/seo/metadata';
 import { breadcrumbSchema, maquinaSchema } from '@/lib/seo/schemas';
 import { OG_IMAGE, SITE_LOCALE, SITE_NAME } from '@/lib/seo/site';
 
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: MaquinaPageProps) {
     : { url: OG_IMAGE, width: 1200, height: 630, alt: maquina.nomeCompleto };
 
   const metadata: Metadata = {
-    title: maquina.seo.titulo,
+    title: tituloDaAba(maquina.seo.titulo),
     description: maquina.seo.descricao,
     alternates: { canonical: url },
     openGraph: {

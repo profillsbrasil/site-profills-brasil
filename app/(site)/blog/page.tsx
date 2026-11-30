@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { SchemaDaPagina } from '@/components/seo/schemaDaPagina';
 import { montarListagem } from '@/lib/blog/apresentacao';
 import { listarPublicados } from '@/lib/blog/leitura';
 import { type ResumoPublicado, assuntos, ehAssunto } from '@/lib/blog/tipos';
@@ -14,12 +15,14 @@ import {
   classeWrap
 } from './_components/pagina-blog';
 
-export const metadata = metadataDaPagina({
+const pagina = {
   titulo: 'Blog',
   descricao:
     'Novidades da Profills: máquinas novas, embalagens, parceiros, eventos e avisos da fábrica.',
   path: '/blog'
-});
+};
+
+export const metadata = metadataDaPagina(pagina);
 
 const classeChip =
   'inline-flex items-center gap-2 rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-[rgba(15,23,42,0.72)] px-3 py-1.5 text-[0.8rem] text-[#b6c5e2] transition-colors duration-300 hover:border-solid hover:border-accent hover:text-white focus-visible:border-solid focus-visible:border-accent focus-visible:text-white focus-visible:outline-none aria-[current=page]:border-solid aria-[current=page]:border-accent aria-[current=page]:text-white';
@@ -77,6 +80,7 @@ export default async function BlogPage({
 
   return (
     <PaginaBlog tela='listagem'>
+      <SchemaDaPagina {...pagina} tipo='Blog' />
       <header className='border-b border-dashed border-[rgba(148,178,235,0.22)]'>
         <div className={`${classeWrap} pt-14 pb-9`}>
           <h1 className='max-w-[16ch] text-[clamp(1.9rem,3.9vw,3.5rem)] leading-[1.06] font-extrabold tracking-tight text-balance'>

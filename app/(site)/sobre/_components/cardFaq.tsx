@@ -60,7 +60,7 @@ export const faqQuestoes: FAQ[] = [
       'Especialistas em envase, com fábrica própria e produção sob medida.',
     topicos: [
       'Experiência em diferentes portes e segmentos.',
-      '+300 clientes no Brasil e América do Sul.',
+      '+1.200 clientes no Brasil e América do Sul.',
       'Instalação, garantia de 6 meses e reposição de peças.',
       'Projetos especiais e consultoria de layout fabril.',
       'Compromisso com prazos e qualidade.'
@@ -137,7 +137,9 @@ export default function CardFaq() {
                 <AccordionTrigger className='hover:text-accent flex w-full border-b bg-muted px-4 py-3 text-left text-base font-semibold text-foreground transition-colors md:px-6 md:py-4 md:text-lg'>
                   {faq.pergunta}
                 </AccordionTrigger>
-                <AccordionContent className='bg-background flex w-full flex-col gap-4 px-4 pt-2 pb-4 md:px-6 md:pb-6'>
+                <AccordionContent
+                  forceMount
+                  className='bg-background flex w-full flex-col gap-4 px-4 pt-2 pb-4 md:px-6 md:pb-6'>
                   <p className='leading-relaxed text-muted-foreground'>
                     {faq.resposta}
                   </p>

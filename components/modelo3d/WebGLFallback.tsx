@@ -11,20 +11,20 @@ const variantStyles = {
     iconWrap: 'border-accent/30 bg-accent/10',
     icon: 'text-accent',
     title: 'text-white',
-    text: 'text-white/60',
+    text: 'text-white/60'
   },
   light: {
     card: 'border-border bg-muted',
     iconWrap: 'border-border bg-background',
     icon: 'text-muted-foreground',
     title: 'text-foreground',
-    text: 'text-muted-foreground',
-  },
+    text: 'text-muted-foreground'
+  }
 } as const;
 
 export function WebGLFallback({
   className = '',
-  variant = 'light',
+  variant = 'light'
 }: WebGLFallbackProps) {
   const s = variantStyles[variant];
 

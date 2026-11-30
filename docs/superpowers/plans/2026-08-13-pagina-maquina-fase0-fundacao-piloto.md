@@ -66,6 +66,7 @@ Não tocar nesta fase: `maquinasData.ts` (listagem/home/montar-maquina seguem co
 ### Task 1: Modelo de dados + ficha do piloto + testes de integridade
 
 **Files:**
+
 - Create: `lib/data/maquinas/types.ts`
 - Create: `lib/data/maquinas/redirects.ts`
 - Create: `lib/data/maquinas/index.ts`
@@ -74,6 +75,7 @@ Não tocar nesta fase: `maquinasData.ts` (listagem/home/montar-maquina seguem co
 - Test: `lib/data/maquinas/integridade.test.ts`
 
 **Interfaces:**
+
 - Consumes: nada (fundação).
 - Produces: `MaquinaCatalogo`, `EspecificacaoItem`, `CategoriaCatalogo`, `CategoriaProduto` (types.ts); `maquinasCatalogo: MaquinaCatalogo[]`, `getMaquinaBySlug(slug: string): MaquinaCatalogo | undefined` (index.ts); `maquinaRedirects: { legacyId: number; slug: string }[]` (redirects.ts).
 
@@ -95,13 +97,11 @@ done
 `lib/data/maquinas/integridade.test.ts`:
 
 ```ts
+import { getMaquinaBySlug, maquinasCatalogo } from './index';
+import { maquinaRedirects } from './redirects';
 import fs from 'node:fs';
 import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
-
-import { maquinasCatalogo, getMaquinaBySlug } from './index';
-import { maquinaRedirects } from './redirects';
 
 describe('integridade do registry de máquinas', () => {
   it('tem slugs únicos', () => {
@@ -306,26 +306,38 @@ export const envasadoraStandUpPouchSpeed: MaquinaCatalogo = {
     ]
   },
   imagens: { maquina: imgMaquina, embalagem: imgEmbalagem },
-  embalagem3d: { glb: '/embalagens-3d/pouch.glb', cameraOrbit: '27deg 80deg 100%' },
+  embalagem3d: {
+    glb: '/embalagens-3d/pouch.glb',
+    cameraOrbit: '27deg 80deg 100%'
+  },
   specsEmbalagem: [
     { rotulo: 'Largura do filme', valor: '320 a 650 mm' },
     { rotulo: 'Espessura do filme', valor: '130 a 160 µm' },
     { rotulo: 'Largura final da embalagem', valor: '125 a 280 mm' },
     { rotulo: 'Comprimento final da embalagem', valor: '100 a 200 mm' },
-    { rotulo: 'Materiais compatíveis', valor: 'PET + PE; PET + PE + alumínio; BOPP; BOPA; EVOH' },
+    {
+      rotulo: 'Materiais compatíveis',
+      valor: 'PET + PE; PET + PE + alumínio; BOPP; BOPA; EVOH'
+    },
     { rotulo: 'Tipos de produto', valor: 'Líquidos, pós e alguns sólidos' }
   ],
   specsMaquina: [
     { rotulo: 'Capacidade de produção', valor: 'Até 5.400 unidades/hora' },
     { rotulo: 'Sistema de datação', valor: 'Inkjet ou hot stamping' },
-    { rotulo: 'Sistema de dosagem', valor: 'Temporizado, bomba positiva ou volumétrico' },
+    {
+      rotulo: 'Sistema de dosagem',
+      valor: 'Temporizado, bomba positiva ou volumétrico'
+    },
     { rotulo: 'Tensão operativa', valor: '220 V / 60 Hz' },
     { rotulo: 'Potência ativa instalada', valor: '8,97 kW' },
     { rotulo: 'Consumo de energia', valor: '6,65 kWh' },
     { rotulo: 'Comando', valor: 'CLP com IHM touchscreen' },
     { rotulo: 'Consumo de ar', valor: '349 L/min' },
     { rotulo: 'Área de operação', valor: '5.300 x 3.300 mm' },
-    { rotulo: 'Material de fabricação', valor: 'Aço inoxidável AISI 304, alumínio, policarbonato e aço carbono' }
+    {
+      rotulo: 'Material de fabricação',
+      valor: 'Aço inoxidável AISI 304, alumínio, policarbonato e aço carbono'
+    }
   ],
   capacidadeMaxima: 5400,
   embalagensCompativeis: ['Pouch'],
@@ -346,7 +358,9 @@ import type { MaquinaCatalogo } from './types';
 export * from './types';
 export { maquinaRedirects } from './redirects';
 
-export const maquinasCatalogo: MaquinaCatalogo[] = [envasadoraStandUpPouchSpeed];
+export const maquinasCatalogo: MaquinaCatalogo[] = [
+  envasadoraStandUpPouchSpeed
+];
 
 export function getMaquinaBySlug(slug: string): MaquinaCatalogo | undefined {
   return maquinasCatalogo.find((m) => m.slug === slug);
@@ -370,20 +384,21 @@ git commit -m "feat: modelo de dados do catálogo 2026 + piloto"
 ### Task 2: Redirects 301 no next.config
 
 **Files:**
+
 - Modify: `lib/data/maquinas/redirects.ts` (adiciona helper)
 - Modify: `next.config.ts:26-34`
 - Test: `lib/data/maquinas/redirects.test.ts`
 
 **Interfaces:**
+
 - Consumes: `maquinaRedirects` (Task 1).
 - Produces: `buildMaquinaRedirects(): { source: string; destination: string; permanent: boolean }[]` (redirects.ts).
 
 - [ ] **Step 1: Teste falhando** — `lib/data/maquinas/redirects.test.ts`:
 
 ```ts
-import { describe, expect, it } from 'vitest';
-
 import { buildMaquinaRedirects } from './redirects';
+import { describe, expect, it } from 'vitest';
 
 describe('buildMaquinaRedirects', () => {
   it('gera 301 de id antigo para slug', () => {
@@ -414,7 +429,9 @@ Expected: FAIL ("buildMaquinaRedirects is not a function").
 
 ```ts
 /** id 18 (Doypack) saiu do catálogo 2026 — decisão 4 do spec. */
-const REDIRECT_REMOVIDAS = [{ source: '/maquinas/18', destination: '/maquinas' }];
+const REDIRECT_REMOVIDAS = [
+  { source: '/maquinas/18', destination: '/maquinas' }
+];
 
 export function buildMaquinaRedirects() {
   return [
@@ -466,11 +483,13 @@ git commit -m "feat: redirects 301 das URLs antigas de máquinas"
 ### Task 3: Rota `[slug]` com SSG + metadata (esqueleto da página)
 
 **Files:**
+
 - Rename: `app/(site)/maquinas/[maquinaId]/` → `app/(site)/maquinas/[slug]/` (via `git mv`)
 - Rewrite: `app/(site)/maquinas/[slug]/page.tsx`
 - Test: `app/(site)/maquinas/[slug]/__tests__/page.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `getMaquinaBySlug`, `maquinasCatalogo` (Task 1).
 - Produces: `MaquinaPage` (default export, Server Component async com `params: Promise<{ slug: string }>`), `generateStaticParams`, `generateMetadata`. Os componentes de bloco (Tasks 4–12) serão montados dentro dele na Task 13.
 
@@ -486,9 +505,9 @@ git mv "app/(site)/maquinas/[maquinaId]" "app/(site)/maquinas/[slug]"
 
 ```tsx
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 
 import MaquinaPage, { generateMetadata, generateStaticParams } from '../page';
+import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/navigation', () => ({
   notFound: vi.fn(() => {
@@ -496,7 +515,9 @@ vi.mock('next/navigation', () => ({
   })
 }));
 
-const paramsDoPiloto = Promise.resolve({ slug: 'envasadora-stand-up-pouch-speed' });
+const paramsDoPiloto = Promise.resolve({
+  slug: 'envasadora-stand-up-pouch-speed'
+});
 
 describe('página de máquina', () => {
   it('gera params estáticos para todas as máquinas do registry', async () => {
@@ -580,7 +601,9 @@ export default async function MaquinaPage({ params }: MaquinaPageProps) {
         <h1 className='pt-10 text-2xl font-bold md:text-4xl'>
           {maquina.nomeCompleto}
         </h1>
-        <p className='text-muted-foreground mt-4 max-w-2xl'>{maquina.headline}</p>
+        <p className='text-muted-foreground mt-4 max-w-2xl'>
+          {maquina.headline}
+        </p>
       </div>
     </div>
   );
@@ -608,10 +631,12 @@ git commit -m "feat: rota de máquina por slug com SSG e metadata"
 ### Task 4: `subNavMaquina` — sub-nav sticky com âncoras derivadas
 
 **Files:**
+
 - Create: `app/(site)/maquinas/[slug]/_components/subNavMaquina.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/subNavMaquina.test.tsx`
 
 **Interfaces:**
+
 - Consumes: nada do registry (recebe props).
 - Produces: `SubNavMaquina({ nome, secoes, children }: { nome: string; secoes: { id: string; rotulo: string }[]; children?: React.ReactNode })` — client component; `children` é o slot do CTA (o botão do modal entra na Task 13). As âncoras vêm das seções efetivamente renderizadas (decisão do spec §3.1).
 
@@ -619,9 +644,9 @@ git commit -m "feat: rota de máquina por slug com SSG e metadata"
 
 ```tsx
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 
 import { SubNavMaquina } from '../subNavMaquina';
+import { describe, expect, it } from 'vitest';
 
 const secoes = [
   { id: 'visao-geral', rotulo: 'Visão geral' },
@@ -703,22 +728,23 @@ git commit -m "feat: sub-nav sticky da página de máquina"
 ### Task 5: `heroDossie` — hero "dossiê industrial"
 
 **Files:**
+
 - Create: `app/(site)/maquinas/[slug]/_components/heroDossie.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/heroDossie.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `MaquinaCatalogo` (Task 1); `NumberTicker` (`@/components/magicui/number-ticker`); `AnimatedContainer` (`@/components/AnimatedContainer`).
 - Produces: `HeroDossie({ maquina, children }: { maquina: MaquinaCatalogo; children?: React.ReactNode })` — `children` = slot dos CTAs (Task 13). Regras do spec §3.2: mini-tabela usa `destaqueHero` (fallback: 3 primeiros de `specsMaquina`); NumberTicker só quando `capacidadeMaxima` existe.
 
 - [ ] **Step 1: Teste falhando** — `__tests__/heroDossie.test.tsx`:
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render, screen } from '@testing-library/react';
 
 import { HeroDossie } from '../heroDossie';
+import { describe, expect, it } from 'vitest';
 
 describe('HeroDossie', () => {
   it('renderiza H1, headline, categoria e página do catálogo', () => {
@@ -770,7 +796,9 @@ function Cantoneiras() {
       <span className={cn(base, '-top-px -left-px border-t-2 border-l-2')} />
       <span className={cn(base, '-top-px -right-px border-t-2 border-r-2')} />
       <span className={cn(base, '-bottom-px -left-px border-b-2 border-l-2')} />
-      <span className={cn(base, '-right-px -bottom-px border-r-2 border-b-2')} />
+      <span
+        className={cn(base, '-right-px -bottom-px border-r-2 border-b-2')}
+      />
     </>
   );
 }
@@ -814,12 +842,15 @@ export function HeroDossie({ maquina, children }: HeroDossieProps) {
                     {item.rotulo}
                   </dt>
                   <dd className='text-right text-sm font-semibold text-white'>
-                    {item.rotulo === 'Capacidade' && maquina.capacidadeMaxima ? (
+                    {item.rotulo === 'Capacidade' &&
+                    maquina.capacidadeMaxima ? (
                       <span data-ticker>
                         até{' '}
                         <NumberTicker
                           value={maquina.capacidadeMaxima}
-                          startValue={Math.floor(maquina.capacidadeMaxima * 0.5)}
+                          startValue={Math.floor(
+                            maquina.capacidadeMaxima * 0.5
+                          )}
                           className='font-semibold text-white'
                         />{' '}
                         un/h
@@ -867,27 +898,30 @@ git commit -m "feat: hero dossiê da página de máquina"
 ### Task 6: `visaoGeral` — texto descritivo + placa de recursos
 
 **Files:**
+
 - Create: `app/(site)/maquinas/[slug]/_components/visaoGeral.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/visaoGeral.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `MaquinaCatalogo`.
 - Produces: `VisaoGeral({ maquina }: { maquina: MaquinaCatalogo })` — Server Component; raiz com `id='visao-geral'` (âncora do sub-nav).
 
 - [ ] **Step 1: Teste falhando**:
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render, screen } from '@testing-library/react';
 
 import { VisaoGeral } from '../visaoGeral';
+import { describe, expect, it } from 'vitest';
 
 describe('VisaoGeral', () => {
   it('renderiza o descritivo e todos os recursos', () => {
     render(<VisaoGeral maquina={piloto} />);
-    expect(screen.getByText(/solução mecânica de alta velocidade/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/solução mecânica de alta velocidade/)
+    ).toBeInTheDocument();
     for (const recurso of piloto.recursos) {
       expect(screen.getByText(recurso)).toBeInTheDocument();
     }
@@ -918,7 +952,9 @@ export function VisaoGeral({ maquina }: { maquina: MaquinaCatalogo }) {
     <section id='visao-geral' className='scroll-mt-28 py-10 md:py-14'>
       <AnimatedContainer className='flex flex-col gap-8 md:flex-row'>
         <div className='md:w-3/5'>
-          <h2 className='text-lg font-bold text-white md:text-xl'>Visão geral</h2>
+          <h2 className='text-lg font-bold text-white md:text-xl'>
+            Visão geral
+          </h2>
           <p className='text-muted-foreground mt-3 leading-relaxed'>
             {maquina.descritivo}
           </p>
@@ -934,7 +970,9 @@ export function VisaoGeral({ maquina }: { maquina: MaquinaCatalogo }) {
               </h3>
               <ul className='mt-3 space-y-2'>
                 {maquina.recursos.map((r) => (
-                  <li key={r} className='text-muted-foreground flex gap-2 text-sm'>
+                  <li
+                    key={r}
+                    className='text-muted-foreground flex gap-2 text-sm'>
                     <span className='text-accent'>▸</span>
                     {r}
                   </li>
@@ -958,10 +996,12 @@ export function VisaoGeral({ maquina }: { maquina: MaquinaCatalogo }) {
 ### Task 7: `videoMaquina` — bloco pronto-mas-oculto
 
 **Files:**
+
 - Create: `app/(site)/maquinas/[slug]/_components/videoMaquina.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/videoMaquina.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `MaquinaCatalogo['video']`.
 - Produces: `VideoMaquina({ video, nome }: { video?: { src: string; poster?: string }; nome: string })` — retorna `null` sem vídeo (regra do docx: nunca quadro vazio); com vídeo, `<section id='video'>` com `<video controls preload='metadata'>`.
 
@@ -969,9 +1009,9 @@ export function VisaoGeral({ maquina }: { maquina: MaquinaCatalogo }) {
 
 ```tsx
 import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 
 import { VideoMaquina } from '../videoMaquina';
+import { describe, expect, it } from 'vitest';
 
 describe('VideoMaquina', () => {
   it('não renderiza NADA sem vídeo (nem section, nem placeholder)', () => {
@@ -983,7 +1023,10 @@ describe('VideoMaquina', () => {
     const { container } = render(
       <VideoMaquina
         nome='Pouch Speed'
-        video={{ src: '/videos/maquinas/teste.mp4', poster: '/videos/maquinas/teste.webp' }}
+        video={{
+          src: '/videos/maquinas/teste.mp4',
+          poster: '/videos/maquinas/teste.webp'
+        }}
       />
     );
     const video = container.querySelector('video');
@@ -1039,11 +1082,13 @@ export function VideoMaquina({ video, nome }: VideoMaquinaProps) {
 ### Task 8: `aplicacoesProdutos` — miniaturas + expansível SEO
 
 **Files:**
+
 - Create: `lib/data/maquinas/categorias-produto.ts`
 - Create: `app/(site)/maquinas/[slug]/_components/aplicacoesProdutos.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/aplicacoesProdutos.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `CategoriaProduto`, `MaquinaCatalogo['aplicacoes']`; imagens de `lib/images/catalogo2026/produtos/`.
 - Produces: `categoriasProdutoInfo: Record<CategoriaProduto, { rotulo: string; img: StaticImageData }>` (categorias-produto.ts); `AplicacoesProdutos({ aplicacoes }: { aplicacoes: MaquinaCatalogo['aplicacoes'] })` com âncora `id='aplicacoes'`. Lista de produtos dentro de `<details>` nativo — **conteúdo no DOM mesmo fechado** (regra SEO do docx).
 
@@ -1075,12 +1120,11 @@ export const categoriasProdutoInfo: Record<
 - [ ] **Step 2: Teste falhando**:
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render, screen } from '@testing-library/react';
 
 import { AplicacoesProdutos } from '../aplicacoesProdutos';
+import { describe, expect, it } from 'vitest';
 
 describe('AplicacoesProdutos', () => {
   it('renderiza subtítulo (categoriaPrincipal) e uma miniatura por categoria', () => {
@@ -1094,7 +1138,9 @@ describe('AplicacoesProdutos', () => {
   it('mantém os 23 produtos no DOM mesmo com o expansível fechado (SEO)', () => {
     render(<AplicacoesProdutos aplicacoes={piloto.aplicacoes} />);
     expect(screen.getByText('Ração pet')).toBeInTheDocument();
-    expect(screen.getByText(/Ver produtos compatíveis \(23\)/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Ver produtos compatíveis \(23\)/)
+    ).toBeInTheDocument();
   });
 
   it('mostra só as miniaturas das categorias da máquina', () => {
@@ -1154,8 +1200,8 @@ export function AplicacoesProdutos({
             </ul>
           </details>
           <p className='text-muted-foreground/50 mt-3 max-w-md text-xs italic'>
-            Exemplos editoriais, sujeitos à validação técnica com produto, volume,
-            embalagem e dosador.
+            Exemplos editoriais, sujeitos à validação técnica com produto,
+            volume, embalagem e dosador.
           </p>
         </div>
 
@@ -1193,22 +1239,23 @@ export function AplicacoesProdutos({
 ### Task 9: `embalagemBloco` — specs do filme + 3D com fallback
 
 **Files:**
+
 - Create: `app/(site)/maquinas/[slug]/_components/embalagemBloco.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/embalagemBloco.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `MaquinaCatalogo`; `OptimizedEmbalagem3d` (`@/components/modelo3d/optimizedEmbalagem3d`, props `modelSrc`/`cameraOrbit`/`alt` — importado via `next/dynamic` com `ssr: false`, padrão do repo).
 - Produces: `EmbalagemBloco({ maquina }: { maquina: MaquinaCatalogo })`, âncora `id='embalagem'`. Com `embalagem3d` → 3D; sem → `<Image>` da embalagem.
 
 - [ ] **Step 1: Teste falhando** (mocka o componente 3D — jsdom não tem WebGL):
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render, screen } from '@testing-library/react';
 
 import { EmbalagemBloco } from '../embalagemBloco';
+import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/dynamic', () => ({
   default: () =>
@@ -1322,22 +1369,23 @@ export function EmbalagemBloco({ maquina }: { maquina: MaquinaCatalogo }) {
 ### Task 10: `fichaTecnica` — duas placas gêmeas + disclaimers
 
 **Files:**
+
 - Create: `app/(site)/maquinas/[slug]/_components/fichaTecnica.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/fichaTecnica.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `MaquinaCatalogo`.
 - Produces: `FichaTecnica({ maquina }: { maquina: MaquinaCatalogo })`, âncora `id='ficha-tecnica'`. Disclaimers obrigatórios (spec §4): o de capacidade ("A produção varia conforme produto, volume, embalagem e configuração do projeto.") e o de fonte ("Fonte: Catálogo de Máquinas Profills 2026").
 
 - [ ] **Step 1: Teste falhando**:
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render, screen } from '@testing-library/react';
 
 import { FichaTecnica } from '../fichaTecnica';
+import { describe, expect, it } from 'vitest';
 
 describe('FichaTecnica', () => {
   it('renderiza as duas placas com todos os campos', () => {
@@ -1352,15 +1400,22 @@ describe('FichaTecnica', () => {
   it('renderiza os dois disclaimers editoriais do docx', () => {
     render(<FichaTecnica maquina={piloto} />);
     expect(
-      screen.getByText(/A produção varia conforme produto, volume, embalagem e configuração do projeto/)
+      screen.getByText(
+        /A produção varia conforme produto, volume, embalagem e configuração do projeto/
+      )
     ).toBeInTheDocument();
-    expect(screen.getByText(/Fonte: Catálogo de Máquinas Profills 2026/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Fonte: Catálogo de Máquinas Profills 2026/)
+    ).toBeInTheDocument();
   });
 
   it('não renderiza linha para campo ausente (arrays curtos não quebram)', () => {
     render(
       <FichaTecnica
-        maquina={{ ...piloto, specsMaquina: [{ rotulo: 'Comando', valor: 'CLP' }] }}
+        maquina={{
+          ...piloto,
+          specsMaquina: [{ rotulo: 'Comando', valor: 'CLP' }]
+        }}
       />
     );
     expect(screen.queryByText('Potência ativa instalada')).toBeNull();
@@ -1390,7 +1445,9 @@ function PlacaSpecs({
 }) {
   return (
     <div className='relative flex-1 border border-dashed border-[rgba(148,178,235,0.35)] bg-slate-900/60 p-5'>
-      <span className='text-accent/60 absolute -top-2 -left-1 font-mono text-xs'>+</span>
+      <span className='text-accent/60 absolute -top-2 -left-1 font-mono text-xs'>
+        +
+      </span>
       <h3 className='flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-white uppercase'>
         <span className='bg-accent inline-block h-1.5 w-1.5' />
         {titulo}
@@ -1403,7 +1460,9 @@ function PlacaSpecs({
             <dt className='text-muted-foreground/70 text-[11px] tracking-wider uppercase'>
               {item.rotulo}
             </dt>
-            <dd className='max-w-[60%] text-right text-sm text-white'>{item.valor}</dd>
+            <dd className='max-w-[60%] text-right text-sm text-white'>
+              {item.valor}
+            </dd>
           </div>
         ))}
       </dl>
@@ -1416,7 +1475,9 @@ export function FichaTecnica({ maquina }: { maquina: MaquinaCatalogo }) {
   return (
     <section id='ficha-tecnica' className='scroll-mt-28 py-10 md:py-14'>
       <AnimatedContainer>
-        <h2 className='text-lg font-bold text-white md:text-xl'>Ficha técnica</h2>
+        <h2 className='text-lg font-bold text-white md:text-xl'>
+          Ficha técnica
+        </h2>
         <p className='text-muted-foreground/70 mt-1 font-mono text-xs tracking-wider'>
           Fonte: Catálogo de Máquinas Profills 2026
         </p>
@@ -1436,8 +1497,8 @@ export function FichaTecnica({ maquina }: { maquina: MaquinaCatalogo }) {
         </div>
 
         <p className='text-muted-foreground/50 mt-3 text-xs italic'>
-          Valores máximos de referência. A produção varia conforme produto, volume,
-          embalagem e configuração do projeto.
+          Valores máximos de referência. A produção varia conforme produto,
+          volume, embalagem e configuração do projeto.
         </p>
       </AnimatedContainer>
     </section>
@@ -1454,6 +1515,7 @@ export function FichaTecnica({ maquina }: { maquina: MaquinaCatalogo }) {
 ### Task 11: CTAs — modal adaptado + WhatsApp + `conversao`
 
 **Files:**
+
 - Create: `lib/utils/whatsapp.ts`
 - Test: `lib/utils/whatsapp.test.ts`
 - Modify: `app/(site)/maquinas/[slug]/_components/specificationModal.tsx` (props desacopladas + copy nova)
@@ -1461,6 +1523,7 @@ export function FichaTecnica({ maquina }: { maquina: MaquinaCatalogo }) {
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/conversao.test.tsx`
 
 **Interfaces:**
+
 - Consumes: modal existente (form + `POST /api/specifications` — **API e schema zod não mudam nesta fase**; payload continua `{ maquinaId: number, maquinaNome: string, ... }`).
 - Produces: `waLink(numero: string, mensagem: string): string` e `WHATSAPP_VENDAS = '5541997851998'` (whatsapp.ts); `SpecificationModal({ maquinaId, maquinaNome, triggerClassName }: { maquinaId: number; maquinaNome: string; triggerClassName?: string })`; `Conversao({ maquina }: { maquina: MaquinaCatalogo })` com âncora `id='contato'`.
 - Nota: o piloto tem `legacyId: 16` → `maquinaId={maquina.legacyId ?? 0}`. O schema exige `min(1)`; as 3 máquinas sem legacyId só entram na fase 2, e a migração do payload para slug é fase 3 — registrar num TODO no código.
@@ -1468,9 +1531,8 @@ export function FichaTecnica({ maquina }: { maquina: MaquinaCatalogo }) {
 - [ ] **Step 1: Teste falhando de `waLink`** — `lib/utils/whatsapp.test.ts`:
 
 ```ts
+import { WHATSAPP_VENDAS, waLink } from './whatsapp';
 import { describe, expect, it } from 'vitest';
-
-import { waLink, WHATSAPP_VENDAS } from './whatsapp';
 
 describe('waLink', () => {
   it('monta URL do wa.me com mensagem URL-encoded', () => {
@@ -1534,22 +1596,28 @@ export default function SpecificationModal({
 - [ ] **Step 6: Teste falhando da `Conversao`** — `__tests__/conversao.test.tsx`:
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render, screen } from '@testing-library/react';
 
 import { Conversao } from '../conversao';
+import { describe, expect, it } from 'vitest';
 
 describe('Conversao', () => {
   it('tem o CTA de proposta e o link de especialista no WhatsApp', () => {
     render(<Conversao maquina={piloto} />);
     expect(
-      screen.getByRole('button', { name: /Solicitar proposta técnica e comercial/i })
+      screen.getByRole('button', {
+        name: /Solicitar proposta técnica e comercial/i
+      })
     ).toBeInTheDocument();
     const wa = screen.getByRole('link', { name: /Falar com um especialista/i });
-    expect(wa).toHaveAttribute('href', expect.stringContaining('wa.me/5541997851998'));
-    expect(wa.getAttribute('href')).toContain(encodeURIComponent('Linha Pouch Speed'));
+    expect(wa).toHaveAttribute(
+      'href',
+      expect.stringContaining('wa.me/5541997851998')
+    );
+    expect(wa.getAttribute('href')).toContain(
+      encodeURIComponent('Linha Pouch Speed')
+    );
   });
 
   it('não renderiza nenhum link para montar-maquina (CTA proibido)', () => {
@@ -1566,7 +1634,7 @@ describe('Conversao', () => {
 ```tsx
 import { AnimatedContainer } from '@/components/AnimatedContainer';
 import type { MaquinaCatalogo } from '@/lib/data/maquinas';
-import { waLink, WHATSAPP_VENDAS } from '@/lib/utils/whatsapp';
+import { WHATSAPP_VENDAS, waLink } from '@/lib/utils/whatsapp';
 
 import SpecificationModal from './specificationModal';
 
@@ -1610,31 +1678,40 @@ export function Conversao({ maquina }: { maquina: MaquinaCatalogo }) {
 ### Task 12: `relacionadas` — algoritmo + bloco
 
 **Files:**
+
 - Create: `lib/data/maquinas/relacionadas.ts`
 - Test: `lib/data/maquinas/relacionadas.test.ts`
 - Create: `app/(site)/maquinas/[slug]/_components/relacionadas.tsx`
 - Test: `app/(site)/maquinas/[slug]/_components/__tests__/relacionadas.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `MaquinaCatalogo`, `maquinasCatalogo`.
 - Produces: `getMaquinasRelacionadas(maquina: MaquinaCatalogo, todas: MaquinaCatalogo[], limite?: number): MaquinaCatalogo[]` (algoritmo do spec §3.9); `Relacionadas({ maquina }: { maquina: MaquinaCatalogo })` — some quando não há relacionadas (caso do piloto na fase 0).
 
 - [ ] **Step 1: Teste falhando do algoritmo** — `lib/data/maquinas/relacionadas.test.ts`:
 
 ```ts
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from './envasadora-stand-up-pouch-speed';
 import { getMaquinasRelacionadas } from './relacionadas';
 import type { MaquinaCatalogo } from './types';
+import { describe, expect, it } from 'vitest';
 
 // Fixture mínima: só os campos que o algoritmo lê importam para o teste.
 function fixture(overrides: Partial<MaquinaCatalogo>): MaquinaCatalogo {
   return { ...piloto, ...overrides } as MaquinaCatalogo;
 }
 
-const mesmaCateg1 = fixture({ slug: 'a', capacidadeMaxima: 5400, embalagensCompativeis: ['Pouch'] });
-const mesmaCateg2 = fixture({ slug: 'b', capacidadeMaxima: 900, embalagensCompativeis: ['Pouch'] });
+const mesmaCateg1 = fixture({
+  slug: 'a',
+  capacidadeMaxima: 5400,
+  embalagensCompativeis: ['Pouch']
+});
+const mesmaCateg2 = fixture({
+  slug: 'b',
+  capacidadeMaxima: 900,
+  embalagensCompativeis: ['Pouch']
+});
 const outraCategComEmbalagem = fixture({
   slug: 'c',
   categoria: 'Embalagens flexíveis',
@@ -1649,7 +1726,11 @@ const semRelacao = fixture({
 describe('getMaquinasRelacionadas', () => {
   it('exclui a própria máquina e prioriza mesma categoria por proximidade de capacidade', () => {
     const resultado = getMaquinasRelacionadas(piloto, [
-      piloto, mesmaCateg2, mesmaCateg1, outraCategComEmbalagem, semRelacao
+      piloto,
+      mesmaCateg2,
+      mesmaCateg1,
+      outraCategComEmbalagem,
+      semRelacao
     ]);
     expect(resultado.map((m) => m.slug)).toEqual(['a', 'b', 'c']);
   });
@@ -1696,13 +1777,21 @@ export function getMaquinasRelacionadas(
 
   const pontuar = (m: MaquinaCatalogo) => ({
     maquina: m,
-    embalagens: intersecao(m.embalagensCompativeis, maquina.embalagensCompativeis),
-    capacidade: difRelativaCapacidade(m.capacidadeMaxima, maquina.capacidadeMaxima)
+    embalagens: intersecao(
+      m.embalagensCompativeis,
+      maquina.embalagensCompativeis
+    ),
+    capacidade: difRelativaCapacidade(
+      m.capacidadeMaxima,
+      maquina.capacidadeMaxima
+    )
   });
 
   const ordenar = (lista: ReturnType<typeof pontuar>[]) =>
     lista
-      .sort((a, b) => b.embalagens - a.embalagens || a.capacidade - b.capacidade)
+      .sort(
+        (a, b) => b.embalagens - a.embalagens || a.capacidade - b.capacidade
+      )
       .map((x) => x.maquina);
 
   const mesmaCategoria = ordenar(
@@ -1724,12 +1813,11 @@ export function getMaquinasRelacionadas(
 - [ ] **Step 5: Teste falhando do componente** — `__tests__/relacionadas.test.tsx`:
 
 ```tsx
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
 import { envasadoraStandUpPouchSpeed as piloto } from '@/lib/data/maquinas/envasadora-stand-up-pouch-speed';
+import { render } from '@testing-library/react';
 
 import { Relacionadas } from '../relacionadas';
+import { describe, expect, it } from 'vitest';
 
 describe('Relacionadas', () => {
   it('não renderiza nada quando o registry só tem a própria máquina (fase 0)', () => {
@@ -1748,7 +1836,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { AnimatedContainer } from '@/components/AnimatedContainer';
-import { maquinasCatalogo, type MaquinaCatalogo } from '@/lib/data/maquinas';
+import { type MaquinaCatalogo, maquinasCatalogo } from '@/lib/data/maquinas';
 import { getMaquinasRelacionadas } from '@/lib/data/maquinas/relacionadas';
 
 export function Relacionadas({ maquina }: { maquina: MaquinaCatalogo }) {
@@ -1758,7 +1846,9 @@ export function Relacionadas({ maquina }: { maquina: MaquinaCatalogo }) {
   return (
     <section className='border-t border-dashed border-[rgba(148,178,235,0.18)] py-10 md:py-14'>
       <AnimatedContainer>
-        <h2 className='text-base font-bold text-white'>Máquinas relacionadas</h2>
+        <h2 className='text-base font-bold text-white'>
+          Máquinas relacionadas
+        </h2>
         <div className='mt-4 grid grid-cols-1 gap-4 md:grid-cols-3'>
           {relacionadas.map((m) => (
             <Link
@@ -1794,10 +1884,12 @@ export function Relacionadas({ maquina }: { maquina: MaquinaCatalogo }) {
 ### Task 13: Montagem final da página + verificação no browser
 
 **Files:**
+
 - Modify: `app/(site)/maquinas/[slug]/page.tsx` (troca o esqueleto pela composição completa)
 - Modify: `app/(site)/maquinas/[slug]/__tests__/page.test.tsx` (asserções de composição)
 
 **Interfaces:**
+
 - Consumes: todos os componentes das Tasks 4–12.
 - Produces: página completa do template padrão.
 
@@ -1860,14 +1952,19 @@ export default async function MaquinaPage({ params }: MaquinaPageProps) {
               maquinaNome={maquina.nome}
             />
             <a
-              href={waLink(WHATSAPP_VENDAS, `Olá! Tenho interesse na ${maquina.nome}.`)}
+              href={waLink(
+                WHATSAPP_VENDAS,
+                `Olá! Tenho interesse na ${maquina.nome}.`
+              )}
               target='_blank'
               rel='noopener noreferrer'
               className='text-muted-foreground hover:text-foreground rounded-xs border border-[rgba(148,178,235,0.4)] px-5 py-2.5 text-sm font-semibold transition-colors'>
               Falar com um especialista
             </a>
             {maquina.video && (
-              <a href='#video' className='text-accent px-2 py-2.5 text-sm font-mono'>
+              <a
+                href='#video'
+                className='text-accent px-2 py-2.5 text-sm font-mono'>
                 ▶ Ver máquina em operação
               </a>
             )}

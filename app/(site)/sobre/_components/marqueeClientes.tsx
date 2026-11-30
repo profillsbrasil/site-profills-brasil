@@ -3,7 +3,11 @@ import Image from 'next/image';
 import { Marquee } from '@/components/magicui/marquee';
 import { listaClientes } from '@/lib/data/listaClientes';
 
-const ClienteCard = ({ cliente }: { cliente: (typeof listaClientes)[number] }) => (
+const ClienteCard = ({
+  cliente
+}: {
+  cliente: (typeof listaClientes)[number];
+}) => (
   <div className='group flex h-20 w-32 items-center justify-center transition-all duration-300 hover:scale-105'>
     <Image
       src={cliente.image}

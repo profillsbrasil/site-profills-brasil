@@ -3,22 +3,26 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
+import { SchemaDaPagina } from '@/components/seo/schemaDaPagina';
 import fabricaBg from '@/lib/images/extras/FabricaRemderNew.png';
 import { metadataDaPagina } from '@/lib/seo/metadata';
 
 import { CatalogForm } from './_components/catalog-form/CatalogForm';
 import { ExpiredBannerDaUrl } from './_components/catalog-form/components/ExpiredBannerDaUrl';
 
-export const metadata: Metadata = metadataDaPagina({
+const pagina = {
   titulo: 'Solicitar o catálogo 2026',
   descricao:
     'Receba o catálogo completo da Profills por e-mail: 35 máquinas envasadoras e embaladoras com ficha técnica, capacidade e tipos de embalagem.',
   path: '/download'
-});
+};
+
+export const metadata: Metadata = metadataDaPagina(pagina);
 
 export default function DownloadPage() {
   return (
     <main className='relative flex min-h-screen w-full items-center justify-center overflow-hidden'>
+      <SchemaDaPagina {...pagina} />
       <Image
         src={fabricaBg}
         alt=''

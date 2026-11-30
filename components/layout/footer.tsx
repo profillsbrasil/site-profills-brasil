@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useContatoComercial } from '@/components/indicacao/useContatoComercial';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { CONTATO_PADRAO } from '@/lib/data/contatos';
+import { CNPJ } from '@/lib/seo/site';
 import { waLink } from '@/lib/utils/whatsapp';
 import logoProfills from '@/public/logo-branco.png';
 import logoCartoonsRanca from '@/public/profills-cartoons-ranca.png';
@@ -101,7 +102,7 @@ export default function Footer() {
 
   async function handleCopyCnpj() {
     try {
-      await navigator.clipboard.writeText('02.202.294/0001-60');
+      await navigator.clipboard.writeText(CNPJ);
       setCopiedCnpj(true);
 
       if (resetTimerRef.current !== null) {
@@ -135,7 +136,7 @@ export default function Footer() {
             </Link>
             <div className='mx-auto max-w-3xl'>
               <p className='text-sm leading-relaxed font-medium text-[#b6c5e2] md:text-lg'>
-                A Profills é uma empresa jovem e arrojada, que produz{' '}
+                A Profills fabrica{' '}
                 <span className='text-accent font-semibold'>
                   Máquinas Envasadoras
                 </span>{' '}
@@ -261,7 +262,7 @@ export default function Footer() {
                 aria-label='Copiar CNPJ'
                 onClick={handleCopyCnpj}
                 className='cursor-copy text-center transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none'>
-                <span>CNPJ 02.202.294/0001-60</span>
+                <span>CNPJ {CNPJ}</span>
               </button>
               <span
                 aria-live='polite'

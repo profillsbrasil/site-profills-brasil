@@ -3,15 +3,18 @@
 ## Design Context
 
 ### Users
+
 Donos de fábricas e indústrias de todos os portes (pequenas, médias e grandes) que buscam máquinas envasadoras, embaladoras, enfardadeiras e envolvedoras para produtos líquidos, pastosos e sólidos. Acessam o site tanto em desktop (escritório) quanto mobile (chão de fábrica). O job-to-be-done é encontrar a solução certa de maquinário, entender capacidades técnicas, solicitar orçamentos e montar sua linha de produção.
 
 ### Brand Personality
+
 - **Voz:** Direta, técnica e acessível — sem jargão desnecessário, mas com autoridade industrial
 - **Tom:** Profissional e confiante, com toques de modernidade tecnológica
 - **3 palavras:** Confiável, Eficiente, Moderna
 - **Emoções-alvo:** Confiança/solidez + sensação de futuro/inovação
 
 ### Aesthetic Direction
+
 - **Tom visual:** Industrial premium — limpo, tecnológico, com presença forte. Não minimalista demais, mas sem excesso decorativo
 - **Tema:** Home em navy blueprint ("A Prancheta Industrial" — ver DESIGN.md) com navbar/footer navy em todo o site; páginas internas (catálogo, formulários) em light mode
 - **Anti-referências:** Nada que pareça amador, genérico ou artesanal. Evitar estética "template gratuito"

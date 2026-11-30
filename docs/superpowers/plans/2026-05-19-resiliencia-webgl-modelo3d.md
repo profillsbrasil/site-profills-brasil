@@ -12,27 +12,28 @@
 
 ## Estrutura de arquivos
 
-| Arquivo | Responsabilidade |
-|---|---|
-| `components/modelo3d/hooks/webglSupport.ts` (novo) | Detecção memoizada de suporte a WebGL |
-| `components/modelo3d/hooks/webglSupport.test.ts` (novo) | Testes do util |
-| `components/modelo3d/hooks/useOptimized3DModel.ts` | Expõe `webglSupported`, gate do import |
-| `components/modelo3d/hooks/useOptimized3DModel.test.ts` (novo) | Testa propagação de `webglSupported` |
-| `components/modelo3d/WebGLFallback.tsx` (novo) | Placeholder compartilhado de indisponibilidade |
-| `components/modelo3d/WebGLFallback.test.tsx` (novo) | Testes do fallback |
-| `components/modelo3d/caixaHome3d.tsx` | Wire do fallback (variante dark) |
-| `components/modelo3d/caixaHome3d.test.tsx` | Atualiza mock + caso WebGL indisponível |
-| `components/modelo3d/optimizedEmbalagem3d.tsx` | Wire do fallback (variante light) |
-| `components/modelo3d/optimizedEmbalagem3d.test.tsx` (novo) | Testes de render do fallback |
-| `vitest.setup.ts` | Stub global de `IntersectionObserver` |
-| `components/layout/navbarDesktop.tsx` | `priority` no logo (fix LCP) |
-| `components/layout/navbarMobile.tsx` | `priority` no logo (fix LCP) |
+| Arquivo                                                        | Responsabilidade                               |
+| -------------------------------------------------------------- | ---------------------------------------------- |
+| `components/modelo3d/hooks/webglSupport.ts` (novo)             | Detecção memoizada de suporte a WebGL          |
+| `components/modelo3d/hooks/webglSupport.test.ts` (novo)        | Testes do util                                 |
+| `components/modelo3d/hooks/useOptimized3DModel.ts`             | Expõe `webglSupported`, gate do import         |
+| `components/modelo3d/hooks/useOptimized3DModel.test.ts` (novo) | Testa propagação de `webglSupported`           |
+| `components/modelo3d/WebGLFallback.tsx` (novo)                 | Placeholder compartilhado de indisponibilidade |
+| `components/modelo3d/WebGLFallback.test.tsx` (novo)            | Testes do fallback                             |
+| `components/modelo3d/caixaHome3d.tsx`                          | Wire do fallback (variante dark)               |
+| `components/modelo3d/caixaHome3d.test.tsx`                     | Atualiza mock + caso WebGL indisponível        |
+| `components/modelo3d/optimizedEmbalagem3d.tsx`                 | Wire do fallback (variante light)              |
+| `components/modelo3d/optimizedEmbalagem3d.test.tsx` (novo)     | Testes de render do fallback                   |
+| `vitest.setup.ts`                                              | Stub global de `IntersectionObserver`          |
+| `components/layout/navbarDesktop.tsx`                          | `priority` no logo (fix LCP)                   |
+| `components/layout/navbarMobile.tsx`                           | `priority` no logo (fix LCP)                   |
 
 ---
 
 ## Task 1: Util de detecção de WebGL
 
 **Files:**
+
 - Create: `components/modelo3d/hooks/webglSupport.ts`
 - Test: `components/modelo3d/hooks/webglSupport.test.ts`
 
@@ -41,9 +42,8 @@
 Em `components/modelo3d/hooks/webglSupport.test.ts`:
 
 ```ts
-import { afterEach, describe, expect, it, vi } from 'vitest';
-
 import { isWebGLAvailable, resetWebGLCache } from './webglSupport';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 afterEach(() => {
   resetWebGLCache();
@@ -137,6 +137,7 @@ git commit -m "feat: adiciona detecção de suporte a WebGL"
 ## Task 2: Expor `webglSupported` em `useOptimized3DModel`
 
 **Files:**
+
 - Modify: `vitest.setup.ts`
 - Modify: `components/modelo3d/hooks/useOptimized3DModel.ts`
 - Test: `components/modelo3d/hooks/useOptimized3DModel.test.ts`
@@ -147,6 +148,7 @@ O hook instancia `new IntersectionObserver(...)`, que jsdom não fornece. Substi
 
 ```ts
 import '@testing-library/jest-dom/vitest';
+
 import { vi } from 'vitest';
 
 class IntersectionObserverStub {
@@ -168,14 +170,14 @@ Em `components/modelo3d/hooks/useOptimized3DModel.test.ts`:
 
 ```ts
 import { renderHook, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-
-vi.mock('./webglSupport', () => ({
-  isWebGLAvailable: vi.fn(),
-}));
 
 import { useOptimized3DModel } from './useOptimized3DModel';
 import { isWebGLAvailable } from './webglSupport';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('./webglSupport', () => ({
+  isWebGLAvailable: vi.fn()
+}));
 
 const mockedIsWebGLAvailable = vi.mocked(isWebGLAvailable);
 
@@ -224,24 +226,24 @@ import { isWebGLAvailable } from './webglSupport';
 4b. Adicionar o estado, logo após `const [hasBeenLoaded, setHasBeenLoaded] = useState(false);` (linha ~27):
 
 ```ts
-  const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
+const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
 
-  // Detecta suporte a WebGL uma vez no client.
-  useEffect(() => {
-    setWebglSupported(isWebGLAvailable());
-  }, []);
+// Detecta suporte a WebGL uma vez no client.
+useEffect(() => {
+  setWebglSupported(isWebGLAvailable());
+}, []);
 ```
 
 4c. Alterar a guarda da `useEffect` que importa o model-viewer (linha ~97). Trocar:
 
 ```ts
-    if (!shouldRender || isLoaded) return;
+if (!shouldRender || isLoaded) return;
 ```
 
 por:
 
 ```ts
-    if (!shouldRender || isLoaded || webglSupported !== true) return;
+if (!shouldRender || isLoaded || webglSupported !== true) return;
 ```
 
 e incluir `webglSupported` no array de dependências dessa `useEffect` (linha ~113):
@@ -253,17 +255,17 @@ e incluir `webglSupported` no array de dependências dessa `useEffect` (linha ~1
 4d. Adicionar `webglSupported` ao objeto retornado (bloco `return { ... }`, linha ~186):
 
 ```ts
-  return {
-    containerRef,
-    modelViewerRef,
-    isVisible,
-    isLoaded,
-    shouldRender: shouldRender || hasBeenLoaded,
-    hasBeenLoaded,
-    webglSupported,
-    handleModelLoad,
-    handleModelError
-  };
+return {
+  containerRef,
+  modelViewerRef,
+  isVisible,
+  isLoaded,
+  shouldRender: shouldRender || hasBeenLoaded,
+  hasBeenLoaded,
+  webglSupported,
+  handleModelLoad,
+  handleModelError
+};
 ```
 
 - [ ] **Step 5: Rodar o teste para confirmar que passa**
@@ -283,6 +285,7 @@ git commit -m "feat: expõe webglSupported no useOptimized3DModel"
 ## Task 3: Componente `WebGLFallback`
 
 **Files:**
+
 - Create: `components/modelo3d/WebGLFallback.tsx`
 - Test: `components/modelo3d/WebGLFallback.test.tsx`
 
@@ -292,9 +295,9 @@ Em `components/modelo3d/WebGLFallback.test.tsx`:
 
 ```tsx
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 
 import { WebGLFallback } from './WebGLFallback';
+import { describe, expect, it } from 'vitest';
 
 describe('WebGLFallback', () => {
   it('renderiza a mensagem de indisponibilidade', () => {
@@ -337,20 +340,20 @@ const variantStyles = {
     iconWrap: 'border-accent/30 bg-accent/10',
     icon: 'text-accent',
     title: 'text-white',
-    text: 'text-white/60',
+    text: 'text-white/60'
   },
   light: {
     card: 'border-border bg-muted',
     iconWrap: 'border-border bg-background',
     icon: 'text-muted-foreground',
     title: 'text-foreground',
-    text: 'text-muted-foreground',
-  },
+    text: 'text-muted-foreground'
+  }
 } as const;
 
 export function WebGLFallback({
   className = '',
-  variant = 'light',
+  variant = 'light'
 }: WebGLFallbackProps) {
   const s = variantStyles[variant];
 
@@ -362,8 +365,7 @@ export function WebGLFallback({
         className={`flex h-14 w-14 items-center justify-center rounded-full border ${s.iconWrap}`}>
         <Box className={`h-7 w-7 ${s.icon}`} />
       </div>
-      <span
-        className={`mt-4 text-sm font-semibold tracking-wide ${s.title}`}>
+      <span className={`mt-4 text-sm font-semibold tracking-wide ${s.title}`}>
         Visualização 3D indisponível
       </span>
       <span className={`mt-2 text-xs leading-relaxed ${s.text}`}>
@@ -391,6 +393,7 @@ git commit -m "feat: adiciona componente WebGLFallback"
 ## Task 4: Integrar o fallback no `CaixaHome3d`
 
 **Files:**
+
 - Modify: `components/modelo3d/caixaHome3d.tsx`
 - Test: `components/modelo3d/caixaHome3d.test.tsx`
 
@@ -403,24 +406,24 @@ Em `components/modelo3d/caixaHome3d.test.tsx`:
 1b. Adicionar este novo teste dentro do mesmo `describe`:
 
 ```tsx
-  it('mostra o WebGLFallback quando WebGL não está disponível', () => {
-    mockedUseOptimized3DModel.mockReturnValue({
-      containerRef: { current: null },
-      modelViewerRef: { current: null },
-      isVisible: false,
-      isLoaded: false,
-      shouldRender: false,
-      hasBeenLoaded: false,
-      webglSupported: false,
-      handleModelLoad: vi.fn(),
-      handleModelError: vi.fn(),
-    });
-
-    render(<CaixaHome3d isMobile={true} />);
-
-    expect(screen.getByTestId('webgl-fallback')).toBeInTheDocument();
-    expect(screen.queryByText(/carregando modelo 3d/i)).not.toBeInTheDocument();
+it('mostra o WebGLFallback quando WebGL não está disponível', () => {
+  mockedUseOptimized3DModel.mockReturnValue({
+    containerRef: { current: null },
+    modelViewerRef: { current: null },
+    isVisible: false,
+    isLoaded: false,
+    shouldRender: false,
+    hasBeenLoaded: false,
+    webglSupported: false,
+    handleModelLoad: vi.fn(),
+    handleModelError: vi.fn()
   });
+
+  render(<CaixaHome3d isMobile={true} />);
+
+  expect(screen.getByTestId('webgl-fallback')).toBeInTheDocument();
+  expect(screen.queryByText(/carregando modelo 3d/i)).not.toBeInTheDocument();
+});
 ```
 
 - [ ] **Step 2: Rodar os testes para confirmar que o novo falha**
@@ -474,9 +477,9 @@ por:
 3e. Adicionar o bloco de fallback imediatamente antes do fechamento do `</div>` externo (logo após o bloco do placeholder de loading):
 
 ```tsx
-      {!posterSrc && webglSupported === false && (
-        <WebGLFallback variant='dark' />
-      )}
+{
+  !posterSrc && webglSupported === false && <WebGLFallback variant='dark' />;
+}
 ```
 
 - [ ] **Step 4: Rodar os testes para confirmar que passam**
@@ -496,6 +499,7 @@ git commit -m "feat: exibe WebGLFallback no CaixaHome3d sem WebGL"
 ## Task 5: Integrar o fallback no `OptimizedEmbalagem3d`
 
 **Files:**
+
 - Modify: `components/modelo3d/optimizedEmbalagem3d.tsx`
 - Test: `components/modelo3d/optimizedEmbalagem3d.test.tsx`
 
@@ -505,13 +509,13 @@ Em `components/modelo3d/optimizedEmbalagem3d.test.tsx`:
 
 ```tsx
 import { render, screen } from '@testing-library/react';
+
+import { useOptimized3DModel } from './hooks/useOptimized3DModel';
+import { OptimizedEmbalagem3d } from './optimizedEmbalagem3d';
 import { describe, expect, it, vi } from 'vitest';
 
-import { OptimizedEmbalagem3d } from './optimizedEmbalagem3d';
-import { useOptimized3DModel } from './hooks/useOptimized3DModel';
-
 vi.mock('./hooks/useOptimized3DModel', () => ({
-  useOptimized3DModel: vi.fn(),
+  useOptimized3DModel: vi.fn()
 }));
 
 const mockedUseOptimized3DModel = vi.mocked(useOptimized3DModel);
@@ -527,7 +531,7 @@ describe('OptimizedEmbalagem3d', () => {
       hasBeenLoaded: false,
       webglSupported: false,
       handleModelLoad: vi.fn(),
-      handleModelError: vi.fn(),
+      handleModelError: vi.fn()
     });
 
     render(<OptimizedEmbalagem3d />);
@@ -545,7 +549,7 @@ describe('OptimizedEmbalagem3d', () => {
       hasBeenLoaded: false,
       webglSupported: null,
       handleModelLoad: vi.fn(),
-      handleModelError: vi.fn(),
+      handleModelError: vi.fn()
     });
 
     render(<OptimizedEmbalagem3d />);
@@ -608,9 +612,9 @@ por:
 3e. Adicionar o bloco de fallback imediatamente após o bloco de placeholder (antes do fechamento do `</div>` externo):
 
 ```tsx
-      {webglSupported === false && !posterSrc && (
-        <WebGLFallback variant='light' />
-      )}
+{
+  webglSupported === false && !posterSrc && <WebGLFallback variant='light' />;
+}
 ```
 
 - [ ] **Step 4: Rodar os testes para confirmar que passam**
@@ -632,6 +636,7 @@ git commit -m "feat: exibe WebGLFallback no OptimizedEmbalagem3d sem WebGL"
 O logo `logo-branco.png` é o LCP above the fold. `priority` no `next/image` aplica `loading="eager"` e `fetchpriority="high"`. Mudança trivial sem teste unitário — verificada via build/console.
 
 **Files:**
+
 - Modify: `components/layout/navbarDesktop.tsx:128`
 - Modify: `components/layout/navbarMobile.tsx:176`
 
@@ -640,18 +645,13 @@ O logo `logo-branco.png` é o LCP above the fold. `priority` no `next/image` apl
 Em `components/layout/navbarDesktop.tsx`, trocar a linha 128:
 
 ```tsx
-            <Image src={logoProfills} alt='Logo Profills' className='h-full' />
+<Image src={logoProfills} alt='Logo Profills' className='h-full' />
 ```
 
 por:
 
 ```tsx
-            <Image
-              src={logoProfills}
-              alt='Logo Profills'
-              priority
-              className='h-full'
-            />
+<Image src={logoProfills} alt='Logo Profills' priority className='h-full' />
 ```
 
 - [ ] **Step 2: Adicionar `priority` ao logo do navbar mobile**
@@ -659,12 +659,12 @@ por:
 Em `components/layout/navbarMobile.tsx`, no `<Image>` que começa na linha ~176 (o logo dentro do `<Link href='/'>`, NÃO o que está dentro do `DrawerHeader`), adicionar a prop `priority`:
 
 ```tsx
-          <Image
-            src={logoProfills}
-            alt='Logo Profills'
-            priority
-            className='h-8 w-auto object-contain'
-          />
+<Image
+  src={logoProfills}
+  alt='Logo Profills'
+  priority
+  className='h-8 w-auto object-contain'
+/>
 ```
 
 - [ ] **Step 3: Verificar o build**

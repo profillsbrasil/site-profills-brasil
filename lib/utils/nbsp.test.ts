@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { compostosJuntos } from './nbsp';
+import { describe, expect, it } from 'vitest';
 
 const NBSP = '\u00a0';
 
