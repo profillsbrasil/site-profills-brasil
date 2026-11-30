@@ -47,4 +47,17 @@ describe('EmbalagemBloco', () => {
     expect(screen.getByText('Largura do filme')).toBeInTheDocument();
     expect(screen.getByText('320 a 650 mm')).toBeInTheDocument();
   });
+
+  it('liga a máquina à página da família da embalagem', () => {
+    render(
+      <EmbalagemBloco
+        maquina={piloto}
+        familias={[{ slug: 'sache', titulo: 'Envasadoras de sachê' }]}
+      />
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'Envasadoras de sachê' })
+    ).toHaveAttribute('href', '/maquinas/embalagem/sache');
+  });
 });

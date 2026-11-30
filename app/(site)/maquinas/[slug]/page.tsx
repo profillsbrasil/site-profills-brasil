@@ -5,6 +5,7 @@ import { BotaoEspecialista } from '@/components/indicacao/botaoEspecialista';
 import { GridPattern } from '@/components/layout/gridPatternBg';
 import { JsonLd } from '@/components/seo/jsonLd';
 import { getMaquinaBySlug, maquinasCatalogo } from '@/lib/data/maquinas';
+import { familiasEmbalagem } from '@/lib/data/maquinas/familias';
 import { tituloDaAba } from '@/lib/seo/metadata';
 import { breadcrumbSchema, maquinaSchema } from '@/lib/seo/schemas';
 import { OG_IMAGE, SITE_LOCALE, SITE_NAME } from '@/lib/seo/site';
@@ -82,6 +83,12 @@ export default async function MaquinaPage({ params }: MaquinaPageProps) {
 
   if (!maquina) notFound();
 
+  const familias = familiasEmbalagem
+    .filter((familia) =>
+      maquina.embalagensCompativeis.includes(familia.embalagem)
+    )
+    .map(({ slug, titulo }) => ({ slug, titulo }));
+
   const secoes = [
     { id: 'visao-geral', rotulo: 'Visão geral' },
     ...(maquina.tipoPagina === 'padrao'
@@ -144,7 +151,7 @@ export default async function MaquinaPage({ params }: MaquinaPageProps) {
           {maquina.tipoPagina === 'padrao' && (
             <>
               <AplicacoesProdutos aplicacoes={maquina.aplicacoes} />
-              <EmbalagemBloco maquina={maquina} />
+              <EmbalagemBloco maquina={maquina} familias={familias} />
               <FichaTecnica maquina={maquina} />
             </>
           )}
