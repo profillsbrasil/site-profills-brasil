@@ -36,7 +36,7 @@ const ETAPAS = [
 
 export default function CtaMonteSuaFabrica() {
   return (
-    <section className='relative z-10 px-4 py-12 md:py-16'>
+    <section className='relative z-10 w-full px-4'>
       <BlurFade delay={0.1} inView className='mx-auto max-w-6xl'>
         <div className='relative rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-slate-900/60'>
           <span

@@ -102,7 +102,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 ### Neutral
 
 - **Navy Base** (`oklch(0.2084 0.0417 266.3592)` ≈ rgb(15,23,43)): fundo de toda a home (`.tema-navy`), hero, navbar e footer nas rotas que terminam em navy.
-- **Navy Faixa** (`oklch(0.2503 0.0417 266.3592)`, o mesmo tom do Navy Card): faixa elevada que alterna com o navy base, uma seção sim e uma não. A grade de blueprint passa por cima dela.
+- **Navy Faixa** (`oklch(0.2503 0.0417 266.3592)`, o mesmo tom do Navy Card): faixa elevada que alterna com o navy base a partir das máquinas em destaque. A grade de blueprint passa por cima dela.
 - **Navy Card** (`oklch(0.2503 0.0417 266.3592)`): superfície de card elevada (`--card` sob `.tema-navy`), chips de marca.
 - **Navy Recuo** (`rgba(15,23,42,0.6)` — `bg-slate-900/60`): fundo das placas técnicas, um passo _abaixo_ da superfície onde estão; escurece para `/85` no hover.
 - **Azul Claro de Texto** (`oklch(0.8206 0.0417 262)` ≈ #b6c5e2): todo texto secundário/descritivo sobre navy (`--muted-foreground` sob `.tema-navy`; literal `#b6c5e2` fora dela). Contraste 10:1.
@@ -139,7 +139,7 @@ Paleta navy monocromática com um único azul de ação — a raridade do accent
 
 ## Layout
 
-Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia larga), `px-4` nas margens. A home alterna navy base e faixa elevada em toda seção depois do hero, com régua tracejada na fronteira: GT-3000 em base, "Monte sua fábrica" em faixa, "Como podemos ajudar" em base, máquinas em faixa, embalagens em base, "Praticidade" em faixa e serviços em base. Seção nova entra na alternância. A última seção antes do footer nunca é faixa elevada: ela fica em navy base, para o footer continuar a página em vez de começar outra. Hero limitado a `min(100vh, 880px)` para a seção seguinte entrar no fold. Grids: bento 3×2 para máquinas em destaque, 2→4 colunas para embalagens; cards de uma mesma linha têm sempre a mesma altura (`h-full` + mídia `flex-1` + descrições `line-clamp-2 min-h-[2lh]`). Breakpoints especiais do hero: `min-[900px]` (duas colunas) e `max-[1180px]` (placa compacta).
+Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia larga), `px-4` nas margens. Depois do hero, a home abre em navy base com três blocos seguidos (GT-3000, "Monte sua fábrica" e "Como podemos ajudar") e passa a alternar com a faixa elevada, com régua tracejada na fronteira: máquinas em faixa, embalagens em base, "Praticidade" em faixa e serviços em base. A última seção antes do footer nunca é faixa elevada: ela fica em navy base, para o footer continuar a página em vez de começar outra. Hero limitado a `min(100vh, 880px)` para a seção seguinte entrar no fold. Grids: bento 3×2 para máquinas em destaque, 2→4 colunas para embalagens; cards de uma mesma linha têm sempre a mesma altura (`h-full` + mídia `flex-1` + descrições `line-clamp-2 min-h-[2lh]`). Breakpoints especiais do hero: `min-[900px]` (duas colunas) e `max-[1180px]` (placa compacta).
 
 ## Elevation & Depth
 
@@ -215,7 +215,7 @@ Pontas quadradas com quebra mínima: `rounded-xs` (2px) em absolutamente tudo �
 
 ### CTA "Monte sua fábrica" (assinatura)
 
-Em faixa, logo depois da GT-3000. Uma folha só, fechada: placa (`bg-slate-900/60`, borda tracejada nos quatro lados, cantoneiras) dividida por linhas tracejadas de borda a borda. Em cima, a célula de texto (título com uma palavra em Azul de Ação, texto e botão branco) e a célula do desenho isométrico da linha (`lib/images/home/linha-isometrica.webp`), com 240 px de altura e sem legenda. Embaixo, as quatro etapas do projeto, cada uma com um desenho de 84 px (`lib/images/home/etapa-*.webp`) ao lado do número em mono, do nome e de uma linha de texto. São numeradas porque são uma sequência. Nada se move: a seção não tem destaque automático. No celular a célula do desenho desce para baixo do texto e as etapas ficam em duas colunas.
+Em navy base, logo depois da GT-3000, sem padding vertical próprio: os 80 px acima e abaixo vêm das seções vizinhas. Uma folha só, fechada: placa (`bg-slate-900/60`, borda tracejada nos quatro lados, cantoneiras) dividida por linhas tracejadas de borda a borda. Em cima, a célula de texto (título com uma palavra em Azul de Ação, texto e botão branco) e a célula do desenho isométrico da linha (`lib/images/home/linha-isometrica.webp`), com 240 px de altura e sem legenda. Embaixo, as quatro etapas do projeto, cada uma com um desenho de 84 px (`lib/images/home/etapa-*.webp`) ao lado do número em mono, do nome e de uma linha de texto. São numeradas porque são uma sequência. Nada se move: a seção não tem destaque automático. No celular a célula do desenho desce para baixo do texto e as etapas ficam em duas colunas.
 
 ### Carrosséis de card (bento de máquinas)
 

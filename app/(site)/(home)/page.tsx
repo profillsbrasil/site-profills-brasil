@@ -35,9 +35,7 @@ const HomeContent = () => {
       <div className='mx-auto flex h-full w-full flex-col items-center justify-center overflow-x-hidden'>
         <GridPattern />
         <Gt3000 />
-        <div className={FAIXA}>
-          <CtaMonteSuaFabrica />
-        </div>
+        <CtaMonteSuaFabrica />
         <CtaAjudarEmpresa />
         <div className={FAIXA}>
           <MaquinasDestaque />
