@@ -63,8 +63,6 @@ export type Painel =
   | { readonly forma: 'cartoes'; readonly folhas: readonly FolhaCartao[] }
   | { readonly forma: 'fotos'; readonly folhas: readonly FolhaFoto[] };
 
-export type Folha = Painel['folhas'][number];
-
 /** A ordem dos menus na árvore é a ordem dos gatilhos e o sentido da troca na gaveta. */
 export type IdMenu = 'maquinas' | 'projetos' | 'servicos';
 

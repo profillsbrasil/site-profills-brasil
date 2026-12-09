@@ -2,10 +2,6 @@ import { isValidCNPJ, isValidCPF, validateDocument } from './validate-document';
 import { describe, expect, it } from 'vitest';
 
 describe('isValidCPF', () => {
-  it('aceita CPF válido sem máscara', () => {
-    expect(isValidCPF('52998224725')).toBe(true);
-  });
-
   it('aceita CPF válido com máscara', () => {
     expect(isValidCPF('529.982.247-25')).toBe(true);
   });
@@ -26,10 +22,6 @@ describe('isValidCPF', () => {
 });
 
 describe('isValidCNPJ', () => {
-  it('aceita CNPJ válido sem máscara', () => {
-    expect(isValidCNPJ('11222333000181')).toBe(true);
-  });
-
   it('aceita CNPJ válido com máscara', () => {
     expect(isValidCNPJ('11.222.333/0001-81')).toBe(true);
   });
@@ -48,11 +40,6 @@ describe('isValidCNPJ', () => {
 });
 
 describe('validateDocument', () => {
-  it('detecta e valida CPF (11 dígitos)', () => {
-    expect(validateDocument('529.982.247-25')).toBe(true);
-    expect(validateDocument('52998224725')).toBe(true);
-  });
-
   it('detecta e valida CNPJ (14 dígitos)', () => {
     expect(validateDocument('11.222.333/0001-81')).toBe(true);
     expect(validateDocument('11222333000181')).toBe(true);

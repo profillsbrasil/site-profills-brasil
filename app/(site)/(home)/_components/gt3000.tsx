@@ -64,13 +64,7 @@ export default function Gt3000() {
       <div className='relative flex h-full w-full max-w-7xl flex-col items-center justify-center'>
         <div className='mb-6 flex flex-col items-center justify-center text-center md:mb-8'>
           <div className='flex flex-col items-center justify-center gap-1 md:flex-row md:gap-2'>
-            <TextAnimate
-              animation='blurInUp'
-              by='word'
-              as='h2'
-              once
-              startOnView
-              className='mb-1 text-2xl font-bold md:mb-2 md:text-3xl'>
+            <TextAnimate className='mb-1 text-2xl font-bold md:mb-2 md:text-3xl'>
               Linha de Produção
             </TextAnimate>
             <Highlighter
@@ -97,9 +91,7 @@ export default function Gt3000() {
       </div>
       <div className='z-20 container mx-auto w-full'>
         <div className='relative flex w-full flex-col items-center justify-center overflow-hidden'>
-          <Marquee
-            pauseOnHover
-            className='[--duration:30s] md:[--duration:20s]'>
+          <Marquee className='[--duration:30s] md:[--duration:20s]'>
             {row.map((diferencial) => (
               <MarqueeCard key={diferencial.title} {...diferencial} />
             ))}

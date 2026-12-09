@@ -199,16 +199,6 @@ export function primeiraMaquina(post: Post) {
 const DIAS_AVISO_FIXADO = 30;
 const DIA_MS = 24 * 60 * 60 * 1000;
 
-export type Listagem = {
-  fixado: ResumoPublicado | null;
-  /** Assuntos com ao menos um post, na ordem do registry. */
-  contagem: { assunto: Assunto; total: number }[];
-  /** Com capa: cartão com imagem. */
-  destaques: ResumoPublicado[];
-  /** Sem capa: linha na coluna de notas. */
-  notas: ResumoPublicado[];
-};
-
 /** `publicados` chega do mais novo para o mais antigo, como o repositório devolve. */
 export function montarListagem(
   publicados: ResumoPublicado[],

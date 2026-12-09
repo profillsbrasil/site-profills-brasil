@@ -24,10 +24,6 @@ const productTypeMapping = new Map<string, CategoriaProduto>([
   ['solido', 'solidos']
 ]);
 
-export interface MachineRecommendation {
-  machine: MaquinaCatalogo;
-}
-
 /**
  * Recomenda a melhor máquina de prateleira (não-engenharia) do catálogo para
  * a combinação de embalagem + tipo de produto escolhida na UI.

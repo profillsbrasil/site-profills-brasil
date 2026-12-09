@@ -17,8 +17,6 @@ export const JANELA_MINUTOS = 15;
 const DURACAO_SEGUNDOS = 7 * 24 * 60 * 60;
 const TAMANHO_MINIMO_SEGREDO = 32;
 
-export type Autor = { usuario: string };
-
 export type ResultadoEntrada =
   | { tipo: 'ok' }
   | { tipo: 'recusado' }
