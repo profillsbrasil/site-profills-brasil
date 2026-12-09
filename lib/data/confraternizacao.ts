@@ -16,7 +16,11 @@ export const CONFRATERNIZACAO = {
   exclusivoDestaque: 'exclusiva para os colaboradores da Profills',
   quemVai: 'Só colaboradores da Profills',
   quemVaiDetalhe: 'Sem familiares e sem acompanhantes.',
-  seloEquipe: { titulo: ['Só a', 'equipe'], detalhe: 'Sem acompanhantes' },
+  seloEquipe: {
+    topo: 'Exclusivo para os',
+    titulo: ['Colaboradores', 'da Profills'],
+    detalhe: 'Sem familiares ou acompanhantes'
+  },
   blocos: {
     truco: {
       titulo: 'Que venham os melhores truqueiros!',

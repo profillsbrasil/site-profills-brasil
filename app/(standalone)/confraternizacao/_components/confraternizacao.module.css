@@ -13,7 +13,6 @@
   --texto-chao-2: oklch(0.84 0.04 300);
   --destaque: oklch(0.76 0.15 46);
   --ouro: oklch(0.83 0.13 80);
-  --metal: oklch(0.29 0.04 298);
   --metal-2: oklch(0.38 0.05 298);
   --visor: oklch(0.78 0.14 48);
   --foco: oklch(0.78 0.14 48);
@@ -26,7 +25,6 @@
   --display: var(--fonte-confra-display), 'Arial Narrow', sans-serif;
   --texto: var(--fonte-confra-texto), system-ui, sans-serif;
   --dado: var(--fonte-confra-dado), ui-monospace, monospace;
-  --relogio: var(--fonte-confra-relogio), var(--fonte-confra-dado), monospace;
   --sai: cubic-bezier(0.16, 1, 0.3, 1);
   --respiro: 72px;
 
@@ -130,37 +128,46 @@
   border-radius: 0 0 18px 18px;
   background: linear-gradient(
     180deg,
-    var(--metal-2),
-    var(--metal) 60%,
-    oklch(from var(--metal) calc(l - 0.05) c h)
+    oklch(0.38 0.1 298),
+    oklch(0.29 0.1 298) 55%,
+    oklch(0.23 0.09 298)
   );
   box-shadow:
     0 10px 18px -6px var(--sombra),
-    inset 0 -2px 0 oklch(from var(--metal-2) calc(l + 0.07) c h),
-    inset 0 1px 0 oklch(from var(--metal-2) calc(l + 0.1) c h / 0.6);
+    inset 0 -2px 0 oklch(0.42 0.1 298),
+    inset 0 1px 0 oklch(0.55 0.1 298 / 0.6);
 }
 
 .relogioFace {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 16px 20px;
+  gap: 18px;
+  padding: 14px 16px 24px;
 }
 
 .mostrador {
-  width: 62px;
-  height: 62px;
+  --ponteiro-segundos: oklch(0.62 0.2 36);
+
+  width: 108px;
+  height: 108px;
   flex: none;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 40% 35%,
-    oklch(from var(--metal) calc(l - 0.02) c h),
-    oklch(from var(--metal) calc(l - 0.13) c h)
+    circle at 40% 30%,
+    oklch(0.975 0.02 80),
+    oklch(0.9 0.045 70)
   );
   box-shadow:
-    inset 0 2px 5px oklch(0.08 0.04 298),
-    0 0 0 3px var(--metal-2),
-    0 0 0 5px oklch(from var(--metal) calc(l - 0.07) c h);
+    inset 0 3px 8px oklch(0.4 0.08 60 / 0.45),
+    0 0 0 4px var(--cartao),
+    0 0 0 7px oklch(0.17 0.07 298),
+    0 8px 14px -4px oklch(0 0 0);
+}
+
+.mostrador text {
+  font: 900 15px var(--display);
+  fill: var(--tinta);
+  text-anchor: middle;
 }
 
 .mostrador svg {
@@ -169,13 +176,13 @@
 }
 
 .marcas line {
-  stroke: var(--visor);
+  stroke: var(--tinta);
   stroke-width: 2.4;
   stroke-linecap: round;
 }
 
 .mostrador circle {
-  fill: var(--visor);
+  fill: var(--ponteiro-segundos);
 }
 
 .ponteiro {
@@ -184,17 +191,17 @@
 }
 
 .pH {
-  stroke: oklch(0.96 0.01 300);
+  stroke: var(--tinta);
   stroke-width: 4.5;
 }
 
 .pM {
-  stroke: oklch(0.96 0.01 300);
+  stroke: var(--tinta);
   stroke-width: 3;
 }
 
 .pS {
-  stroke: var(--visor);
+  stroke: var(--ponteiro-segundos);
   stroke-width: 1.6;
 }
 
@@ -203,17 +210,25 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  align-self: stretch;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 14px;
+  border-radius: 8px;
   background: oklch(0.13 0.04 298);
   box-shadow: inset 0 2px 6px oklch(0.05 0.03 298);
 }
 
-.visorHora {
-  font: 900 clamp(1.9rem, 9vw, 2.5rem) / 1 var(--relogio);
+.visorData {
+  font: 700 0.72rem/1.2 var(--dado);
   color: var(--visor);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.visorHora {
+  font: 700 clamp(1.3rem, 6.2vw, 1.75rem) / 1.1 var(--dado);
+  color: var(--visor);
   font-variant-numeric: tabular-nums;
   transition: opacity 0.4s;
 }
@@ -872,23 +887,44 @@
   justify-self: start;
   color: var(--destaque);
   filter: url(#tinta);
-  rotate: -3deg;
+  rotate: -2.5deg;
   border: 4px solid currentColor;
   border-radius: 6px;
-  padding: 10px 16px 8px;
+  max-width: 100%;
+  padding: 12px 18px 0;
   margin: 4px 0 6px 4px;
-  font: 900 clamp(2.4rem, 12vw, 3.4rem) / 0.86 var(--display);
+  font: 900 clamp(1.9rem, 8.6vw, 2.7rem) / 0.9 var(--display);
   text-transform: uppercase;
   box-shadow:
     inset 0 0 0 3px var(--chao),
     inset 0 0 0 5px currentColor;
 }
 
+.seloTopo {
+  display: block;
+  margin-bottom: 7px;
+  font: 700 0.8rem/1.1 var(--dado);
+  letter-spacing: 0.16em;
+}
+
 .seloSo small {
   display: block;
+  margin-top: 6px;
   font: 700 0.9rem/1.1 var(--dado);
   letter-spacing: 0.06em;
-  margin-top: 6px;
+}
+
+.seloEquipe small {
+  margin: 11px -18px 0;
+  padding: 8px 18px 7px;
+  background: currentColor;
+  font-size: clamp(0.72rem, 3.1vw, 0.86rem);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.seloEquipe small span {
+  color: var(--chao);
 }
 
 .seloPonto {
@@ -1186,7 +1222,12 @@
   }
 
   .relogioFace {
-    padding: 8px 16px 16px;
+    padding: 10px 16px 20px;
+  }
+
+  .mostrador {
+    width: 84px;
+    height: 84px;
   }
 
   .celula {

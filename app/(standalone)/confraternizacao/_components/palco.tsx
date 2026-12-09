@@ -320,6 +320,18 @@ export function Palco({
                   />
                 ))}
               </g>
+              <text x='50' y='33'>
+                12
+              </text>
+              <text x='76' y='55.5'>
+                3
+              </text>
+              <text x='50' y='80'>
+                6
+              </text>
+              <text x='24' y='55.5'>
+                9
+              </text>
               <line
                 ref={ponteiroHora}
                 className={`${styles.ponteiro} ${styles.pH}`}
@@ -348,6 +360,9 @@ export function Palco({
             </svg>
           </div>
           <div className={styles.visor}>
+            <span className={styles.visorData}>
+              {mostrado ? diaDoCarimbo(mostrado) : '--- -- ---'}
+            </span>
             <span ref={visorHora} className={styles.visorHora}>
               {horaNoVisor}
             </span>

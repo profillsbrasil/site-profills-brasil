@@ -12,11 +12,13 @@ import {
 import { usePonto } from './ponto';
 import { useReducedMotion } from 'motion/react';
 
-/** Carimbo "Só a equipe": bate uma vez quando entra na tela. */
+/** Carimbo de quem pode ir: bate uma vez quando entra na tela. */
 export function SeloEquipe({
+  topo,
   titulo,
   detalhe
 }: {
+  topo: string;
   titulo: readonly string[];
   detalhe: string;
 }) {
@@ -31,16 +33,19 @@ export function SeloEquipe({
   return (
     <div
       ref={ref}
-      className={styles.seloSo}
+      className={`${styles.seloSo} ${styles.seloEquipe}`}
       style={espera ? { opacity: 0 } : undefined}
       aria-hidden='true'>
+      <span className={styles.seloTopo}>{topo}</span>
       {titulo.map((linha, i) => (
         <span key={linha}>
           {i > 0 && <br />}
           {linha}
         </span>
       ))}
-      <small>{detalhe}</small>
+      <small>
+        <span>{detalhe}</span>
+      </small>
     </div>
   );
 }
