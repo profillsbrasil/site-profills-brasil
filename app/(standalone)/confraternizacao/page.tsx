@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import {
   Atkinson_Hyperlegible_Next,
   Big_Shoulders,
-  Doto,
   Martian_Mono
 } from 'next/font/google';
 
@@ -40,12 +39,6 @@ const dado = Martian_Mono({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--fonte-confra-dado'
-});
-
-const relogio = Doto({
-  subsets: ['latin'],
-  weight: '900',
-  variable: '--fonte-confra-relogio'
 });
 
 const TITULO = `${CONFRATERNIZACAO.nome} · Convite`;
@@ -111,7 +104,7 @@ export default function ConfraternizacaoPage() {
 
   return (
     <Ponto
-      className={`${styles.raiz} ${display.variable} ${texto.variable} ${dado.variable} ${relogio.variable}`}>
+      className={`${styles.raiz} ${display.variable} ${texto.variable} ${dado.variable}`}>
       <script dangerouslySetInnerHTML={{ __html: PONTO_ANTES_DA_PINTURA }} />
       <svg className={styles.filtros} aria-hidden='true'>
         <filter id='tinta' x='-5%' y='-5%' width='110%' height='110%'>
@@ -192,6 +185,7 @@ export default function ConfraternizacaoPage() {
             fita={styles.fita2}
           />
           <SeloEquipe
+            topo={c.seloEquipe.topo}
             titulo={c.seloEquipe.titulo}
             detalhe={c.seloEquipe.detalhe}
           />
