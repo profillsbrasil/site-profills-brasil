@@ -408,10 +408,7 @@ export function Palco({
             </div>
             <div className={styles.linha}>
               <dt>Quem vai</dt>
-              <dd>
-                {CONFRATERNIZACAO.quemVai}
-                <small>{CONFRATERNIZACAO.quemVaiDetalhe}</small>
-              </dd>
+              <dd>{CONFRATERNIZACAO.quemVai}</dd>
             </div>
           </dl>
           <div className={styles.ponto}>

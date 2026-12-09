@@ -20,7 +20,7 @@ import { Foto } from './_components/foto';
 import { IconeMapa } from './_components/icones';
 import { Palco } from './_components/palco';
 import { Ponto } from './_components/ponto';
-import { SeloEquipe, SeloPonto, SeloTreze } from './_components/selos';
+import { SeloPonto, SeloTreze } from './_components/selos';
 import { TituloRelogio } from './_components/tituloRelogio';
 
 const display = Big_Shoulders({
@@ -184,11 +184,6 @@ export default function ConfraternizacaoPage() {
             alt='Três colaboradores de costas, abraçados, com a camiseta roxa dos XIII anos'
             fita={styles.fita2}
           />
-          <SeloEquipe
-            topo={c.seloEquipe.topo}
-            titulo={c.seloEquipe.titulo}
-            detalhe={c.seloEquipe.detalhe}
-          />
           <p>{realcar(c.exclusivo, [c.exclusivoDestaque], 'strong')}</p>
         </section>
 
@@ -238,6 +233,10 @@ export default function ConfraternizacaoPage() {
             {c.historiaTitulo.antes} <em>{c.historiaTitulo.destaque}</em>
           </h2>
           <p>{realcar(c.historia, c.historiaDestaques, 'strong')}</p>
+          <blockquote className={styles.versiculo}>
+            {c.versiculo.texto}
+            <cite>{c.versiculo.referencia}</cite>
+          </blockquote>
           <p className={styles.prontos}>
             {c.prontos}
             <svg
