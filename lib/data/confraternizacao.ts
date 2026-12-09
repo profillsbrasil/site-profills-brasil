@@ -12,9 +12,10 @@ export const CONFRATERNIZACAO = {
     'Agora, chegou o momento de celebrar não apenas os nossos resultados, mas, principalmente, as pessoas que dão vida à Profills.'
   ],
   exclusivo:
-    'Preparamos um dia especial, pensado com carinho para proporcionar momentos de alegria, integração e descontração. Nossa confraternização será exclusiva para os colaboradores da Profills, reservando esse encontro especialmente para a nossa equipe.',
+    'Preparamos um dia especial, pensado com carinho para proporcionar momentos de alegria, integração e descontração. Nossa confraternização será exclusiva para os colaboradores da Profills, sem a participação de familiares ou acompanhantes, reservando esse encontro especialmente para a nossa equipe.',
   exclusivoDestaque: 'exclusiva para os colaboradores da Profills',
   quemVai: 'Só colaboradores da Profills',
+  quemVaiDetalhe: 'Sem familiares e sem acompanhantes.',
   blocos: {
     truco: {
       titulo: 'Que venham os melhores truqueiros!',
