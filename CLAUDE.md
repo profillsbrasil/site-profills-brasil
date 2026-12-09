@@ -40,7 +40,8 @@ app/
 │   ├── politica-de-privacidade/ ← o texto fica em _components/secoes.tsx
 │   └── catalogo.pdf/     ← serve o PDF de private/downloads/ sem token (fora do robots)
 ├── (standalone)/         ← páginas sem navbar nem footer
-│   └── admin/            ← admin do blog atrás de login: entrar/, blog/ (lista, novo, [slug], imagens/, assuntos/)
+│   ├── admin/            ← admin do blog atrás de login: entrar/, blog/ (lista, novo, [slug], imagens/, assuntos/)
+│   └── confraternizacao/ ← convite da Confraternização 2026 (noindex, fora do sitemap). Temporária: sai depois de 31/12/2026
 ├── api/                  ← handlers dos formulários (zod e e-mail); download/[token] serve o catálogo por JWT
 ├── llms.txt/, indexnow.txt/, sitemap.ts, robots.ts
 proxy.ts                  ← captura ?ref, grava o cookie de Indicação e redireciona para a URL limpa (ADR 0001)
