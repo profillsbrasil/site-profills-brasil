@@ -12,15 +12,9 @@ export const CONFRATERNIZACAO = {
     'Agora, chegou o momento de celebrar não apenas os nossos resultados, mas, principalmente, as pessoas que dão vida à Profills.'
   ],
   exclusivo:
-    'Preparamos um dia especial, pensado com carinho para proporcionar momentos de alegria, integração e descontração. Nossa confraternização será exclusiva para os colaboradores da Profills, sem a participação de familiares ou acompanhantes, reservando esse encontro especialmente para a nossa equipe.',
+    'Preparamos um dia especial, pensado com carinho para proporcionar momentos de alegria, integração e descontração. Nossa confraternização será exclusiva para os colaboradores da Profills, reservando esse encontro especialmente para a nossa equipe.',
   exclusivoDestaque: 'exclusiva para os colaboradores da Profills',
   quemVai: 'Só colaboradores da Profills',
-  quemVaiDetalhe: 'Sem familiares e sem acompanhantes.',
-  seloEquipe: {
-    topo: 'Exclusivo para os',
-    titulo: ['Colaboradores', 'da Profills'],
-    detalhe: 'Sem familiares ou acompanhantes'
-  },
   blocos: {
     truco: {
       titulo: 'Que venham os melhores truqueiros!',
@@ -45,6 +39,10 @@ export const CONFRATERNIZACAO = {
     '13 anos de história',
     'mais de 2.000 máquinas instaladas'
   ],
+  versiculo: {
+    texto: 'Se Deus é por nós, quem será contra nós?',
+    referencia: 'Romanos 8:31'
+  },
   prontos: 'Pode vir 2027, estamos prontos!',
   votos: [
     'Que nossa confraternização seja um daqueles dias que terminam com a sensação de que valeu a pena estar presente.',
@@ -57,7 +55,7 @@ export const CONFRATERNIZACAO = {
     saudacao: 'Com carinho, reconhecimento e gratidão,',
     autor: 'Diretoria da Profills do Brasil'
   },
-  inicio: '2026-12-11T11:00:00-03:00',
+  inicio: '2026-12-11T10:00:00-03:00',
   duracaoHoras: 6,
   fusoHorario: 'America/Sao_Paulo',
   localNome: null,

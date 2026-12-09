@@ -887,24 +887,16 @@
   justify-self: start;
   color: var(--destaque);
   filter: url(#tinta);
-  rotate: -2.5deg;
+  rotate: -3deg;
   border: 4px solid currentColor;
   border-radius: 6px;
-  max-width: 100%;
-  padding: 12px 18px 0;
+  padding: 10px 16px 8px;
   margin: 4px 0 6px 4px;
-  font: 900 clamp(1.9rem, 8.6vw, 2.7rem) / 0.9 var(--display);
+  font: 900 clamp(2.4rem, 12vw, 3.4rem) / 0.86 var(--display);
   text-transform: uppercase;
   box-shadow:
     inset 0 0 0 3px var(--chao),
     inset 0 0 0 5px currentColor;
-}
-
-.seloTopo {
-  display: block;
-  margin-bottom: 7px;
-  font: 700 0.8rem/1.1 var(--dado);
-  letter-spacing: 0.16em;
 }
 
 .seloSo small {
@@ -912,19 +904,6 @@
   margin-top: 6px;
   font: 700 0.9rem/1.1 var(--dado);
   letter-spacing: 0.06em;
-}
-
-.seloEquipe small {
-  margin: 11px -18px 0;
-  padding: 8px 18px 7px;
-  background: currentColor;
-  font-size: clamp(0.72rem, 3.1vw, 0.86rem);
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.seloEquipe small span {
-  color: var(--chao);
 }
 
 .seloPonto {
@@ -1009,6 +988,24 @@
 
 .historia strong {
   color: var(--ouro);
+}
+
+.versiculo {
+  max-width: 20ch;
+  margin: 10px auto 2px;
+  font: 800 clamp(1.55rem, 6.6vw, 2.05rem) / 1.04 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ouro);
+}
+
+.versiculo cite {
+  display: block;
+  margin-top: 12px;
+  font: 700 0.74rem/1.2 var(--dado);
+  font-style: normal;
+  letter-spacing: 0.16em;
+  color: var(--texto-chao-2);
 }
 
 .prontos {

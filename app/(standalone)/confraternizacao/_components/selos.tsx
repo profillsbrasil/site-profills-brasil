@@ -12,44 +12,6 @@ import {
 import { usePonto } from './ponto';
 import { useReducedMotion } from 'motion/react';
 
-/** Carimbo de quem pode ir: bate uma vez quando entra na tela. */
-export function SeloEquipe({
-  topo,
-  titulo,
-  detalhe
-}: {
-  topo: string;
-  titulo: readonly string[];
-  detalhe: string;
-}) {
-  const { ref, espera, entrou } = useEntradaNaVista<HTMLDivElement>({
-    amount: 0.35
-  });
-
-  useLayoutEffect(() => {
-    if (entrou && ref.current) bateCarimbo(ref.current, 0, 1.8, 340);
-  }, [entrou, ref]);
-
-  return (
-    <div
-      ref={ref}
-      className={`${styles.seloSo} ${styles.seloEquipe}`}
-      style={espera ? { opacity: 0 } : undefined}
-      aria-hidden='true'>
-      <span className={styles.seloTopo}>{topo}</span>
-      {titulo.map((linha, i) => (
-        <span key={linha}>
-          {i > 0 && <br />}
-          {linha}
-        </span>
-      ))}
-      <small>
-        <span>{detalhe}</span>
-      </small>
-    </div>
-  );
-}
-
 /** Carimbo da seção "sem olhar o relógio". Bate quando o ponto bate sozinho. */
 export function SeloPonto() {
   const { estado } = usePonto();
