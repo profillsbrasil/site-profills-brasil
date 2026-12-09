@@ -30,7 +30,7 @@ function baixarIcs() {
   link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
   link.download = 'confraternizacao-profills-2026.ics';
   link.click();
-  URL.revokeObjectURL(link.href);
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
 }
 
 export function Agenda({ className }: { className: string }) {
