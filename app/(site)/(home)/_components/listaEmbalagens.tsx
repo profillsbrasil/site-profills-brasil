@@ -110,13 +110,7 @@ export default function ListaEmbalagens() {
     <section className='relative z-10 px-4 py-10'>
       <div className='mx-auto max-w-6xl'>
         <div className='items-left mb-6 flex flex-col text-left md:mb-5'>
-          <TextAnimate
-            animation='blurInUp'
-            by='word'
-            as='h2'
-            once
-            startOnView
-            className='text-2xl mb-3 flex gap-2 leading-tight font-bold md:text-3xl md:mb-2'>
+          <TextAnimate className='text-2xl mb-3 flex gap-2 leading-tight font-bold md:text-3xl md:mb-2'>
             Nossas Embalagens
           </TextAnimate>
 

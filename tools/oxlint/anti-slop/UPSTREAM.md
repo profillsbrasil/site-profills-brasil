@@ -11,7 +11,6 @@
 - `index.ts`: plugin genérico `anti-slop`, registrado em `.oxlintrc.json`.
 - `rules/`, `shared/`: regras e helpers do plugin genérico.
 - `vendor/eslint-stylistic/`: `padding-line-between-statements` do ESLint Stylistic, com `LICENSE` (MIT) e o próprio `UPSTREAM.md`.
-- `effect/`: plugin opcional `anti-slop-effect`. Veio na cópia e fica sem registro, porque o site não depende de `effect`.
 
 A origem não traz os testes das regras (`*.test.ts`); eles ficam só no repositório upstream.
 
@@ -19,7 +18,7 @@ A origem não traz os testes das regras (`*.test.ts`); eles ficam só no reposit
 
 - Nenhum arquivo da origem foi alterado.
 - `package.json` é local e só declara `"type": "module"`, como em `tools/oxlint/profills/`. Sem ele, o Node avisa `MODULE_TYPELESS_PACKAGE_JSON` a cada lint.
-- O plugin `anti-slop-effect` não está registrado.
+- A cópia exclui `effect/`. O site não depende de `effect` e o Oxlint usa apenas o plugin genérico.
 - A pasta fica fora do Prettier (`.prettierignore`) e do lint do site (`ignorePatterns`), porque segue o estilo do upstream (tabs, aspas duplas).
 
 ## Atualizar

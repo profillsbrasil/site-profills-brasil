@@ -1,4 +1,5 @@
 import { escaparHtml } from '@/lib/emails/_shared/template-engine';
+import { createTransporter } from '@/lib/emails/_shared/transporter';
 import type { Destinatario } from '@/lib/indicacao/destinatario';
 import type { SpecificationFormData } from '@/lib/schemas/specification-form';
 import { SITE_URL } from '@/lib/seo/site';
@@ -6,17 +7,6 @@ import { logger } from '@/lib/utils/logger';
 
 import { styles as cssEmailStyles } from './email-styles';
 import { template as htmlEmailTemplate } from './email-template';
-import nodemailer from 'nodemailer';
-
-export const createTransporter = () => {
-  return nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.GMAIL_USER_SENDER,
-      pass: process.env.GMAIL_APP_PASSWORD
-    }
-  });
-};
 
 const renderTemplate = (
   template: string,
@@ -44,10 +34,7 @@ const renderTemplate = (
   return rendered;
 };
 
-export const createEmailTemplate = (
-  data: SpecificationFormData,
-  indicadoPor = ''
-) => {
+const createEmailTemplate = (data: SpecificationFormData, indicadoPor = '') => {
   const currentDate = new Date().toLocaleString('pt-BR', {
     timeZone: 'America/Sao_Paulo'
   });

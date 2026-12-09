@@ -4,12 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { AnimatedContainer } from '@/components/AnimatedContainer';
+import { BlurFade } from '@/components/ui/blur-fade';
 import {
   Carousel,
   CarouselContent,
   CarouselItem
-} from '@/components/carouselHome';
-import { BlurFade } from '@/components/ui/blur-fade';
+} from '@/components/ui/carousel';
 import caixaTintaDerramando from '@/lib/images/carousel/caixa-tinta-derramando.jpg';
 import caixaCha from '@/lib/images/carousel/cha.jpg';
 import caixaCloro from '@/lib/images/carousel/cloro-piscina.jpg';
@@ -119,7 +119,9 @@ export default function carrosselProdutos() {
               aria-hidden
               className='absolute -right-px -bottom-px z-10 size-2 border-r border-b border-accent'
             />
-            <Carousel plugins={[Autoplay({ delay: 5000 })]}>
+            <Carousel
+              teclaAnterior='ArrowLeft'
+              plugins={[Autoplay({ delay: 5000 })]}>
               <AnimatedContainer delay={0.3}>
                 <CarouselContent className='h-full'>
                   {produtos.map((produto) => (

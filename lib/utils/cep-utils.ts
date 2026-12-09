@@ -44,18 +44,3 @@ export async function fetchAddressByCep(cep: string) {
     throw new Error('Erro ao buscar CEP');
   }
 }
-
-/**
- * Formata CEP para o padrão brasileiro (00000-000)
- */
-export function formatCep(value: string) {
-  const digits = value.replace(/\D/g, '');
-
-  return digits.replace(/(\d{5})(\d{0,3})/, (_, first, second) => {
-    if (second) {
-      return `${first}-${second}`;
-    }
-
-    return first;
-  });
-}

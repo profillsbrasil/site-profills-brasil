@@ -46,11 +46,5 @@ export const logger = {
   info: (message: string, ...optionalParams: unknown[]) => {
     if (shouldLog('info'))
       console.info(formatMessage('info', message), ...optionalParams);
-  },
-  debug: (message: string, ...optionalParams: unknown[]) => {
-    if (shouldLog('debug'))
-      console.debug(formatMessage('debug', message), ...optionalParams);
   }
 };
-
-export default logger;

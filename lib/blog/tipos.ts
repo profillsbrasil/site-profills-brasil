@@ -91,8 +91,6 @@ export type Post = {
 
 export type Lado = 'esquerda' | 'direita';
 
-export type EstadoPost = 'rascunho' | 'publicado';
-
 export type Intencao = 'salvar' | 'publicar' | 'despublicar';
 
 /** O slug nasce do título na primeira gravação e nunca muda depois. */
@@ -145,8 +143,6 @@ export type ImagemDoArmazem = {
   tituloDoPost: string | null;
   uso: UsoImagem;
 };
-
-export type AssuntoComPosts = { assunto: Assunto; posts: ResumoAdmin[] };
 
 export type ResumoPublicado = Pick<
   PostPublicado,

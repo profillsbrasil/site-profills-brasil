@@ -25,7 +25,7 @@ export default function MarqueeClientes() {
   return (
     <section className='relative flex h-auto w-full flex-col items-center justify-start overflow-hidden py-6 md:h-1/3'>
       <div className='relative w-full'>
-        <Marquee pauseOnHover className='[--duration:60s] md:[--duration:50s]'>
+        <Marquee className='[--duration:60s] md:[--duration:50s]'>
           {grupo1.map((cliente) => (
             <ClienteCard key={cliente.id} cliente={cliente} />
           ))}
@@ -35,10 +35,7 @@ export default function MarqueeClientes() {
       </div>
 
       <div className='relative w-full'>
-        <Marquee
-          reverse
-          pauseOnHover
-          className='[--duration:60s] md:[--duration:50s]'>
+        <Marquee reverse className='[--duration:60s] md:[--duration:50s]'>
           {grupo2.map((cliente) => (
             <ClienteCard key={cliente.id} cliente={cliente} />
           ))}

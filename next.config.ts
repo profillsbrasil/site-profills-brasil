@@ -4,7 +4,6 @@ import { buildMaquinaRedirects } from './lib/data/maquinas/redirects';
 
 const nextConfig: NextConfig = {
   agentRules: false,
-  compress: true,
   poweredByHeader: false,
   experimental: {
     serverActions: {
@@ -29,9 +28,7 @@ const nextConfig: NextConfig = {
       'public/**/*.webp',
       'public/**/*.avif',
       'public/**/*.pdf',
-      'public/**/*.zip',
-      'lib/emails/**/*.html',
-      'lib/emails/**/*.css'
+      'public/**/*.zip'
     ]
   },
   async headers() {
