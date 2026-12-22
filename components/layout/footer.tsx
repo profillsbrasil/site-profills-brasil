@@ -120,6 +120,7 @@ export default function Footer() {
               <Image
                 src={claro ? logoProfillsCor : logoProfills}
                 alt='Logo Profills'
+                width={claro ? logoProfillsCor.width : logoProfills.width}
                 className={claro ? '-my-2.5 -ml-1 h-13 w-auto' : 'h-8 w-auto'}
               />
             </Link>
@@ -228,6 +229,7 @@ export default function Footer() {
             <Image
               src={claro ? logoCartonsEscuro : logoCartoonsRanca}
               alt='Profills Cartoons Ranca'
+              sizes='119px'
               className='h-7 w-auto transition duration-300 group-hover:brightness-110'
             />
           </Link>

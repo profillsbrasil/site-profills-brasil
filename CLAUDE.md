@@ -80,23 +80,23 @@ scripts/                  ← admin-gerar-hash.mjs e banco-migrar.mjs (pre-deplo
 
 ## Onde colocar cada coisa
 
-| Vou adicionar…             | Vai em…                                                                                                                                            |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Componente shadcn          | `bunx shadcn@latest add <nome>`, que grava em `components/ui/`                                                                                     |
-| Componente Magic UI        | `bunx shadcn@latest add @magicui/<nome>`, que grava em `components/magicui/`                                                                       |
-| Componente de uma rota só  | `app/(site)/<rota>/_components/`                                                                                                                   |
-| Componente reutilizável    | Wrapper genérico em `components/`, casca em `components/layout/`                                                                                   |
-| Imagem usada em componente | `lib/images/<categoria>/` com import estático, nunca string de path. Antes do commit: `node tools/imagens/recomprimir.ts --aplicar <arquivo>`      |
-| Asset com URL fixa         | `public/` (og-image, favicon, logo referenciado por URL)                                                                                           |
-| Vídeo                      | `public/videos/`, em trio webm, mp4 e poster webp, com `width` e `height` do arquivo, como `servicos-personalizados/_components/videoServicos.tsx` |
-| Modelo 3D                  | `public/embalagens-3d/*.glb`, abaixo de 2 MB, com entrada em `lib/data/embalagens3d.ts`                                                            |
-| Máquina                    | Arquivo novo em `lib/data/maquinas/<slug>.ts` e entrada no `index.ts`                                                                              |
-| Texto de página            | No componente da rota, em arrays `const` no topo. Lista grande vai em `lib/data/`                                                                  |
-| Post do blog               | Pelo admin em `/admin/blog`. O post vive no banco (tabela `blog_posts`)                                                                            |
-| Mudança no banco           | Arquivo novo em `lib/banco/migracoes/` (`NNNN_nome.sql`), só aditivo. Migração aplicada não se edita                                               |
-| Formulário novo            | Schema zod em `lib/schemas/`, `app/api/<nome>/route.ts` e template em `lib/emails/<nome>/`                                                         |
-| Helper                     | `lib/utils/`, com teste ao lado                                                                                                                    |
-| Rota nova em `app/(site)`  | Entra em `TEMA_POR_ROTA` (`components/layout/temaDoTopo.ts`). Se o fim da página tem cor diferente do topo, entra também em `temaDoPe.ts`          |
+| Vou adicionar…             | Vai em…                                                                                                                                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Componente shadcn          | `bunx shadcn@latest add <nome>`, que grava em `components/ui/`                                                                                                                                               |
+| Componente Magic UI        | `bunx shadcn@latest add @magicui/<nome>`, que grava em `components/magicui/`                                                                                                                                 |
+| Componente de uma rota só  | `app/(site)/<rota>/_components/`                                                                                                                                                                             |
+| Componente reutilizável    | Wrapper genérico em `components/`, casca em `components/layout/`                                                                                                                                             |
+| Imagem usada em componente | `lib/images/<categoria>/` com import estático, nunca string de path, e `sizes` com a largura real (altura fixa: `sizesPelaAltura`). Antes do commit: `node tools/imagens/recomprimir.ts --aplicar <arquivo>` |
+| Asset com URL fixa         | `public/` (og-image, favicon, logo referenciado por URL)                                                                                                                                                     |
+| Vídeo                      | `public/videos/`, em trio webm, mp4 e poster webp, com `width` e `height` do arquivo, como `servicos-personalizados/_components/videoServicos.tsx`                                                           |
+| Modelo 3D                  | `public/embalagens-3d/*.glb`, abaixo de 2 MB, com entrada em `lib/data/embalagens3d.ts`                                                                                                                      |
+| Máquina                    | Arquivo novo em `lib/data/maquinas/<slug>.ts` e entrada no `index.ts`                                                                                                                                        |
+| Texto de página            | No componente da rota, em arrays `const` no topo. Lista grande vai em `lib/data/`                                                                                                                            |
+| Post do blog               | Pelo admin em `/admin/blog`. O post vive no banco (tabela `blog_posts`)                                                                                                                                      |
+| Mudança no banco           | Arquivo novo em `lib/banco/migracoes/` (`NNNN_nome.sql`), só aditivo. Migração aplicada não se edita                                                                                                         |
+| Formulário novo            | Schema zod em `lib/schemas/`, `app/api/<nome>/route.ts` e template em `lib/emails/<nome>/`                                                                                                                   |
+| Helper                     | `lib/utils/`, com teste ao lado                                                                                                                                                                              |
+| Rota nova em `app/(site)`  | Entra em `TEMA_POR_ROTA` (`components/layout/temaDoTopo.ts`). Se o fim da página tem cor diferente do topo, entra também em `temaDoPe.ts`                                                                    |
 
 Teste que precisa de node (banco, `jose`, `NextRequest`, `fetch`, disco) termina em `.node.test.ts`. O nome escolhe o projeto do Vitest.
 

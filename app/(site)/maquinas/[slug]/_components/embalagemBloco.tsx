@@ -8,6 +8,7 @@ import { AnimatedContainer } from '@/components/AnimatedContainer';
 import type { MaquinaCatalogo } from '@/lib/data/maquinas';
 import { cn } from '@/lib/utils';
 import { compostosJuntos } from '@/lib/utils/nbsp';
+import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 
 const OptimizedEmbalagem3d = dynamic(
   () =>
@@ -81,8 +82,9 @@ export function EmbalagemBloco({
             <Image
               src={maquina.imagens.embalagem}
               alt={`Embalagem produzida pela ${maquina.nome}`}
+              sizes={sizesPelaAltura(maquina.imagens.embalagem, 256, 320)}
               className={cn(
-                'mx-auto max-h-64 w-auto object-contain md:max-h-80',
+                'max-h-64 w-full object-contain md:max-h-80',
                 maquina.imagens.embalagemClassName
               )}
             />

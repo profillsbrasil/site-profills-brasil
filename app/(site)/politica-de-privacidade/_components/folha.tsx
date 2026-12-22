@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from 'next/image';
 
 import { cn } from '@/lib/utils';
+import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 
 export const REVISAO = '26/11/2026';
 
@@ -33,7 +34,11 @@ export function Desenho({
       <Image
         src={src}
         alt=''
-        sizes='(min-width: 1024px) 420px, 80vw'
+        sizes={
+          alto
+            ? sizesPelaAltura(src, 192, 352, 1024)
+            : sizesPelaAltura(src, 176, 256, 1024)
+        }
         className={cn(
           'h-auto w-auto max-w-full',
           alto ? 'max-h-48 lg:max-h-[22rem]' : 'max-h-44 lg:max-h-64'

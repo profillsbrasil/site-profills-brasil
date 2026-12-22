@@ -13,11 +13,11 @@ export const imagePrecisaDeSizesRule = defineRule({
     type: 'problem',
     docs: {
       description:
-        'Exige `sizes` em `Image` de next/image com `fill`, `priority` ou `preload`.'
+        'Exige `sizes` em todo `Image` de next/image sem `width` fixo.'
     },
     messages: {
       semSizes:
-        '`Image` com `{{prop}}` sem `sizes` baixa a maior largura do srcset (até w=3840). Declare `sizes` com a largura real do layout.'
+        '`Image` sem `sizes` nem `width` baixa o arquivo na largura original, ou a maior do srcset com `fill`. Declare `sizes` com a largura real do layout; se a altura é que é fixa, use `sizesPelaAltura`.'
     }
   },
   create(context) {
@@ -32,12 +32,12 @@ export const imagePrecisaDeSizesRule = defineRule({
 
         if (temSpread(node) || atributo(node, 'sizes') !== null) return;
 
-        const prop = ['fill', 'priority', 'preload'].find((p) =>
+        const larguraFluida = ['fill', 'priority', 'preload'].some((p) =>
           atributoLigado(node, p)
         );
 
-        if (prop !== undefined) {
-          context.report({ node, messageId: 'semSizes', data: { prop } });
+        if (larguraFluida || atributo(node, 'width') === null) {
+          context.report({ node, messageId: 'semSizes' });
         }
       }
     };

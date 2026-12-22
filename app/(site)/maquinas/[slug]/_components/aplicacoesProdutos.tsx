@@ -54,6 +54,7 @@ export function AplicacoesProdutos({
                 <Image
                   src={info.img}
                   alt={`Categoria ${info.rotulo}`}
+                  sizes='136px'
                   className='aspect-square w-full object-cover'
                 />
                 <figcaption className='absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(3,8,20,0.92)] to-transparent px-2.5 pt-5 pb-1.5 text-[13px] font-semibold tracking-wider text-white uppercase'>

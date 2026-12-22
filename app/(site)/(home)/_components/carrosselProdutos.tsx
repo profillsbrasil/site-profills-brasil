@@ -94,6 +94,7 @@ export default function carrosselProdutos() {
               <Image
                 src={produto.imageProduct}
                 alt={produto.name}
+                sizes='50vw'
                 className='h-full w-full rounded-xs object-contain'
               />
             </BlurFade>
@@ -129,6 +130,7 @@ export default function carrosselProdutos() {
                       <Image
                         src={produto.imageProduct}
                         alt={produto.name}
+                        sizes='(min-width: 1184px) 1152px, 100vw'
                         className='h-full w-full rounded-xs object-contain'
                       />
                     </CarouselItem>

@@ -63,6 +63,7 @@ export default function ListaServicos() {
               <Image
                 src={servico.image}
                 alt={servico.title}
+                sizes='(min-width: 1184px) 510px, (min-width: 768px) 50vw, 100vw'
                 className='z-10 h-full w-full rounded-xs object-fill transition-all duration-300 md:object-cover'
               />
             </div>

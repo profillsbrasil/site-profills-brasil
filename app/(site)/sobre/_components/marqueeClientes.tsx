@@ -12,6 +12,7 @@ const ClienteCard = ({
     <Image
       src={cliente.image}
       alt={cliente.name}
+      width={128}
       className='z-10 h-full w-auto object-contain'
     />
   </div>

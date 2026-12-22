@@ -186,6 +186,7 @@ export default function ConfiguradorMaquina() {
                         <Image
                           src={option.image}
                           alt={option.name}
+                          sizes='(min-width: 768px) 128px, 64px'
                           className='h-16 w-16 object-contain md:h-32 md:w-32'
                         />
                         <span
@@ -232,6 +233,7 @@ export default function ConfiguradorMaquina() {
                           <Image
                             src={type.image}
                             alt={type.name}
+                            sizes='(min-width: 768px) 80px, 40px'
                             className='h-10 w-10 object-contain md:h-20 md:w-20'
                           />
                         </div>
@@ -289,6 +291,7 @@ export default function ConfiguradorMaquina() {
                         <Image
                           src={recommendation.machine.imagens.maquina}
                           alt={recommendation.machine.nome}
+                          sizes='(min-width: 768px) 360px, 253px'
                           className='h-full w-auto object-contain'
                         />
                       ) : (
