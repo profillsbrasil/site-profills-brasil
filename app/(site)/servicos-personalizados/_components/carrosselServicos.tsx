@@ -44,6 +44,7 @@ export default function CarrosselServicos() {
           <Image
             src={servico.imgServico}
             alt={servico.title}
+            sizes='(min-width: 768px) 576px, 288px'
             className='h-48 w-full rounded-xs object-cover md:h-96'
           />
           <h3 className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-sm font-semibold text-white md:text-xl'>

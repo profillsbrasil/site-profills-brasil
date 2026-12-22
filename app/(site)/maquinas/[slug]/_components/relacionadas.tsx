@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/carousel';
 import { type MaquinaCatalogo, maquinasCatalogo } from '@/lib/data/maquinas';
 import { getMaquinasRelacionadas } from '@/lib/data/maquinas/relacionadas';
+import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 
 const setaCarrossel =
   'static size-8 translate-y-0 rounded-xs border-dashed border-[rgba(148,178,235,0.4)] bg-transparent text-accent hover:border-solid hover:border-accent hover:bg-accent/10 hover:text-accent disabled:opacity-40';
@@ -48,6 +49,7 @@ export function Relacionadas({ maquina }: { maquina: MaquinaCatalogo }) {
                   <Image
                     src={m.imagens.maquina}
                     alt={m.nomeCompleto}
+                    sizes={sizesPelaAltura(m.imagens.maquina, 160, 192)}
                     className='mx-auto h-40 w-auto object-contain md:h-48'
                   />
                   <p className='mt-3 text-base font-semibold text-white'>

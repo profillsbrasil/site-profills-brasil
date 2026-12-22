@@ -10,7 +10,12 @@ export default function CardsPerfil() {
   return (
     <div className='flex h-auto w-full max-w-7xl flex-col items-start justify-start md:h-2/3'>
       <div className='flex w-full flex-col items-center justify-start py-8 md:py-12'>
-        <Image src={logo} alt='Sobre' className='w-3/4 rounded-xs md:w-1/2' />
+        <Image
+          src={logo}
+          alt='Sobre'
+          width={logo.width}
+          className='w-3/4 rounded-xs md:w-1/2'
+        />
       </div>
 
       <div className='flex w-full flex-col gap-4 md:flex-row md:gap-6'>

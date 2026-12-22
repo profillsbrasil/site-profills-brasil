@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/carousel';
 import { type MaquinaCatalogo, getMaquinaBySlug } from '@/lib/data/maquinas';
 import { cn } from '@/lib/utils';
+import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 import { useMovimentoReduzido } from '@/lib/utils/useMovimentoReduzido';
 
 import Autoplay from 'embla-carousel-autoplay';
@@ -148,7 +149,7 @@ export function FeatureCard({
                     src={machine.imagens.maquina}
                     alt={machine.nome}
                     fill
-                    sizes='(max-width: 768px) 100vw, 33vw'
+                    sizes={sizesPelaAltura(machine.imagens.maquina, 160, 224)}
                     className={cn(
                       'h-full w-full rounded-xs object-contain transition-transform duration-500',
                       machine.imagens.maquinaClassName
@@ -162,7 +163,7 @@ export function FeatureCard({
                     src={machine.imagens.embalagem}
                     alt={`Embalagem ${machine.nome}`}
                     fill
-                    sizes='(max-width: 768px) 100vw, 33vw'
+                    sizes={sizesPelaAltura(machine.imagens.embalagem, 160, 224)}
                     className={cn(
                       'h-full w-full rounded-xs !object-contain transition-transform duration-500',
                       machine.imagens.embalagemClassName

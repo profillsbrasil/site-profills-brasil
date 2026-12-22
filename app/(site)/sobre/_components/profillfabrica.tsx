@@ -15,7 +15,6 @@ export default function ProfillFabrica() {
           alt='Fábrica da Profills: parque industrial com CNC, corte e dobra de precisão'
           className='h-48 w-full rounded-xs object-cover object-bottom md:h-auto md:object-contain'
           sizes='(min-width: 768px) 50vw, 100vw'
-          priority
         />
       </BlurFade>
 

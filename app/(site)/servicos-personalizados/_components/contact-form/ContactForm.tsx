@@ -68,6 +68,7 @@ export default function ContactForm() {
           <Image
             src={corteLaser}
             alt='Corte Laser'
+            sizes='(min-width: 1184px) 576px, (min-width: 768px) 50vw, 100vw'
             className='z-10 h-full w-full rounded-xs object-cover md:object-contain'
           />
         </div>

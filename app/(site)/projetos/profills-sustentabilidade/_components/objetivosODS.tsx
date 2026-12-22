@@ -80,14 +80,15 @@ export default function ObjetivosODS() {
         </div>
       </BlurFade>
 
-      <BlurFade delay={0.2} inView>
+      <BlurFade delay={0.2} inView className='w-full'>
         <div className='w-full'>
           <div className='grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-4 md:grid-cols-6 md:gap-4'>
             {odsImages.map((ods, index) => (
-              <div key={index + 1} className='flex items-center justify-center'>
+              <div key={index + 1} className='w-full'>
                 <Image
                   src={ods}
                   alt={`ODS ${index + 1}`}
+                  sizes='(min-width: 1184px) 180px, (min-width: 768px) 16vw, (min-width: 640px) 25vw, 33vw'
                   className='h-auto w-full rounded-xs shadow-sm'
                 />
               </div>

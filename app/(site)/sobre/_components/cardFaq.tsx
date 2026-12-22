@@ -172,6 +172,7 @@ export default function CardFaq() {
           <Image
             src={meninaSuporte}
             alt='Menina Suporte'
+            sizes='(min-width: 1280px) 630px, 50vw'
             className='hidden h-3/4 w-full object-contain md:block md:h-full'
           />
           <div className='flex w-full flex-col items-center justify-center gap-2 p-3 md:p-4'>

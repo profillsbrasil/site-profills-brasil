@@ -42,6 +42,7 @@ export default function ProfillHistoria() {
         <Image
           src={logo}
           alt='Nossa História'
+          width={logo.width}
           className='pointer-events-none absolute top-1/2 left-1/2 h-fit w-1/2 -translate-x-1/2 -translate-y-1/2 select-none md:w-3/4'
         />
         <h1 className='pointer-events-none absolute top-[53%] left-1/2 w-full -translate-x-1/2 text-center text-xl font-bold tracking-wider md:top-5 md:left-2/3 md:-translate-x-1/3 md:text-left md:text-2xl'>

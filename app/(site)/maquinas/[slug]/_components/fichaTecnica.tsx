@@ -4,6 +4,7 @@ import { AnimatedContainer } from '@/components/AnimatedContainer';
 import type { EspecificacaoItem, MaquinaCatalogo } from '@/lib/data/maquinas';
 import { cn } from '@/lib/utils';
 import { compostosJuntos } from '@/lib/utils/nbsp';
+import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 
 function PlacaSpecs({
   titulo,
@@ -61,8 +62,9 @@ export function FichaTecnica({ maquina }: { maquina: MaquinaCatalogo }) {
             <Image
               src={maquina.imagens.embalagem}
               alt={`Embalagem da ${maquina.nome}`}
+              sizes={sizesPelaAltura(maquina.imagens.embalagem, 224, 256)}
               className={cn(
-                'mx-auto mt-4 max-h-56 w-auto object-contain md:max-h-64',
+                'mt-4 max-h-56 w-full object-contain md:max-h-64',
                 maquina.imagens.embalagemClassName
               )}
             />
