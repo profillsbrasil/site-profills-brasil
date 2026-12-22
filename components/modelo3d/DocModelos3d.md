@@ -16,17 +16,18 @@ const OptimizedEmbalagem3d = dynamic(
     import('@/components/modelo3d/optimizedEmbalagem3d').then((m) => ({
       default: m.OptimizedEmbalagem3d
     })),
-  { ssr: false }
+  { ssr: false, loading: () => <div className='h-64 w-full md:h-80' /> }
 );
 
 <OptimizedEmbalagem3d
   embalagem={embalagens3d.pouch}
   alt='Modelo 3D - Pouch'
+  className='h-64 w-full md:h-80'
   autoRotate={false}
 />;
 ```
 
-`embalagem` e `alt` são obrigatórias. As regras `profills/dynamic-3d-sem-ssr` e `profills/sem-3d-direto` reprovam o import sem `dynamic` e o `<model-viewer>` fora desta pasta.
+`embalagem` e `alt` são obrigatórias. As regras `profills/dynamic-3d-sem-ssr` e `profills/sem-3d-direto` reprovam o import sem `dynamic`, o `dynamic` sem `loading` (o `loading` leva a mesma altura do `className`, senão a página pula quando o modelo chega) e o `<model-viewer>` fora desta pasta.
 
 O hook `components/modelo3d/hooks/useOptimized3DModel.ts` cuida do carregamento:
 

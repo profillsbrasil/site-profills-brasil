@@ -40,7 +40,7 @@ export function Desenho({
             : sizesPelaAltura(src, 176, 256, 1024)
         }
         className={cn(
-          'h-auto w-auto max-w-full',
+          'h-auto w-full object-contain lg:max-w-[420px]',
           alto ? 'max-h-48 lg:max-h-[22rem]' : 'max-h-44 lg:max-h-64'
         )}
       />

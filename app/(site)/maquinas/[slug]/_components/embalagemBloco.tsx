@@ -15,7 +15,7 @@ const OptimizedEmbalagem3d = dynamic(
     import('@/components/modelo3d/optimizedEmbalagem3d').then((m) => ({
       default: m.OptimizedEmbalagem3d
     })),
-  { ssr: false }
+  { ssr: false, loading: () => <div className='h-64 w-full md:h-80' /> }
 );
 
 export function EmbalagemBloco({

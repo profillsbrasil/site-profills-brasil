@@ -35,6 +35,11 @@ tester.run('profills/dynamic-3d-sem-ssr', dynamic3dSemSsrRule, {
   ],
   invalid: [
     {
+      code: `${imp}const E = dynamic(() => import('@/components/modelo3d/optimizedEmbalagem3d'), { ssr: false });`,
+      filename,
+      errors: [{ messageId: 'semLoading' }]
+    },
+    {
       code: `${imp}const G = dynamic(() => import('react-globe.gl'));`,
       filename,
       errors: [erro]

@@ -1,9 +1,8 @@
-import Image from 'next/image';
-
 import { EntradaTopo } from '@/components/entradaTopo';
 import { Highlighter } from '@/components/magicui/highlighter';
 import imagePd from '@/lib/images/projetos/PeD.jpg';
 
+import { CapaProjeto } from '../../_components/capaProjeto';
 import { Brain, Cpu, Factory, TrendingUp } from 'lucide-react';
 
 export default function Hero() {
@@ -11,17 +10,10 @@ export default function Hero() {
     <section
       aria-labelledby='titulo-profills-pd'
       className='flex min-h-[70vh] w-full max-w-6xl flex-col items-center justify-evenly gap-6 md:min-h-[93vh] md:gap-0'>
-      <EntradaTopo>
-        <div className='flex h-full w-full flex-col items-center justify-center pt-5 md:pt-0'>
-          <Image
-            src={imagePd}
-            alt='Profills P&D - Pesquisa e Desenvolvimento'
-            className='z-10 h-full w-full rounded-xs object-contain shadow-xl'
-            preload
-            sizes='(min-width: 1152px) 1152px, 100vw'
-          />
-        </div>
-      </EntradaTopo>
+      <CapaProjeto
+        imagem={imagePd}
+        alt='Profills P&D - Pesquisa e Desenvolvimento'
+      />
 
       <div className='flex h-full w-full flex-col items-center gap-6 md:gap-10'>
         <Highlighter
