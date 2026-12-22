@@ -1,8 +1,8 @@
 import { maquinasCatalogo } from '@/lib/data/maquinas';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 import Maquinas from '../../../page';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: vi.fn() }),
@@ -17,6 +17,32 @@ vi.mock('next/image', () => ({
 const LINKS_DOS_CARDS = 'a[href^="/maquinas/"]:not(#comparativo a)';
 
 describe('listagem de máquinas no registry', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('os cards da abertura não são remontados quando ninguém filtrou', () => {
+    vi.useFakeTimers();
+
+    const { container } = render(<Maquinas />);
+
+    const conteudoDosCards = () =>
+      Array.from(
+        container.querySelectorAll(LINKS_DOS_CARDS),
+        (link) => link.firstElementChild
+      );
+
+    const naAbertura = conteudoDosCards();
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    const depois = conteudoDosCards();
+
+    expect(depois.every((card, i) => card === naAbertura[i])).toBe(true);
+  });
+
   it('renderiza um card por máquina do registry em "Todas"', () => {
     const { container } = render(<Maquinas />);
     const links = container.querySelectorAll(LINKS_DOS_CARDS);

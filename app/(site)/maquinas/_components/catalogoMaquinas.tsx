@@ -87,14 +87,6 @@ export default function CatalogoMaquinas() {
 
   const [filtersApplied, setFiltersApplied] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setFiltersApplied(true);
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [categoriaFiltro, embalagemFiltro]);
-
   const termoBusca = normalizar(busca.trim());
 
   const maquinasFiltradas = useMemo(() => {
@@ -180,17 +172,20 @@ export default function CatalogoMaquinas() {
       ? embalagemFiltro
       : 'Todas';
 
+    setFiltersApplied(true);
     setCategoriaFiltro(categoria);
     setEmbalagemFiltro(embalagem);
     updateUrl(categoria, embalagem, busca);
   };
 
   const aplicarEmbalagem = (tipo: string) => {
+    setFiltersApplied(true);
     setEmbalagemFiltro(tipo);
     updateUrl(categoriaFiltro, tipo, busca);
   };
 
   const limparFiltros = () => {
+    setFiltersApplied(true);
     setCategoriaFiltro('Todas');
     setEmbalagemFiltro('Todas');
     setBusca('');
