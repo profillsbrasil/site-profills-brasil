@@ -44,6 +44,8 @@ export function VideoServicos() {
   return (
     <video
       ref={ref}
+      width={1920}
+      height={450}
       loop
       muted
       playsInline
