@@ -7,11 +7,13 @@ export const videoCompletoRule = defineRule({
     type: 'problem',
     docs: {
       description:
-        'Exige `poster` em `<video>` e `preload` em `<video autoPlay>`.'
+        'Exige `poster`, `width` e `height` em `<video>`, e `preload` em `<video autoPlay>`.'
     },
     messages: {
       semPoster:
         '`<video>` sem `poster` mostra caixa vazia até o primeiro quadro. Siga o padrão do hero: poster webp em public/videos/.',
+      semDimensao:
+        '`<video>` sem `width` e `height` nasce com altura zero e empurra a página quando a mídia chega. Declare as dimensões do arquivo.',
       autoplaySemPreload:
         '`<video autoPlay>` sem `preload` deixa o navegador baixar o arquivo inteiro. Declare `preload` (o hero usa `metadata`).'
     }
@@ -23,6 +25,13 @@ export const videoCompletoRule = defineRule({
 
         if (atributo(node, 'poster') === null) {
           context.report({ node, messageId: 'semPoster' });
+        }
+
+        if (
+          atributo(node, 'width') === null ||
+          atributo(node, 'height') === null
+        ) {
+          context.report({ node, messageId: 'semDimensao' });
         }
 
         if (

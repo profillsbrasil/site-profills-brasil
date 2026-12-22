@@ -1,7 +1,8 @@
 import { AnimatedContainer } from '@/components/AnimatedContainer';
+import type { MaquinaCatalogo } from '@/lib/data/maquinas';
 
 interface VideoMaquinaProps {
-  video?: { src: string; poster?: string };
+  video?: MaquinaCatalogo['video'];
   nome: string;
 }
 
@@ -17,9 +18,11 @@ export function VideoMaquina({ video, nome }: VideoMaquinaProps) {
         <div className='relative mt-4 border border-dashed border-[rgba(148,178,235,0.35)] p-2'>
           <video
             controls
+            width={video.width}
+            height={video.height}
             preload='metadata'
             poster={video.poster}
-            className='w-full'
+            className='h-auto w-full'
             src={video.src}
           />
         </div>
