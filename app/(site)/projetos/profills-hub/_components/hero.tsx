@@ -1,9 +1,8 @@
-import Image from 'next/image';
-
 import { EntradaTopo } from '@/components/entradaTopo';
 import { Highlighter } from '@/components/magicui/highlighter';
 import imgHub from '@/lib/images/projetos/HUB.jpg';
 
+import { CapaProjeto } from '../../_components/capaProjeto';
 import { Building2, Globe, MapPin, Zap } from 'lucide-react';
 
 export default function Hero() {
@@ -11,17 +10,10 @@ export default function Hero() {
     <section
       aria-labelledby='titulo-profills-hub'
       className='flex min-h-[70vh] w-full max-w-6xl flex-col items-center justify-evenly gap-6 md:min-h-[93vh] md:gap-0'>
-      <EntradaTopo>
-        <div className='flex h-full w-full flex-col items-center justify-center pt-5 md:pt-0'>
-          <Image
-            src={imgHub}
-            alt='Profills Hub - Expansão Global e Marketplace'
-            className='z-10 h-full w-full rounded-xs object-contain shadow-xl'
-            preload
-            sizes='(min-width: 1152px) 1152px, 100vw'
-          />
-        </div>
-      </EntradaTopo>
+      <CapaProjeto
+        imagem={imgHub}
+        alt='Profills Hub - Expansão Global e Marketplace'
+      />
       <div className='flex h-full w-full flex-col items-center gap-6 md:gap-10'>
         <Highlighter
           action='underline'

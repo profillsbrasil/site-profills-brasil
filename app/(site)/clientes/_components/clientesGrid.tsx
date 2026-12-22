@@ -43,7 +43,7 @@ export default function ClientesGrid() {
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           setVisibleCount((current) =>
             Math.min(current + CHUNK_SIZE, filtered.length)
           );
@@ -102,10 +102,17 @@ export default function ClientesGrid() {
                 </BlurFade>
               );
             })}
+            {filtered.slice(visibleCount).map((cliente, index) => (
+              <div
+                key={cliente.id}
+                ref={index === 0 ? sentinelRef : undefined}
+                aria-hidden
+                data-reserva
+                className='aspect-[1.6/1] w-full'
+              />
+            ))}
           </div>
         )}
-
-        <div ref={sentinelRef} aria-hidden className='h-10 w-full' />
       </div>
     </div>
   );

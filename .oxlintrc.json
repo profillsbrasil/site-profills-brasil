@@ -186,6 +186,7 @@
 
     // Plugin local (tools/oxlint/profills): padrões de carregamento medidos na auditoria.
     "profills/image-precisa-de-sizes": "error",
+    "profills/image-com-caixa": "error",
     "profills/sem-eager-fixo": "error",
     "profills/video-completo": "error",
     "profills/opacity-scroll-em-funcao": "error",

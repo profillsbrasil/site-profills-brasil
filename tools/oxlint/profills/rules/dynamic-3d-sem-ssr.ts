@@ -55,16 +55,29 @@ function temSsrFalse(opcoes: ESTree.Node | undefined) {
   );
 }
 
+function temLoading(opcoes: ESTree.Node | undefined) {
+  if (opcoes?.type !== 'ObjectExpression') return true;
+
+  return opcoes.properties.some(
+    (p) =>
+      p.type === 'Property' &&
+      p.key.type === 'Identifier' &&
+      p.key.name === 'loading'
+  );
+}
+
 export const dynamic3dSemSsrRule = defineRule({
   meta: {
     type: 'problem',
     docs: {
       description:
-        'Exige `{ ssr: false }` no `dynamic()` que carrega 3D (three, globo, model-viewer, components/modelo3d).'
+        'Exige `{ ssr: false }` no `dynamic()` que carrega 3D (three, globo, model-viewer, components/modelo3d), e `loading` no de components/modelo3d.'
     },
     messages: {
       semSsrFalse:
-        "`dynamic(() => import('{{fonte}}'))` sem `{ ssr: false }` tenta renderizar WebGL no servidor. Passe `{ ssr: false }`."
+        "`dynamic(() => import('{{fonte}}'))` sem `{ ssr: false }` tenta renderizar WebGL no servidor. Passe `{ ssr: false }`.",
+      semLoading:
+        "`dynamic(() => import('{{fonte}}'))` sem `loading` não reserva altura, e a página pula quando o modelo chega. Passe um `loading` com a altura final."
     }
   },
   create(context) {
@@ -93,6 +106,12 @@ export const dynamic3dSemSsrRule = defineRule({
 
         if (temSsrFalse(opcoes) === false) {
           context.report({ node, messageId: 'semSsrFalse', data: { fonte } });
+
+          return;
+        }
+
+        if (fonte.includes('modelo3d/') && !temLoading(opcoes)) {
+          context.report({ node, messageId: 'semLoading', data: { fonte } });
         }
       }
     };

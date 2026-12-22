@@ -1,9 +1,8 @@
-import Image from 'next/image';
-
 import { EntradaTopo } from '@/components/entradaTopo';
 import { Highlighter } from '@/components/magicui/highlighter';
 import imgErp from '@/lib/images/projetos/ERP.jpg';
 
+import { CapaProjeto } from '../../_components/capaProjeto';
 import { AlertTriangle, BarChart3, Cloud, Users } from 'lucide-react';
 
 export default function Hero() {
@@ -11,17 +10,10 @@ export default function Hero() {
     <section
       aria-labelledby='titulo-profills-erp'
       className='flex min-h-[70vh] w-full max-w-6xl flex-col items-center justify-evenly gap-6 md:min-h-[93vh] md:gap-0'>
-      <EntradaTopo>
-        <div className='flex h-full w-full flex-col items-center justify-center pt-5 md:pt-0'>
-          <Image
-            src={imgErp}
-            preload
-            sizes='(min-width: 1152px) 1152px, 100vw'
-            alt='Profills ERP - Gestão Integrada em Nuvem'
-            className='z-10 h-full w-full rounded-xs object-contain shadow-xl'
-          />
-        </div>
-      </EntradaTopo>
+      <CapaProjeto
+        imagem={imgErp}
+        alt='Profills ERP - Gestão Integrada em Nuvem'
+      />
       <div className='flex h-full w-full flex-col items-center gap-6 md:gap-10'>
         <Highlighter
           action='underline'

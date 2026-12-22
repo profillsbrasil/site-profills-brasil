@@ -1,9 +1,8 @@
-import Image from 'next/image';
-
 import { EntradaTopo } from '@/components/entradaTopo';
 import { Highlighter } from '@/components/magicui/highlighter';
 import imgSustentabilidade from '@/lib/images/projetos/Sustentabilidade.jpg';
 
+import { CapaProjeto } from '../../_components/capaProjeto';
 import { GraduationCap, Heart, Leaf, TrendingUp } from 'lucide-react';
 
 export default function Hero() {
@@ -11,17 +10,10 @@ export default function Hero() {
     <section
       aria-labelledby='titulo-profills-sustentabilidade'
       className='flex min-h-[70vh] w-full max-w-6xl flex-col items-center justify-evenly gap-6 md:min-h-[93vh] md:gap-0'>
-      <EntradaTopo>
-        <div className='flex h-full w-full flex-col items-center justify-center pt-5 md:pt-0'>
-          <Image
-            src={imgSustentabilidade}
-            alt='Profills Sustentabilidade - Compromisso com o Futuro'
-            className='z-10 h-full w-full rounded-xs object-contain shadow-xl'
-            preload
-            sizes='(min-width: 1152px) 1152px, 100vw'
-          />
-        </div>
-      </EntradaTopo>
+      <CapaProjeto
+        imagem={imgSustentabilidade}
+        alt='Profills Sustentabilidade - Compromisso com o Futuro'
+      />
 
       <div className='flex h-full w-full flex-col items-center gap-6 md:gap-10'>
         <Highlighter
