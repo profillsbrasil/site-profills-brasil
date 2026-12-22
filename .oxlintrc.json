@@ -126,6 +126,11 @@
             "name": "motion/react",
             "importNames": ["motion"],
             "message": "motion traz todas as features. Use `import * as m from 'motion/react-m'` (o LazyMotion do layout raiz carrega domAnimation)."
+          },
+          {
+            "name": "motion/react",
+            "importNames": ["useReducedMotion"],
+            "message": "Diverge do HTML do servidor e deixa o conteúdo transparente. Use useMovimentoReduzido de @/lib/utils/useMovimentoReduzido."
           }
         ],
         "patterns": [
@@ -269,6 +274,11 @@
                 "name": "motion/react",
                 "importNames": ["motion"],
                 "message": "motion traz todas as features. Use `import * as m from 'motion/react-m'` (o LazyMotion do layout raiz carrega domAnimation)."
+              },
+              {
+                "name": "motion/react",
+                "importNames": ["useReducedMotion"],
+                "message": "Diverge do HTML do servidor e deixa o conteúdo transparente. Use useMovimentoReduzido de @/lib/utils/useMovimentoReduzido."
               },
               {
                 "name": "@/lib/data/maquinas",

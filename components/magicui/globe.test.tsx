@@ -31,9 +31,8 @@ vi.mock('next/dynamic', () => ({
 
 let reduzirMovimento = false;
 
-vi.mock('motion/react', async (original) => ({
-  ...(await original<typeof import('motion/react')>()),
-  useReducedMotion: () => reduzirMovimento
+vi.mock('@/lib/utils/useMovimentoReduzido', () => ({
+  useMovimentoReduzido: () => reduzirMovimento
 }));
 
 let intersecao: (visivel: boolean) => void = () => {};

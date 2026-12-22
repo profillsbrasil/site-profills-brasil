@@ -12,9 +12,10 @@ import sketchRotativa from '@/lib/images/blog/sketch-rotativa.webp';
 import sketchSaches from '@/lib/images/blog/sketch-saches.webp';
 import sketchVertical from '@/lib/images/blog/sketch-vertical.webp';
 import { cn } from '@/lib/utils';
+import { useMovimentoReduzido } from '@/lib/utils/useMovimentoReduzido';
 
 import { INICIO_PX, PASSO_PX, quantosDesenhos } from './desenhos-fundo';
-import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { m, useScroll, useTransform } from 'motion/react';
 
 export type TelaBlog = 'listagem' | 'leitura';
 
@@ -45,7 +46,7 @@ function Desenho({
   tela: TelaBlog;
 }) {
   const { scrollY } = useScroll();
-  const reduzido = useReducedMotion();
+  const reduzido = useMovimentoReduzido();
   const fator = 0.18 + (indice % 3) * 0.08;
   const y = useTransform(() => scrollY.get() * fator);
   const { margem, classe } = layout[tela];

@@ -13,10 +13,10 @@ import {
 } from '@/components/ui/carousel';
 import { type MaquinaCatalogo, getMaquinaBySlug } from '@/lib/data/maquinas';
 import { cn } from '@/lib/utils';
+import { useMovimentoReduzido } from '@/lib/utils/useMovimentoReduzido';
 
 import Autoplay from 'embla-carousel-autoplay';
 import { Package, Zap } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
 
 const featuredSlugs = [
   'envasadora-saches-liquidos-linha-tp',
@@ -109,7 +109,7 @@ export function FeatureCard({
   atrasoAutoplay = 10000,
   ...props
 }: FeatureCardProps) {
-  const reduzirMovimento = useReducedMotion();
+  const reduzirMovimento = useMovimentoReduzido();
 
   return (
     <Link href={`/maquinas/${machine.slug}`} className='group block h-full'>

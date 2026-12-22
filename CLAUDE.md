@@ -111,7 +111,7 @@ Teste que precisa de node (banco, `jose`, `NextRequest`, `fetch`, disco) termina
 
 ### Interface
 
-- Toda animação nova respeita `useReducedMotion`, com fallback estático.
+- Toda animação nova respeita `useMovimentoReduzido` (`lib/utils/`), com fallback estático.
 - O tema é light único, com seções dark (`bg-secondary`). Não há toggle.
 - Navegação e tema. `components/layout/navegacao.ts` é a fonte única dos itens das navbars. Abaixo de 1024 px a navegação é a barra de abas de 64 px no pé e a faixa do logo de 48 px no topo, que recolhe ao rolar. O `globals.css` dá ao body a folga do pé. Elemento sticky no topo do celular usa `top-(--topo-celular)`, que vira 0 com a faixa recolhida. O footer sai navy ou claro conforme `temaDoPe.ts`.
 - UI SDK (`@ui-sdk/react`, `@ui-sdk/core`) está em beta. A API sai da skill `ui-sdk`, de `node_modules/@ui-sdk/react/docs/llms.txt` e dos `.d.ts` instalados, nunca de memória. O `@layer ui-sdk;` no topo do `globals.css` deixa as classes do site vencerem o CSS que ela injeta.
