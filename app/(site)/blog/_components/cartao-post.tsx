@@ -20,7 +20,14 @@ export function Chamada({ texto }: { texto: string }) {
 }
 
 /** Cartão da listagem e do fim do post. Sem capa, o cartão é só o texto. */
-export function CartaoPost({ post }: { post: ResumoPublicado }) {
+export function CartaoPost({
+  post,
+  noTopo = false
+}: {
+  post: ResumoPublicado;
+  /** A capa aparece na abertura da página: baixa junto com o HTML em vez de esperar o lazy. */
+  noTopo?: boolean;
+}) {
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -31,6 +38,7 @@ export function CartaoPost({ post }: { post: ResumoPublicado }) {
             src={post.capa}
             alt=''
             fill
+            preload={noTopo}
             sizes='(min-width: 860px) 360px, (min-width: 560px) 50vw, 100vw'
             className='object-cover'
           />

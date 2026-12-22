@@ -161,8 +161,8 @@ export default async function BlogPage({
                     'grid gap-5 sm:grid-cols-2',
                     notas.length === 0 && 'min-[861px]:grid-cols-3'
                   )}>
-                  {destaques.map((p) => (
-                    <CartaoPost key={p.slug} post={p} />
+                  {destaques.map((p, i) => (
+                    <CartaoPost key={p.slug} post={p} noTopo={i === 0} />
                   ))}
                 </div>
               </section>
