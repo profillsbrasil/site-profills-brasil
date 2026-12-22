@@ -2,7 +2,8 @@
 
 import type React from 'react';
 
-import { useReducedMotion } from 'motion/react';
+import { useMovimentoReduzido } from '@/lib/utils/useMovimentoReduzido';
+
 import * as m from 'motion/react-m';
 
 type TriggerMode = 'inView' | 'mount';
@@ -27,7 +28,7 @@ export function AnimatedContainer({
   once = true,
   amount = 0.15
 }: AnimatedContainerProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMovimentoReduzido();
 
   if (reduce) {
     return <div className={className}>{children}</div>;

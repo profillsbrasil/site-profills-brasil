@@ -6,8 +6,8 @@ import dynamic from 'next/dynamic';
 
 import { cn } from '@/lib/utils';
 import { logger } from '@/lib/utils/logger';
+import { useMovimentoReduzido } from '@/lib/utils/useMovimentoReduzido';
 
-import { useReducedMotion } from 'motion/react';
 import type { GlobeMethods } from 'react-globe.gl';
 import * as THREE from 'three';
 
@@ -71,7 +71,7 @@ export function Globe({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
-  const reduzirMovimento = Boolean(useReducedMotion());
+  const reduzirMovimento = useMovimentoReduzido();
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [ready, setReady] = useState(false);
   const [countries, setCountries] = useState<CountryFeature[]>([]);

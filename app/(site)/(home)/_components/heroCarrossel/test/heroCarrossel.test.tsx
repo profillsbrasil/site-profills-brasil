@@ -8,8 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const reducedMotionMock = vi.fn(() => false);
 
 vi.mock('motion/react', () => ({
-  AnimatePresence: ({ children }: { children: ReactNode }) => <>{children}</>,
-  useReducedMotion: () => reducedMotionMock()
+  AnimatePresence: ({ children }: { children: ReactNode }) => <>{children}</>
+}));
+
+vi.mock('@/lib/utils/useMovimentoReduzido', () => ({
+  useMovimentoReduzido: () => reducedMotionMock()
 }));
 
 vi.mock('next/image', () => ({

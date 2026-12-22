@@ -231,7 +231,7 @@ Navbar desktop (de 1024 px para cima): a placa flutuante, solta 12 px do topo na
 
 - **Do** separar seções e superfícies com linha tracejada `rgba(148,178,235,0.22–0.3)` — é a assinatura do sistema.
 - **Do** usar o hover tracejado→sólido-accent como affordance padrão de interação (mesma gramática das setas do hero).
-- **Do** dar fallback estático a toda animação (`useReducedMotion` em JS, `motion-reduce:` em CSS).
+- **Do** dar fallback estático a toda animação (`useMovimentoReduzido` em JS, `motion-reduce:` em CSS).
 - **Do** importar imagens estaticamente (`lib/images/`) e logos de fornecedor com fundo transparente (tratamento `brightness-0 invert` exige).
 - **Do** medir uniformidade de cards por linha ao criar grids novos (padrão `flex-1` + `min-h-[2lh]`).
 - **Do** alinhar título de seção à esquerda, com uma palavra em Azul de Ação, e pôr a ação à direita na mesma linha.

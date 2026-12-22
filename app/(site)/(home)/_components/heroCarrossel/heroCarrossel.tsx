@@ -5,20 +5,21 @@ import { useCallback, useEffect, useState } from 'react';
 import { EntradaTopo } from '@/components/entradaTopo';
 import { GridPattern } from '@/components/layout/gridPatternBg';
 import { cn } from '@/lib/utils';
+import { useMovimentoReduzido } from '@/lib/utils/useMovimentoReduzido';
 
 import { HeroRings } from './heroRings';
 import { HeroSlideCopy } from './heroSlideCopy';
 import { HeroSlideStage } from './heroSlideStage';
 import { AUTOPLAY_MS, SLIDES } from './slideData';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
 
 function indice(n: number) {
   return String(n).padStart(2, '0');
 }
 
 export default function HeroCarrossel() {
-  const reduzirMovimento = useReducedMotion();
+  const reduzirMovimento = useMovimentoReduzido();
   const [atual, setAtual] = useState(0);
   const [direcao, setDirecao] = useState<1 | -1>(1);
   const [pingKey, setPingKey] = useState(0);
