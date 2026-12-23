@@ -124,21 +124,3 @@ export async function buscarVendedorPorCodigo(
     return { tipo: 'indisponivel' } satisfies ResultadoBusca;
   }
 }
-
-export function formatarTelefoneBR(digitos: string | null) {
-  if (!digitos) return '';
-
-  if (digitos.length === 11) {
-    return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
-  }
-
-  if (digitos.length === 10) {
-    return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
-  }
-
-  return digitos;
-}
-
-export function linkWhatsApp(digitos: string | null) {
-  return digitos ? `https://wa.me/55${digitos}` : null;
-}
