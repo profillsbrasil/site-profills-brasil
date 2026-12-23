@@ -16,13 +16,13 @@ import {
   Truck
 } from 'lucide-react';
 
-export type Diferencial = {
+type Diferencial = {
   IconCard: LucideIcon;
   title: string;
   description: string;
 };
 
-export const diferenciaisDaGt3000: Diferencial[] = [
+const diferenciaisDaGt3000: Diferencial[] = [
   {
     IconCard: Package,
     title: 'Compacta no pré-envase',
@@ -55,8 +55,6 @@ export const diferenciaisDaGt3000: Diferencial[] = [
     description: 'Simplifica a operação ao dispensar retorno de embalagens.'
   }
 ];
-
-const row = diferenciaisDaGt3000.slice(0, diferenciaisDaGt3000.length);
 
 export default function Gt3000() {
   return (
@@ -92,7 +90,7 @@ export default function Gt3000() {
       <div className='z-20 container mx-auto w-full'>
         <div className='relative flex w-full flex-col items-center justify-center overflow-hidden'>
           <Marquee className='[--duration:30s] md:[--duration:20s]'>
-            {row.map((diferencial) => (
+            {diferenciaisDaGt3000.map((diferencial) => (
               <MarqueeCard key={diferencial.title} {...diferencial} />
             ))}
           </Marquee>

@@ -2,9 +2,7 @@ import { logger } from '@/lib/utils/logger';
 
 import {
   buscarVendedorPorCodigo,
-  formatarTelefoneBR,
   limparCacheReferral,
-  linkWhatsApp,
   normalizarCodigo,
   tamanhoCacheReferral
 } from './referral';
@@ -177,16 +175,5 @@ describe('buscarVendedorPorCodigo', () => {
     await buscarVendedorPorCodigo('MARIA-10');
     await buscarVendedorPorCodigo('MARIA-10');
     expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('telefone', () => {
-  it('formata 11 e 10 dígitos e monta o wa.me', () => {
-    expect(formatarTelefoneBR('11987654321')).toBe('(11) 98765-4321');
-    expect(formatarTelefoneBR('1133334444')).toBe('(11) 3333-4444');
-    expect(formatarTelefoneBR('123')).toBe('123');
-    expect(formatarTelefoneBR(null)).toBe('');
-    expect(linkWhatsApp('11987654321')).toBe('https://wa.me/5511987654321');
-    expect(linkWhatsApp(null)).toBeNull();
   });
 });

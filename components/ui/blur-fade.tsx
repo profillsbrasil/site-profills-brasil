@@ -16,72 +16,43 @@ type MarginType = UseInViewOptions['margin'];
 interface BlurFadeProps extends MotionProps {
   children: React.ReactNode;
   className?: string;
-  variant?: {
-    hidden: { y: number };
-    visible: { y: number };
-  };
-  duration?: number;
   delay?: number;
-  offset?: number;
   direction?: 'up' | 'down' | 'left' | 'right';
   inView?: boolean;
   inViewMargin?: MarginType;
-  blur?: string;
 }
 
-const getFilter = (v: Variants[string]) =>
-  v instanceof Function ? undefined : v.filter;
+const DURACAO = 0.4;
+const DESLOCAMENTO_PX = 6;
 
 export function BlurFade({
   children,
   className,
-  variant,
-  duration = 0.4,
   delay = 0,
-  offset = 6,
   direction = 'down',
   inView = false,
   inViewMargin = '-50px',
-  blur = '6px',
   ...props
 }: BlurFadeProps) {
   const ref = useRef(null);
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
   const isInView = !inView || inViewResult;
 
-  const defaultVariants: Variants = {
+  const variants: Variants = {
     hidden: {
       [direction === 'left' || direction === 'right' ? 'x' : 'y']:
-        direction === 'right' || direction === 'down' ? -offset : offset,
+        direction === 'right' || direction === 'down'
+          ? -DESLOCAMENTO_PX
+          : DESLOCAMENTO_PX,
       opacity: 0,
-      filter: `blur(${blur})`
+      filter: 'blur(6px)'
     },
     visible: {
       [direction === 'left' || direction === 'right' ? 'x' : 'y']: 0,
       opacity: 1,
-      filter: `blur(0px)`
+      filter: 'blur(0px)'
     }
   };
-
-  const combinedVariants = variant ?? defaultVariants;
-
-  const hiddenFilter = getFilter(combinedVariants.hidden);
-  const visibleFilter = getFilter(combinedVariants.visible);
-
-  const shouldTransitionFilter =
-    hiddenFilter != null &&
-    visibleFilter != null &&
-    hiddenFilter !== visibleFilter;
-
-  const transicaoBase = {
-    delay: 0.04 + delay,
-    duration,
-    ease: 'easeOut' as const
-  };
-
-  const transition = shouldTransitionFilter
-    ? { ...transicaoBase, filter: { duration } }
-    : transicaoBase;
 
   return (
     <AnimatePresence>
@@ -90,8 +61,13 @@ export function BlurFade({
         initial='hidden'
         animate={isInView ? 'visible' : 'hidden'}
         exit='hidden'
-        variants={combinedVariants}
-        transition={transition}
+        variants={variants}
+        transition={{
+          delay: 0.04 + delay,
+          duration: DURACAO,
+          ease: 'easeOut',
+          filter: { duration: DURACAO }
+        }}
         className={className}
         {...props}>
         {children}

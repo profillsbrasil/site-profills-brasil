@@ -1,4 +1,4 @@
-import { LIMITE_SLUG, gerarSlug, slugValido } from './slug';
+import { LIMITE_SLUG, PADRAO_SLUG, gerarSlug } from './slug';
 import { describe, expect, it } from 'vitest';
 
 const nenhum = new Set<string>();
@@ -40,12 +40,15 @@ describe('gerarSlug', () => {
 
   it('gera sempre um slug válido', () => {
     for (const titulo of ['../../etc/passwd', 'a/b\\c', 'Nº 1 — "teste"']) {
-      expect(slugValido(gerarSlug(titulo, nenhum))).toBe(true);
+      const slug = gerarSlug(titulo, nenhum);
+
+      expect(slug).toMatch(PADRAO_SLUG);
+      expect(slug.length).toBeLessThanOrEqual(LIMITE_SLUG);
     }
   });
 });
 
-describe('slugValido', () => {
+describe('PADRAO_SLUG', () => {
   it('recusa caminho, barra, maiúscula e hífen solto', () => {
     for (const slug of [
       '..',
@@ -59,12 +62,7 @@ describe('slugValido', () => {
       '',
       'a.json'
     ]) {
-      expect(slugValido(slug)).toBe(false);
+      expect(slug).not.toMatch(PADRAO_SLUG);
     }
-  });
-
-  it('recusa slug acima do limite', () => {
-    expect(slugValido('a'.repeat(LIMITE_SLUG))).toBe(true);
-    expect(slugValido('a'.repeat(LIMITE_SLUG + 1))).toBe(false);
   });
 });

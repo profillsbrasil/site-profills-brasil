@@ -150,10 +150,7 @@ export function FeatureCard({
                     alt={machine.nome}
                     fill
                     sizes={sizesPelaAltura(machine.imagens.maquina, 160, 224)}
-                    className={cn(
-                      'h-full w-full rounded-xs object-contain transition-transform duration-500',
-                      machine.imagens.maquinaClassName
-                    )}
+                    className='h-full w-full rounded-xs object-contain transition-transform duration-500'
                   />
                 </div>
               </CarouselItem>
@@ -164,10 +161,7 @@ export function FeatureCard({
                     alt={`Embalagem ${machine.nome}`}
                     fill
                     sizes={sizesPelaAltura(machine.imagens.embalagem, 160, 224)}
-                    className={cn(
-                      'h-full w-full rounded-xs !object-contain transition-transform duration-500',
-                      machine.imagens.embalagemClassName
-                    )}
+                    className='h-full w-full rounded-xs !object-contain transition-transform duration-500'
                   />
                 </div>
               </CarouselItem>

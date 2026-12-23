@@ -4,18 +4,12 @@ import { cn } from '@/lib/utils';
 
 import * as m from 'motion/react-m';
 
-interface ProgressIndicatorProps {
-  currentStep: number;
-  totalSteps?: number;
-}
+const PASSOS = [1, 2, 3];
 
-export function ProgressIndicator({
-  currentStep,
-  totalSteps = 3
-}: ProgressIndicatorProps) {
+export function ProgressIndicator({ currentStep }: { currentStep: number }) {
   return (
     <div className='flex items-center gap-6'>
-      {Array.from({ length: totalSteps }, (_, i) => i + 1).map((step) => (
+      {PASSOS.map((step) => (
         <div
           key={step}
           className={cn(

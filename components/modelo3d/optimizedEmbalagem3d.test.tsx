@@ -21,7 +21,6 @@ function estado(parcial: {
     modelViewerRef: { current: null },
     isVisible: true,
     shouldRender: parcial.isLoaded,
-    hasBeenLoaded: parcial.isLoaded,
     handleModelLoad: vi.fn(),
     handleModelError: vi.fn(),
     ...parcial

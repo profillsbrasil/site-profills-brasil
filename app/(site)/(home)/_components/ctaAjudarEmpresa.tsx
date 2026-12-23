@@ -89,20 +89,14 @@ const argumentos = [
 function Marca({
   numero,
   ordem,
-  realce,
-  className
+  realce
 }: {
   numero: number;
   ordem: number;
   realce: string;
-  className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        'relative grid size-7 flex-none place-items-center overflow-hidden rounded-xs border border-dashed border-[rgba(148,178,235,0.55)] bg-[oklch(0.2084_0.0417_266.3592)] font-mono text-xs font-semibold text-white',
-        className
-      )}>
+    <span className='relative grid size-7 flex-none place-items-center overflow-hidden rounded-xs border border-dashed border-[rgba(148,178,235,0.55)] bg-[oklch(0.2084_0.0417_266.3592)] font-mono text-xs font-semibold text-white'>
       <span
         aria-hidden
         style={{ animationDelay: `${ordem * SEGUNDOS_POR_ARGUMENTO}s` }}

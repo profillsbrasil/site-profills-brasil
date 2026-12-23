@@ -55,7 +55,7 @@ tester.run('profills/dynamic-3d-sem-ssr', dynamic3dSemSsrRule, {
       errors: [erro]
     },
     {
-      code: `import load from 'next/dynamic';\nconst E = load(() => import('../../../../components/modelo3d/caixaHome3d'), { loading: () => null });`,
+      code: `import load from 'next/dynamic';\nconst E = load(() => import('../../../../components/modelo3d/optimizedEmbalagem3d'), { loading: () => null });`,
       filename,
       errors: [erro]
     },
