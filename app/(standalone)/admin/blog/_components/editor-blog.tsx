@@ -234,6 +234,8 @@ export function EditorBlog({
   const chaveGravada = useRef<string | null>(null);
   const [dispositivo, setDispositivo] = useState<Dispositivo>('computador');
   const [totalImagens, setTotalImagens] = useState(totais.imagens);
+  const [abertoEm] = useState(() => new Date().toISOString());
+  const dataDaPrevia = gravacao?.publicadoEm ?? abertoEm;
 
   const sujo = !mesmoPost(post, postSalvo);
   const ocupado = fase.fase === 'gravando' || gravandoParaSair;
@@ -633,11 +635,19 @@ export function EditorBlog({
                   </TabsList>
                 </div>
                 <TabsContent value='computador'>
-                  <PreviaPost post={post} dispositivo='computador' />
+                  <PreviaPost
+                    post={post}
+                    data={dataDaPrevia}
+                    dispositivo='computador'
+                  />
                 </TabsContent>
                 <TabsContent value='celular'>
                   <div className='mx-auto w-[375px] max-w-full rounded-xs border-8 border-[#05080f] bg-[#05080f]'>
-                    <PreviaPost post={post} dispositivo='celular' />
+                    <PreviaPost
+                      post={post}
+                      data={dataDaPrevia}
+                      dispositivo='celular'
+                    />
                   </div>
                 </TabsContent>
               </Tabs>

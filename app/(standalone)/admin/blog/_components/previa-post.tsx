@@ -1,4 +1,5 @@
 import { ConteudoPost } from '@/components/blog/conteudo-post';
+import { dataCurta } from '@/lib/blog/apresentacao';
 import { type Post, assuntos } from '@/lib/blog/tipos';
 
 export type Dispositivo = 'computador' | 'celular';
@@ -15,9 +16,12 @@ const fundoGrade = {
 
 export function PreviaPost({
   post,
+  data,
   dispositivo
 }: {
   post: Post;
+  /** A data da publicação; no rascunho, a de hoje. */
+  data: string;
   dispositivo: Dispositivo;
 }) {
   const celular = dispositivo === 'celular';
@@ -41,7 +45,7 @@ export function PreviaPost({
               <span aria-hidden='true' className='size-1.5 bg-[#3b80f6]' />
               {assuntos[post.assunto].nome}
             </b>
-            <span>15 nov 2026</span>
+            <span>{dataCurta(data)}</span>
           </div>
         </div>
         {post.capa ? (
