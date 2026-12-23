@@ -24,9 +24,7 @@ export default function CardsPerfil() {
             <div className='flex flex-col items-start gap-4'>
               <div className='flex items-center gap-3'>
                 <Settings className='h-6 w-6 text-slate-900' />
-                <Badge
-                  variant='outline'
-                  className='border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700'>
+                <Badge className='border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700'>
                   Indústria 4.0
                 </Badge>
               </div>
@@ -56,9 +54,7 @@ export default function CardsPerfil() {
             <div className='flex flex-col items-start gap-4'>
               <div className='flex items-center gap-3'>
                 <Shield className='h-6 w-6 text-slate-900' />
-                <Badge
-                  variant='outline'
-                  className='border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700'>
+                <Badge className='border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700'>
                   ISO 9001:2015
                 </Badge>
               </div>
@@ -88,9 +84,7 @@ export default function CardsPerfil() {
             <div className='flex flex-col items-start gap-4'>
               <div className='flex items-center gap-3'>
                 <Users className='h-6 w-6 text-slate-900' />
-                <Badge
-                  variant='outline'
-                  className='border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700'>
+                <Badge className='border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700'>
                   +1.200 Clientes
                 </Badge>
               </div>

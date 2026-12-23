@@ -9,29 +9,22 @@ import { useInView, useMotionValue, useSpring } from 'motion/react';
 interface NumberTickerProps extends ComponentPropsWithoutRef<'span'> {
   value: number;
   startValue?: number;
-  direction?: 'up' | 'down';
-  delay?: number;
-  decimalPlaces?: number;
 }
 
-function formatar(numero: number, casas: number) {
-  return Intl.NumberFormat('pt-BR', {
-    minimumFractionDigits: casas,
-    maximumFractionDigits: casas
-  }).format(Number(numero.toFixed(casas)));
+function formatar(numero: number) {
+  return Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(
+    numero
+  );
 }
 
 export function NumberTicker({
   value,
   startValue = 0,
-  direction = 'up',
-  delay = 0,
   className,
-  decimalPlaces = 0,
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(direction === 'down' ? value : startValue);
+  const motionValue = useMotionValue(startValue);
 
   const springValue = useSpring(motionValue, {
     damping: 60,
@@ -41,23 +34,17 @@ export function NumberTicker({
   const isInView = useInView(ref, { once: true, margin: '0px' });
 
   useEffect(() => {
-    if (isInView) {
-      const timer = setTimeout(() => {
-        motionValue.set(direction === 'down' ? startValue : value);
-      }, delay * 1000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [motionValue, isInView, delay, value, direction, startValue]);
+    if (isInView) motionValue.set(value);
+  }, [motionValue, isInView, value]);
 
   useEffect(
     () =>
       springValue.on('change', (latest) => {
         if (ref.current) {
-          ref.current.textContent = formatar(latest, decimalPlaces);
+          ref.current.textContent = formatar(latest);
         }
       }),
-    [springValue, decimalPlaces]
+    [springValue]
   );
 
   return (
@@ -68,7 +55,7 @@ export function NumberTicker({
         className
       )}
       {...props}>
-      {formatar(direction === 'down' ? startValue : value, decimalPlaces)}
+      {formatar(value)}
     </span>
   );
 }

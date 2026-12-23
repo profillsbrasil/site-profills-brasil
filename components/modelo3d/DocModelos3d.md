@@ -31,7 +31,7 @@ const OptimizedEmbalagem3d = dynamic(
 
 O hook `components/modelo3d/hooks/useOptimized3DModel.ts` cuida do carregamento:
 
-- Um `IntersectionObserver` (`threshold` 0,1, `rootMargin` 50px) só importa o `@google/model-viewer` quando o card chega perto da tela.
+- Um `IntersectionObserver` (`threshold` 0,1, `rootMargin` 100px) só importa o `@google/model-viewer` quando o card chega perto da tela.
 - O poster fica no card até o modelo carregar.
 - Sem WebGL, o hook não importa o `@google/model-viewer` e o card fica no poster. A checagem vem antes de montar o `<model-viewer>` porque o `onError` dele não pega a falha de contexto do three.js, que sai como `unhandledRejection` a cada quadro.
 - Cinco segundos depois de a última instância sair da página, o hook limpa o cache.

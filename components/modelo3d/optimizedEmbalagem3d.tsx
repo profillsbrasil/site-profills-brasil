@@ -30,11 +30,7 @@ export function OptimizedEmbalagem3d({
     webglSupported,
     handleModelLoad,
     handleModelError
-  } = useOptimized3DModel({
-    src: embalagem.glb,
-    threshold: 0.1,
-    rootMargin: '100px'
-  });
+  } = useOptimized3DModel({ src: embalagem.glb });
 
   const montado = shouldRender && isLoaded && webglSupported !== false;
   const [modeloPronto, setModeloPronto] = useState(false);

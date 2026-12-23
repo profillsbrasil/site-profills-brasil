@@ -52,8 +52,6 @@ export interface MaquinaCatalogo {
   imagens?: {
     maquina: StaticImageData;
     embalagem: StaticImageData;
-    maquinaClassName?: string;
-    embalagemClassName?: string;
   };
   embalagem3d?: Embalagem3d;
   specsMaquina: EspecificacaoItem[];

@@ -6,7 +6,6 @@ import Link from 'next/link';
 
 import { AnimatedContainer } from '@/components/AnimatedContainer';
 import type { MaquinaCatalogo } from '@/lib/data/maquinas';
-import { cn } from '@/lib/utils';
 import { compostosJuntos } from '@/lib/utils/nbsp';
 import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 
@@ -83,10 +82,7 @@ export function EmbalagemBloco({
               src={maquina.imagens.embalagem}
               alt={`Embalagem produzida pela ${maquina.nome}`}
               sizes={sizesPelaAltura(maquina.imagens.embalagem, 256, 320)}
-              className={cn(
-                'max-h-64 w-full object-contain md:max-h-80',
-                maquina.imagens.embalagemClassName
-              )}
+              className='max-h-64 w-full object-contain md:max-h-80'
             />
           )}
         </div>

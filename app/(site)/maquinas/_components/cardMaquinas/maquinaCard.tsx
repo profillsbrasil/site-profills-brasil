@@ -54,10 +54,7 @@ export default function MaquinaCard({
               height={300}
               loading={loading}
               onLoad={() => setImgLoaded(true)}
-              className={`${
-                maquina.imagens.maquinaClassName ||
-                'h-full w-full object-contain'
-              } transition-opacity duration-300 ${naPrimeiraDobra || imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+              className={`h-full w-full object-contain transition-opacity duration-300 ${naPrimeiraDobra || imgLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
             <Image
               src={maquina.imagens.embalagem}
@@ -66,10 +63,7 @@ export default function MaquinaCard({
               height={150}
               loading={loading}
               onLoad={() => setPkgLoaded(true)}
-              className={`${
-                maquina.imagens.embalagemClassName ||
-                'absolute right-3 bottom-0 h-1/2 w-auto max-w-[65%] object-contain'
-              } transition-opacity duration-300 ${naPrimeiraDobra || pkgLoaded ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute right-3 bottom-0 h-1/2 w-auto max-w-[65%] object-contain transition-opacity duration-300 ${naPrimeiraDobra || pkgLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
           </>
         ) : (

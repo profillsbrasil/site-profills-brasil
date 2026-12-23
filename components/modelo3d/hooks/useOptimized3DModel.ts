@@ -9,19 +9,7 @@ const modelCache = new Map<string, boolean>();
 const modelViewerInstances = new Map<string, number>();
 const ESPERA_PARA_LIMPAR_CACHE_MS = 5000;
 
-interface UseOptimized3DModelOptions {
-  eager?: boolean;
-  src: string;
-  threshold?: number;
-  rootMargin?: string;
-}
-
-export function useOptimized3DModel({
-  eager = false,
-  src,
-  threshold = 0.1,
-  rootMargin = '50px'
-}: UseOptimized3DModelOptions) {
+export function useOptimized3DModel({ src }: { src: string }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const modelViewerRef = useRef<ModelViewerElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -58,20 +46,6 @@ export function useOptimized3DModel({
   useEffect(() => {
     const observedElement = containerRef.current;
 
-    const isLayoutVisible = observedElement
-      ? observedElement.getClientRects().length > 0
-      : false;
-
-    if (eager && isLayoutVisible) {
-      /* eslint-disable react-hooks/set-state-in-effect -- getClientRects() do DOM ignora a árvore invisível do hero mobile/desktop */
-      setIsVisible(true);
-
-      if (!hasBeenLoaded) {
-        setShouldRender(true);
-      }
-      /* eslint-enable react-hooks/set-state-in-effect */
-    }
-
     let renderTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const observer = new IntersectionObserver(
@@ -89,7 +63,7 @@ export function useOptimized3DModel({
           }
         });
       },
-      { threshold, rootMargin }
+      { threshold: 0.1, rootMargin: '100px' }
     );
 
     if (observedElement) {
@@ -105,7 +79,7 @@ export function useOptimized3DModel({
 
       observer.disconnect();
     };
-  }, [eager, threshold, rootMargin, hasBeenLoaded]);
+  }, [hasBeenLoaded]);
 
   useEffect(() => {
     if (!shouldRender || isLoaded || webglSupported !== true) return;
@@ -202,7 +176,6 @@ export function useOptimized3DModel({
     isVisible,
     isLoaded,
     shouldRender: shouldRender || hasBeenLoaded,
-    hasBeenLoaded,
     webglSupported,
     handleModelLoad,
     handleModelError

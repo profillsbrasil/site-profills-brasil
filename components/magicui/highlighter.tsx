@@ -19,12 +19,7 @@ interface HighlighterProps {
   children: React.ReactNode;
   action?: AnnotationAction;
   color?: string;
-  strokeWidth?: number;
   animationDuration?: number;
-  iterations?: number;
-  padding?: number;
-  multiline?: boolean;
-  isView?: boolean;
   textColor?: string;
 }
 
@@ -48,12 +43,7 @@ export function Highlighter({
   children,
   action = 'highlight',
   color = 'var(--accent)',
-  strokeWidth = 1.5,
   animationDuration = 600,
-  iterations = 2,
-  padding = 2,
-  multiline = true,
-  isView = true,
   textColor = 'text-white'
 }: HighlighterProps) {
   const elementRef = useRef<HTMLSpanElement>(null);
@@ -63,10 +53,8 @@ export function Highlighter({
     margin: '-10%'
   });
 
-  const shouldShow = isView ? isInView : true;
-
   useEffect(() => {
-    if (!shouldShow) return;
+    if (!isInView) return;
 
     const element = elementRef.current;
 
@@ -77,11 +65,11 @@ export function Highlighter({
     const annotation = annotate(element, {
       type: action,
       color: resolvedColor,
-      strokeWidth,
+      strokeWidth: 1.5,
       animationDuration,
-      iterations,
-      padding,
-      multiline
+      iterations: 2,
+      padding: 2,
+      multiline: true
     });
 
     annotation.show();
@@ -91,16 +79,7 @@ export function Highlighter({
         annotate(element, { type: action }).remove();
       }
     };
-  }, [
-    shouldShow,
-    action,
-    color,
-    strokeWidth,
-    animationDuration,
-    iterations,
-    padding,
-    multiline
-  ]);
+  }, [isInView, action, color, animationDuration]);
 
   return (
     <span
