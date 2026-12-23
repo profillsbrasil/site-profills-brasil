@@ -50,7 +50,7 @@ export const SLIDES: SlideMaquina[] = [
     imgEmbalagem: embalagemTp,
     embalagemAltura: '28%',
     embalagemEsquerda: '14%',
-    rota: '/maquinas/1',
+    rota: '/maquinas/envasadora-saches-liquidos-linha-tp',
     labelCurto: 'TP · Sachês'
   },
   {
@@ -69,7 +69,7 @@ export const SLIDES: SlideMaquina[] = [
     imgEmbalagem: embalagemTc4s,
     embalagemAltura: '42%',
     embalagemEsquerda: '2%',
-    rota: '/maquinas/2',
+    rota: '/maquinas/envasadora-saches-4-soldas-tc4s-1-via',
     labelCurto: 'TC · Sachê 4 soldas'
   },
   {
@@ -90,7 +90,7 @@ export const SLIDES: SlideMaquina[] = [
     embalagemEsquerda: '6%',
     maquinaAltura: '96%',
     tituloCompacto: true,
-    rota: '/maquinas/9',
+    rota: '/maquinas/envasadora-stick-tc3sc-1-a-4-vias',
     labelCurto: 'Stick · 1 a 4 vias'
   },
   {
@@ -111,7 +111,7 @@ export const SLIDES: SlideMaquina[] = [
     embalagemEsquerda: '2%',
     maquinaAltura: '84%',
     tituloCompacto: true,
-    rota: '/maquinas/16',
+    rota: '/maquinas/envasadora-stand-up-pouch-speed',
     labelCurto: 'Pouch · Stand-up'
   }
 ];

@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
+import { BotaoEspecialista } from '@/components/indicacao/botaoEspecialista';
 import { Highlighter } from '@/components/magicui/highlighter';
 import {
   Accordion,
@@ -9,8 +9,9 @@ import {
   AccordionTrigger
 } from '@/components/ui/accordion';
 import { BlurFade } from '@/components/ui/blur-fade';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import meninaSuporte from '@/lib/images/extras/suport-img.png';
+import { cn } from '@/lib/utils';
 
 import { ArrowRight } from 'lucide-react';
 
@@ -179,17 +180,17 @@ export default function CardFaq() {
             <h3 className='text-base font-semibold md:text-lg'>
               Não encontrou o que precisa?
             </h3>
-            <Link className='cursor-pointer' href='#'>
-              <Button
-                variant='outline'
-                size='lg'
-                className='!bg-background hover:border-accent group hover:bg-accent/10 border-border w-full rounded-xs px-6 py-3 font-semibold shadow-sm transition-all duration-300 hover:scale-[1.02] hover:text-black hover:shadow-md md:w-auto md:px-8 md:py-4'>
-                <span className='text-sm md:text-base'>
-                  Fale com nossa equipe
-                </span>
-                <ArrowRight className='group-hover:text-accent ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 md:h-6 md:w-6' />
-              </Button>
-            </Link>
+            <BotaoEspecialista
+              mensagem='Olá! Vim pelo site da Profills e tenho uma dúvida.'
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'lg' }),
+                '!bg-background hover:border-accent group hover:bg-accent/10 border-border rounded-xs px-6 py-3 font-semibold shadow-sm transition-all duration-300 hover:scale-[1.02] hover:text-black hover:shadow-md md:px-8 md:py-4'
+              )}>
+              <span className='text-sm md:text-base'>
+                Fale com nossa equipe
+              </span>
+              <ArrowRight className='group-hover:text-accent ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 md:h-6 md:w-6' />
+            </BotaoEspecialista>
           </div>
         </BlurFade>
       </div>

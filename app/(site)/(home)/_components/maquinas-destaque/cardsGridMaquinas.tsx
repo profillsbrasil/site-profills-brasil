@@ -174,7 +174,7 @@ export function FeatureCard({
             {machine.nome}
           </h3>
 
-          <p className='text-muted-foreground mb-2.5 line-clamp-2 text-xs md:text-sm'>
+          <p className='text-muted-foreground mb-2.5 line-clamp-2 md:max-[1180px]:min-h-[2lh] text-xs md:text-sm'>
             {subtituloDe(machine)}
           </p>
 

@@ -143,11 +143,11 @@ Conteúdo em colunas centradas de `max-w-6xl` (seções) a `max-w-7xl` (mídia l
 
 ## Elevation & Depth
 
-**Sistema flat com camadas tonais — sombra zero sobre navy.** Profundidade vem exclusivamente de degraus de tom (base 0.208 → faixa 0.238 → card 0.250 → muted 0.273, e o recuo `slate-900/60` para dentro) mais bordas. Os tokens `--shadow-*` existem para as páginas internas claras; sobre navy são invisíveis e proibidos.
+**Sistema flat com camadas tonais — sombra zero sobre navy.** Profundidade vem exclusivamente de degraus de tom (base 0.208 → faixa 0.238 → card 0.250 → muted 0.273, e o recuo `slate-900/60` para dentro) mais bordas. Os tokens `--shadow-*` existem para as páginas internas claras; sobre navy são invisíveis e proibidos, menos no botão branco sólido.
 
 ### Named Rules
 
-**A Regra da Sombra Zero.** Nenhum `shadow-*`/`drop-shadow` em superfície dentro de tema escuro. Elevação = tom + borda. Se um card parece chapado, suba um degrau de tom — não invente sombra.
+**A Regra da Sombra Zero.** Nenhum `shadow-*`/`drop-shadow` em superfície dentro de tema escuro. Elevação = tom + borda. Se um card parece chapado, suba um degrau de tom — não invente sombra. A única exceção é o botão branco sólido, que leva `shadow-md` (veja Botões).
 
 ## Shapes
 

@@ -33,6 +33,12 @@
   "options": {
     "reportUnusedDisableDirectives": "error"
   },
+  // O Link do Next conta como <a>: href='#' é link que não leva a lugar nenhum.
+  "settings": {
+    "jsx-a11y": {
+      "components": { "Link": "a" }
+    }
+  },
   "env": {
     "browser": true,
     "node": true,
@@ -248,8 +254,8 @@
         }
       }
     ],
-    // 262 ocorrências em 55 arquivos; trocar mock por implementação real
-    // exige injeção de dependência no código de produção.
+    // Decisão: não adotar (issue #102). São 262 ocorrências em 55 arquivos, e
+    // trocar mock por implementação real mexeria em produção que funciona.
     "landmines-testing/no-test-doubles": "off",
     "landmines-types/no-explicit-return-types": "error"
   },
