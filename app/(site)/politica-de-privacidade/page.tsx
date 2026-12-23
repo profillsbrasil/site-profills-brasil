@@ -64,8 +64,8 @@ function Capa() {
             </span>
             <span>
               Atualizada em{' '}
-              <time dateTime='2026-11-26' className='font-mono tabular-nums'>
-                26 nov 2026
+              <time dateTime='2026-12-23' className='font-mono tabular-nums'>
+                23 dez 2026
               </time>
             </span>
           </div>

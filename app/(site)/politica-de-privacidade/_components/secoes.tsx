@@ -48,6 +48,24 @@ const dadosColetados = [
   }
 ];
 
+const cookies = [
+  {
+    nome: 'Indicação de vendedor (profills_indicacao)',
+    texto:
+      'Só existe para quem abre o link de um vendedor da Profills. Guarda o código, o nome, o e-mail e o telefone desse vendedor, para o site mostrar o contato dele. Vale por 30 dias e é renovado enquanto você usa o site.'
+  },
+  {
+    nome: 'Google Analytics (_ga)',
+    texto:
+      'Conta visitas e mostra, de forma agregada, quais páginas são vistas. Vale por até 2 anos.'
+  },
+  {
+    nome: 'Pixel da Meta (_fbp)',
+    texto:
+      'Mede as visitas que chegam pelo Facebook e pelo Instagram. A Meta recebe as páginas que você visita e pode ligar esses dados à sua conta nessas redes. Vale por até 90 dias.'
+  }
+];
+
 const usos = [
   'Responder a contatos, preparar propostas técnicas e comerciais e prestar suporte e pós-venda;',
   'enviar informações sobre máquinas e serviços, quando você pedir ou autorizar;',
@@ -98,6 +116,26 @@ function Lista({ itens, className }: { itens: string[]; className?: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function Definicoes({
+  itens,
+  children
+}: {
+  itens: { nome: string; texto: string }[];
+  children?: React.ReactNode;
+}) {
+  return (
+    <dl className='flex max-w-[38rem] flex-col gap-4'>
+      {itens.map(({ nome, texto }) => (
+        <div key={nome}>
+          <dt className='font-semibold text-white'>{nome}</dt>
+          <dd>{texto}</dd>
+        </div>
+      ))}
+      {children}
+    </dl>
   );
 }
 
@@ -230,13 +268,7 @@ const conteudo: Record<
   'dados-coletados': {
     desenho: desenhoCaixa,
     children: (
-      <dl className='flex max-w-[38rem] flex-col gap-4'>
-        {dadosColetados.map(({ nome, texto }) => (
-          <div key={nome}>
-            <dt className='font-semibold text-white'>{nome}</dt>
-            <dd>{texto}</dd>
-          </div>
-        ))}
+      <Definicoes itens={dadosColetados}>
         <div>
           <dt className='font-semibold text-white'>
             Dados das nossas próprias redes sociais
@@ -246,7 +278,7 @@ const conteudo: Record<
             <LinkSecao id='aplicativo-de-metricas'>seção 4</LinkSecao>).
           </dd>
         </div>
-      </dl>
+      </Definicoes>
     )
   },
   'uso-dos-dados': {
@@ -263,11 +295,17 @@ const conteudo: Record<
   compartilhamento: {
     desenho: desenhoValvula,
     children: (
-      <p>
-        Somente com prestadores que nos ajudam a operar (por exemplo: hospedagem
-        do site, e-mail, sistema de gestão de clientes), que tratam os dados
-        apenas para essa finalidade, e com autoridades quando a lei exigir.
-      </p>
+      <>
+        <p>
+          Com prestadores que nos ajudam a operar (por exemplo: hospedagem do
+          site, e-mail, sistema de gestão de clientes), que tratam os dados
+          apenas para essa finalidade, e com autoridades quando a lei exigir.
+        </p>
+        <p>
+          O Google e a Meta recebem dados de navegação pelos cookies de medição
+          (veja a <LinkSecao id='cookies'>seção 8</LinkSecao>).
+        </p>
+      </>
     )
   },
   'aplicativo-de-metricas': {
@@ -311,13 +349,16 @@ const conteudo: Record<
   },
   cookies: {
     desenho: desenhoMonitor,
+    alto: true,
     children: (
-      <p>
-        Usamos cookies necessários ao funcionamento do site e, se houver,
-        cookies de medição de audiência. Você pode bloqueá-los nas configurações
-        do seu navegador; algumas partes do site podem não funcionar
-        corretamente.
-      </p>
+      <>
+        <p>O site usa estes cookies:</p>
+        <Definicoes itens={cookies} />
+        <p>
+          Você pode apagar ou bloquear todos eles nas configurações do seu
+          navegador, e o site continua funcionando.
+        </p>
+      </>
     )
   },
   contato: {
