@@ -59,6 +59,21 @@ describe('Política de Privacidade', () => {
     );
   });
 
+  it('a seção de cookies cita os três que o site grava', () => {
+    render(<PoliticaDePrivacidade />);
+
+    const secao = document.querySelector('#cookies');
+
+    for (const nome of ['profills_indicacao', '_ga', '_fbp']) {
+      expect(secao).toHaveTextContent(nome);
+    }
+
+    expect(screen.getByRole('link', { name: 'seção 8' })).toHaveAttribute(
+      'href',
+      '#cookies'
+    );
+  });
+
   it('o contato abre o e-mail e o WhatsApp de privacidade', () => {
     render(<PoliticaDePrivacidade />);
 

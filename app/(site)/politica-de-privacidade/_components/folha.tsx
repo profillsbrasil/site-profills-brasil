@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from 'next/image';
 import { cn } from '@/lib/utils';
 import { sizesPelaAltura } from '@/lib/utils/sizesPelaAltura';
 
-export const REVISAO = '26/11/2026';
+export const REVISAO = '23/12/2026';
 
 export const classeLinha = 'border-dashed border-[rgba(148,178,235,0.3)]';
 
