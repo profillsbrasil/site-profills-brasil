@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { EntradaTopo } from '@/components/entradaTopo';
 import { GridPattern } from '@/components/layout/gridPatternBg';
 import { Highlighter } from '@/components/magicui/highlighter';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -60,6 +60,10 @@ const productTypes = [
   { id: 'solido', name: 'Sólido', image: produtoSolido }
 ];
 
+function nomeDe(opcoes: { id: string; name: string }[], id: string) {
+  return opcoes.find((opcao) => opcao.id === id)?.name ?? '';
+}
+
 export default function ConfiguradorMaquina() {
   const [selectedPackaging, setSelectedPackaging] = useState<string>('');
   const [selectedProductType, setSelectedProductType] = useState<string>('');
@@ -98,8 +102,8 @@ export default function ConfiguradorMaquina() {
         empresa: contactForm.empresa,
         contato: contactForm.contato,
         detalhes: contactForm.detalhes,
-        selectedPackaging,
-        selectedProductType
+        selectedPackaging: nomeDe(packagingOptions, selectedPackaging),
+        selectedProductType: nomeDe(productTypes, selectedProductType)
       };
 
       const response = await fetch('/api/montar-maquina', {
@@ -176,16 +180,19 @@ export default function ConfiguradorMaquina() {
                 return (
                   <div key={option.id}>
                     <Card
-                      className={`cursor-pointer rounded-xs border-2 py-1 transition-all duration-300 hover:scale-105 hover:shadow-lg md:py-2 ${
+                      className={`relative rounded-xs border-2 py-1 has-focus-visible:ring-2 has-focus-visible:ring-accent transition-all duration-300 hover:scale-105 hover:shadow-lg md:py-2 ${
                         selectedPackaging === option.id
                           ? 'border-dashed border-blue-500 bg-blue-50/20 shadow-blue-500/20 backdrop-blur'
                           : 'border-slate-600 bg-slate-800/50 backdrop-blur hover:border-slate-500 hover:bg-slate-700/50'
-                      }`}
-                      onClick={() => setSelectedPackaging(option.id)}>
-                      <div className='flex flex-col items-center space-y-2 text-center md:space-y-3'>
+                      }`}>
+                      <button
+                        type='button'
+                        aria-pressed={selectedPackaging === option.id}
+                        onClick={() => setSelectedPackaging(option.id)}
+                        className='flex cursor-pointer flex-col items-center space-y-2 text-center outline-none after:absolute after:inset-0 md:space-y-3'>
                         <Image
                           src={option.image}
-                          alt={option.name}
+                          alt=''
                           sizes='(min-width: 768px) 128px, 64px'
                           className='h-16 w-16 object-contain md:h-32 md:w-32'
                         />
@@ -197,7 +204,7 @@ export default function ConfiguradorMaquina() {
                           }`}>
                           {option.name}
                         </span>
-                      </div>
+                      </button>
                     </Card>
                   </div>
                 );
@@ -217,14 +224,17 @@ export default function ConfiguradorMaquina() {
                 return (
                   <div key={type.id}>
                     <Card
-                      className={`cursor-pointer rounded-xs border-2 p-2 transition-all duration-300 hover:scale-105 hover:shadow-lg md:p-4 ${
+                      className={`relative rounded-xs border-2 p-2 has-focus-visible:ring-2 has-focus-visible:ring-accent transition-all duration-300 hover:scale-105 hover:shadow-lg md:p-4 ${
                         selectedProductType === type.id
                           ? 'border-dashed border-purple-500 bg-purple-50/20 shadow-purple-500/20 backdrop-blur'
                           : 'border-slate-600 bg-slate-800/50 backdrop-blur hover:border-slate-500 hover:bg-slate-700/50'
-                      }`}
-                      onClick={() => setSelectedProductType(type.id)}>
-                      <div className='flex flex-col items-center space-y-2 text-center md:space-y-3'>
-                        <div
+                      }`}>
+                      <button
+                        type='button'
+                        aria-pressed={selectedProductType === type.id}
+                        onClick={() => setSelectedProductType(type.id)}
+                        className='flex cursor-pointer flex-col items-center space-y-2 text-center outline-none after:absolute after:inset-0 md:space-y-3'>
+                        <span
                           className={`rounded-full p-2 transition-all duration-300 md:p-4 ${
                             selectedProductType === type.id
                               ? 'bg-white/90 shadow-lg ring-2 shadow-purple-500/20 ring-purple-400/60'
@@ -232,11 +242,11 @@ export default function ConfiguradorMaquina() {
                           }`}>
                           <Image
                             src={type.image}
-                            alt={type.name}
+                            alt=''
                             sizes='(min-width: 768px) 80px, 40px'
                             className='h-10 w-10 object-contain md:h-20 md:w-20'
                           />
-                        </div>
+                        </span>
                         <span
                           className={`text-xs font-medium transition-colors md:text-sm ${
                             selectedProductType === type.id
@@ -245,7 +255,7 @@ export default function ConfiguradorMaquina() {
                           }`}>
                           {type.name}
                         </span>
-                      </div>
+                      </button>
                     </Card>
                   </div>
                 );
@@ -319,8 +329,9 @@ export default function ConfiguradorMaquina() {
                             </span>
                             <p className='text-slate-300'>
                               Até{' '}
-                              {recommendation.machine.capacidadeMaxima?.toLocaleString() ||
-                                'N/A'}{' '}
+                              {recommendation.machine.capacidadeMaxima?.toLocaleString(
+                                'pt-BR'
+                              ) || 'N/A'}{' '}
                               unidades/hora
                             </p>
                           </div>
@@ -337,17 +348,20 @@ export default function ConfiguradorMaquina() {
                         </div>
                       </div>
                       <div className='flex h-full w-full items-center justify-center'>
-                        <Link href={`/maquinas/${recommendation.machine.slug}`}>
-                          <Button className='w-full bg-blue-600 text-sm hover:bg-blue-700 md:text-base'>
-                            Ver mais sobre esta máquina
-                          </Button>
+                        <Link
+                          href={`/maquinas/${recommendation.machine.slug}`}
+                          className={cn(
+                            buttonVariants(),
+                            'bg-blue-600 text-sm hover:bg-blue-700 md:text-base'
+                          )}>
+                          Ver mais sobre esta máquina
                         </Link>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className='flex h-full w-full flex-col items-start justify-center gap-4 md:flex-row md:gap-6'>
-                    <div className='border-border/20 relative flex h-32 w-full items-center justify-center rounded-xs border border-dashed bg-slate-900/80 py-4 shadow-xl backdrop-blur md:h-96 md:w-1/3'>
+                  <div className='flex h-full w-full flex-col justify-center gap-4 md:flex-row md:gap-6'>
+                    <div className='border-border/20 relative flex h-32 w-full items-center justify-center rounded-xs border border-dashed bg-slate-900/80 py-4 shadow-xl backdrop-blur md:h-auto md:w-1/3'>
                       <div className='flex flex-col items-center justify-center text-center text-slate-400'>
                         <Drill className='h-8 w-8 md:h-16 md:w-16' />
 
@@ -359,10 +373,10 @@ export default function ConfiguradorMaquina() {
                     </div>
 
                     <div className='flex w-full flex-col md:w-2/3'>
-                      <div className='border-border/20 h-auto items-center justify-center rounded-xs border border-dashed bg-slate-900/80 p-4 shadow-xl backdrop-blur md:h-96 md:p-6'>
+                      <div className='border-border/20 rounded-xs border border-dashed bg-slate-900/80 p-4 shadow-xl backdrop-blur md:p-6'>
                         <form
                           onSubmit={handleContactFormSubmit}
-                          className='h-full space-y-3 md:space-y-4'>
+                          className='space-y-3 md:space-y-4'>
                           <div className='grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4'>
                             <div className='space-y-1 md:space-y-2'>
                               <Label
@@ -373,6 +387,8 @@ export default function ConfiguradorMaquina() {
                               <Input
                                 id='nome'
                                 type='text'
+                                minLength={2}
+                                maxLength={120}
                                 placeholder='Seu nome completo'
                                 value={contactForm.nome}
                                 onChange={(
@@ -474,6 +490,8 @@ export default function ConfiguradorMaquina() {
                             </Label>
                             <Textarea
                               id='detalhes'
+                              minLength={10}
+                              maxLength={2000}
                               value={contactForm.detalhes}
                               onChange={(
                                 e: React.ChangeEvent<HTMLTextAreaElement>
