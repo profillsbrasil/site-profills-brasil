@@ -7,6 +7,7 @@ import {
   type CatalogRequestData,
   catalogRequestSchema
 } from '@/lib/schemas/catalog-request';
+import { enviarFormulario } from '@/lib/utils/enviar-formulario';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { useForm } from 'react-hook-form';
@@ -33,21 +34,9 @@ export function useCatalogForm() {
     setStatus('submitting');
 
     try {
-      const res = await fetch('/api/download-catalog', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
-      });
+      const codigo = await enviarFormulario('/api/download-catalog', values);
 
-      if (!res.ok) {
-        const payload = await res.json().catch(() => ({}));
-        throw new Error(
-          payload?.message || 'Não foi possível enviar. Tente novamente.'
-        );
-      }
-
-      const corpo = await res.json().catch(() => ({}));
-      registrarLeadIndicacao('catalogo', corpo?.indicacao?.codigo ?? null);
+      registrarLeadIndicacao('catalogo', codigo);
 
       setSubmittedEmail(values.email);
       setStatus('success');

@@ -2,8 +2,9 @@
 
 import { type RefObject, useEffect, useState } from 'react';
 
+import { ErroDoCampo, ariaDoErro } from '@/components/erroDoCampo';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Input, classeInput } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { registrarLeadIndicacao } from '@/lib/analytics/indicacao';
@@ -12,6 +13,8 @@ import {
   type SpecificationFormInput,
   specificationFormSchema
 } from '@/lib/schemas/specification-form';
+import { cn } from '@/lib/utils';
+import { enviarFormulario } from '@/lib/utils/enviar-formulario';
 import { logger } from '@/lib/utils/logger';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -66,23 +69,9 @@ export default function SpecificationForm({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/specifications', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-      });
+      const codigo = await enviarFormulario('/api/specifications', data);
 
-      if (!response.ok) {
-        throw new Error('Erro ao enviar solicitação');
-      }
-
-      const result = await response.json().catch(() => ({}));
-      registrarLeadIndicacao(
-        'especificacoes',
-        result?.indicacao?.codigo ?? null
-      );
+      registrarLeadIndicacao('especificacoes', codigo);
 
       toast.success(
         <p className='font-bold'>Solicitação enviada com sucesso!</p>,
@@ -101,7 +90,13 @@ export default function SpecificationForm({
       logger.error('Erro ao enviar especificação:', error);
 
       toast.error(<p className='font-bold'>Erro ao enviar solicitação</p>, {
-        description: <p>Tente novamente em alguns instantes.</p>
+        description: (
+          <p>
+            {error instanceof Error
+              ? error.message
+              : 'Tente novamente em alguns instantes.'}
+          </p>
+        )
       });
     } finally {
       setIsSubmitting(false);
@@ -109,7 +104,7 @@ export default function SpecificationForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
         <div className='space-y-1'>
           <Label htmlFor='nome' className='text-sm font-medium text-slate-700'>
@@ -117,13 +112,16 @@ export default function SpecificationForm({
           </Label>
           <Input
             id='nome'
+            {...ariaDoErro('nome', errors.nome?.message)}
             {...register('nome')}
             placeholder='Seu nome completo'
             className='focus:border-accent focus:ring-accent border-slate-300'
           />
-          {errors.nome && (
-            <p className='text-xs text-red-600'>{errors.nome.message}</p>
-          )}
+          <ErroDoCampo
+            campo='nome'
+            mensagem={errors.nome?.message}
+            className='text-red-600'
+          />
         </div>
 
         <div className='space-y-1'>
@@ -132,14 +130,17 @@ export default function SpecificationForm({
           </Label>
           <Input
             id='email'
+            {...ariaDoErro('email', errors.email?.message)}
             type='email'
             {...register('email')}
             placeholder='seu@email.com'
             className='focus:border-accent focus:ring-accent border-slate-300'
           />
-          {errors.email && (
-            <p className='text-xs text-red-600'>{errors.email.message}</p>
-          )}
+          <ErroDoCampo
+            campo='email'
+            mensagem={errors.email?.message}
+            className='text-red-600'
+          />
         </div>
       </div>
 
@@ -156,19 +157,25 @@ export default function SpecificationForm({
             render={({ field }) => (
               <IMaskInput
                 id='telefone'
+                {...ariaDoErro('telefone', errors.telefone?.message)}
                 mask={['(00) 0000-0000', '(00) 00000-0000']}
                 value={field.value}
                 onAccept={(val) => field.onChange(String(val))}
                 placeholder='(11) 99999-9999'
                 type='tel'
                 inputMode='numeric'
-                className='focus:border-accent focus:ring-accent border-slate-300'
+                className={cn(
+                  classeInput,
+                  'focus:border-accent focus:ring-accent border-slate-300'
+                )}
               />
             )}
           />
-          {errors.telefone && (
-            <p className='text-xs text-red-600'>{errors.telefone.message}</p>
-          )}
+          <ErroDoCampo
+            campo='telefone'
+            mensagem={errors.telefone?.message}
+            className='text-red-600'
+          />
         </div>
 
         <div className='space-y-1'>
@@ -183,9 +190,6 @@ export default function SpecificationForm({
             placeholder='Nome da sua empresa'
             className='focus:border-accent focus:ring-accent border-slate-300'
           />
-          {errors.empresa && (
-            <p className='text-xs text-red-600'>{errors.empresa.message}</p>
-          )}
         </div>
       </div>
 

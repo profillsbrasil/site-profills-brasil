@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 
 import { EntradaTopo } from '@/components/entradaTopo';
+import { ErroDoCampo, ariaDoErro } from '@/components/erroDoCampo';
 import { GridPattern } from '@/components/layout/gridPatternBg';
 import { Highlighter } from '@/components/magicui/highlighter';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import {
   monteFabricaFormSchema
 } from '@/lib/schemas/monte-fabrica-form';
 import { cn } from '@/lib/utils';
+import { enviarFormulario } from '@/lib/utils/enviar-formulario';
 import { logger } from '@/lib/utils/logger';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -50,28 +52,9 @@ export default function FormularioMontarFabrica() {
     setIsSubmitting(true);
 
     try {
-      logger.info('Enviando dados do formulário:', data);
+      const codigo = await enviarFormulario('/api/monte-fabrica', data);
 
-      const response = await fetch('/api/monte-fabrica', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Erro ao enviar solicitação');
-      }
-
-      logger.info('✅ Solicitação enviada com sucesso:', result);
-
-      registrarLeadIndicacao(
-        'monte-fabrica',
-        result?.indicacao?.codigo ?? null
-      );
+      registrarLeadIndicacao('monte-fabrica', codigo);
 
       toast.success('Solicitação enviada com sucesso!', {
         description:
@@ -158,10 +141,11 @@ export default function FormularioMontarFabrica() {
           <div className='relative mx-auto w-full max-w-7xl'>
             <div className='flex flex-col gap-6 md:flex-row md:gap-12'>
               <EntradaTopo ordem={2} className='w-full md:w-1/2'>
-                <div className='border-border/20 flex h-full flex-col justify-between rounded-xs border border-dashed bg-slate-900/80 p-4 shadow-xl backdrop-blur md:p-6'>
-                  <form
-                    onSubmit={handleSubmit(onSubmit)}
-                    className='space-y-3 md:space-y-4'>
+                <form
+                  noValidate
+                  onSubmit={handleSubmit(onSubmit)}
+                  className='border-border/20 flex h-full flex-col justify-between rounded-xs border border-dashed bg-slate-900/80 p-4 shadow-xl backdrop-blur md:p-6'>
+                  <div className='space-y-3 md:space-y-4'>
                     <div className='mb-4 flex items-center gap-2 md:mb-6 md:gap-3'>
                       <Building2 className='text-accent h-5 w-5 md:h-6 md:w-6' />
                       <h2 className='text-lg font-bold text-white md:text-2xl'>
@@ -178,15 +162,16 @@ export default function FormularioMontarFabrica() {
                         </Label>
                         <Input
                           id='nome'
+                          {...ariaDoErro('nome', errors.nome?.message)}
                           {...register('nome')}
                           className='border-border/20 focus:ring-accent/80 placeholder:text-muted-foreground h-10 rounded-xs border !bg-slate-900/80 text-sm text-white md:h-11 md:text-base'
                           placeholder='Seu nome completo'
                         />
-                        {errors.nome && (
-                          <p className='mt-1 text-xs text-red-400 md:text-sm'>
-                            {errors.nome?.message}
-                          </p>
-                        )}
+                        <ErroDoCampo
+                          campo='nome'
+                          mensagem={errors.nome?.message}
+                          className='mt-1 text-red-400 md:text-sm'
+                        />
                       </div>
 
                       <div className='space-y-1 md:space-y-2'>
@@ -198,15 +183,16 @@ export default function FormularioMontarFabrica() {
                         </Label>
                         <Input
                           id='empresa'
+                          {...ariaDoErro('empresa', errors.empresa?.message)}
                           {...register('empresa')}
                           className='border-border/20 focus:ring-accent/80 placeholder:text-muted-foreground h-10 rounded-xs border !bg-slate-900/80 text-sm text-white md:h-11 md:text-base'
                           placeholder='Nome da sua empresa'
                         />
-                        {errors.empresa && (
-                          <p className='mt-1 text-xs text-red-400 md:text-sm'>
-                            {errors.empresa?.message}
-                          </p>
-                        )}
+                        <ErroDoCampo
+                          campo='empresa'
+                          mensagem={errors.empresa?.message}
+                          className='mt-1 text-red-400 md:text-sm'
+                        />
                       </div>
                     </div>
 
@@ -220,16 +206,17 @@ export default function FormularioMontarFabrica() {
                         </Label>
                         <Input
                           id='email'
+                          {...ariaDoErro('email', errors.email?.message)}
                           type='email'
                           {...register('email')}
                           className='border-border/20 focus:ring-accent/80 placeholder:text-muted-foreground h-10 rounded-xs border !bg-slate-900/80 text-sm text-white md:h-11 md:text-base'
                           placeholder='seu@email.com'
                         />
-                        {errors.email && (
-                          <p className='mt-1 text-xs text-red-400 md:text-sm'>
-                            {errors.email?.message}
-                          </p>
-                        )}
+                        <ErroDoCampo
+                          campo='email'
+                          mensagem={errors.email?.message}
+                          className='mt-1 text-red-400 md:text-sm'
+                        />
                       </div>
 
                       <div className='space-y-1 md:space-y-2'>
@@ -245,6 +232,10 @@ export default function FormularioMontarFabrica() {
                           render={({ field }) => (
                             <IMaskInput
                               id='telefone'
+                              {...ariaDoErro(
+                                'telefone',
+                                errors.telefone?.message
+                              )}
                               mask={['(00) 0000-0000', '(00) 00000-0000']}
                               value={field.value}
                               onAccept={(val) => field.onChange(String(val))}
@@ -265,11 +256,11 @@ export default function FormularioMontarFabrica() {
                           )}
                         />
 
-                        {errors.telefone && (
-                          <p className='mt-1 text-xs text-red-400 md:text-sm'>
-                            {errors.telefone?.message}
-                          </p>
-                        )}
+                        <ErroDoCampo
+                          campo='telefone'
+                          mensagem={errors.telefone?.message}
+                          className='mt-1 text-red-400 md:text-sm'
+                        />
                       </div>
                     </div>
 
@@ -281,21 +272,21 @@ export default function FormularioMontarFabrica() {
                       </Label>
                       <Textarea
                         id='mensagem'
+                        {...ariaDoErro('mensagem', errors.mensagem?.message)}
                         {...register('mensagem')}
                         className='border-border/20 focus:ring-accent/80 placeholder:text-muted-foreground min-h-[80px] rounded-xs border !bg-slate-900/80 text-sm text-white md:min-h-[100px] md:text-base'
                         placeholder='Descreva o tipo de fábrica que deseja montar, produtos que irá processar, capacidade de produção desejada...'
                       />
-                      {errors.mensagem && (
-                        <p className='mt-1 text-xs text-red-400 md:text-sm'>
-                          {errors.mensagem?.message}
-                        </p>
-                      )}
+                      <ErroDoCampo
+                        campo='mensagem'
+                        mensagem={errors.mensagem?.message}
+                        className='mt-1 text-red-400 md:text-sm'
+                      />
                     </div>
-                  </form>
+                  </div>
 
                   <Button
                     type='submit'
-                    onClick={handleSubmit(onSubmit)}
                     disabled={isSubmitting}
                     className='bg-accent hover:bg-accent/90 mt-4 w-full py-2.5 text-sm font-semibold text-white md:mt-6 md:py-3 md:text-base'>
                     {isSubmitting ? (
@@ -307,7 +298,7 @@ export default function FormularioMontarFabrica() {
                       </>
                     )}
                   </Button>
-                </div>
+                </form>
               </EntradaTopo>
 
               <EntradaTopo

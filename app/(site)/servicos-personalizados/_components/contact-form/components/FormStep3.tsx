@@ -1,5 +1,6 @@
 'use client';
 
+import { ErroDoCampo, ariaDoErro } from '@/components/erroDoCampo';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -10,7 +11,6 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { ContactFormData } from '@/lib/schemas/contact-form';
-import { cn } from '@/lib/utils';
 
 import * as m from 'motion/react-m';
 import { Control, Controller, FieldErrors } from 'react-hook-form';
@@ -60,12 +60,9 @@ export function FormStep3({ control, errors }: FormStep3Props) {
             render={({ field }) => (
               <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger
-                  className={cn(
-                    '!bg-muted w-full',
-                    errors.material
-                      ? 'border-red-500 focus:ring-red-500/20'
-                      : ''
-                  )}>
+                  id='material'
+                  {...ariaDoErro('material', errors.material?.message)}
+                  className='!bg-muted w-full'>
                   <SelectValue placeholder='Selecione o material' />
                 </SelectTrigger>
                 <SelectContent>
@@ -78,9 +75,11 @@ export function FormStep3({ control, errors }: FormStep3Props) {
               </Select>
             )}
           />
-          {errors.material && (
-            <p className='text-sm text-red-500'>{errors.material.message}</p>
-          )}
+          <ErroDoCampo
+            campo='material'
+            mensagem={errors.material?.message}
+            className='text-sm text-red-500'
+          />
         </div>
 
         <div className='space-y-2'>
@@ -91,10 +90,9 @@ export function FormStep3({ control, errors }: FormStep3Props) {
             render={({ field }) => (
               <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger
-                  className={cn(
-                    '!bg-muted w-full',
-                    errors.service ? 'border-red-500 focus:ring-red-500/20' : ''
-                  )}>
+                  id='service'
+                  {...ariaDoErro('service', errors.service?.message)}
+                  className='!bg-muted w-full'>
                   <SelectValue placeholder='Selecione o serviço' />
                 </SelectTrigger>
                 <SelectContent>
@@ -107,9 +105,11 @@ export function FormStep3({ control, errors }: FormStep3Props) {
               </Select>
             )}
           />
-          {errors.service && (
-            <p className='text-sm text-red-500'>{errors.service.message}</p>
-          )}
+          <ErroDoCampo
+            campo='service'
+            mensagem={errors.service?.message}
+            className='text-sm text-red-500'
+          />
         </div>
 
         <div className='space-y-2'>
@@ -120,10 +120,9 @@ export function FormStep3({ control, errors }: FormStep3Props) {
             render={({ field }) => (
               <Select onValueChange={field.onChange} value={field.value}>
                 <SelectTrigger
-                  className={cn(
-                    '!bg-muted w-full',
-                    errors.finish ? 'border-red-500 focus:ring-red-500/20' : ''
-                  )}>
+                  id='finish'
+                  {...ariaDoErro('finish', errors.finish?.message)}
+                  className='!bg-muted w-full'>
                   <SelectValue placeholder='Selecione o acabamento' />
                 </SelectTrigger>
                 <SelectContent>
@@ -136,9 +135,11 @@ export function FormStep3({ control, errors }: FormStep3Props) {
               </Select>
             )}
           />
-          {errors.finish && (
-            <p className='text-sm text-red-500'>{errors.finish.message}</p>
-          )}
+          <ErroDoCampo
+            campo='finish'
+            mensagem={errors.finish?.message}
+            className='text-sm text-red-500'
+          />
         </div>
 
         <div className='w-full space-y-2'>

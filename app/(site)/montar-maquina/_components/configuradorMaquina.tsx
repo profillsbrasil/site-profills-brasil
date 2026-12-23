@@ -29,6 +29,7 @@ import embalagemPouch from '@/lib/images/embalagensPequenas/pouch.png';
 import embalagemSache from '@/lib/images/embalagensPequenas/sache.png';
 import produtoSolido from '@/lib/images/embalagensPequenas/solidos.png';
 import { cn } from '@/lib/utils';
+import { enviarFormulario } from '@/lib/utils/enviar-formulario';
 import { logger } from '@/lib/utils/logger';
 
 import {
@@ -106,22 +107,9 @@ export default function ConfiguradorMaquina() {
         selectedProductType: nomeDe(productTypes, selectedProductType)
       };
 
-      const response = await fetch('/api/montar-maquina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const codigo = await enviarFormulario('/api/montar-maquina', payload);
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result?.message || 'Erro ao enviar solicitação');
-      }
-
-      registrarLeadIndicacao(
-        'montar-maquina',
-        result?.indicacao?.codigo ?? null
-      );
+      registrarLeadIndicacao('montar-maquina', codigo);
 
       toast.success('Solicitação enviada com sucesso!', {
         description:

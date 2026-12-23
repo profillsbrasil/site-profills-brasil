@@ -47,6 +47,7 @@ proxy.ts                  ← captura ?ref, grava o cookie de Indicação e redi
 
 components/
 ├── AnimatedContainer, entradaTopo ← wrappers de animação usados em todo o site
+├── erroDoCampo           ← mensagem de erro de um campo e o aria que a liga a ele
 ├── ui/                   ← primitivos shadcn (new-york, base stone, ícones lucide)
 ├── magicui/              ← efeitos Magic UI (registry @magicui no components.json)
 ├── blog/                 ← ConteudoPost, o renderizador único dos blocos do post (leitura pública e prévia do admin)
@@ -57,7 +58,7 @@ components/
 
 lib/
 ├── data/                 ← conteúdo estruturado. maquinas/ é a fonte única das máquinas (ADR 0007); contatos.ts, a dos contatos padrão
-├── schemas/              ← schemas zod dos formulários, divididos entre client e route.ts
+├── schemas/              ← schemas zod dos formulários, divididos entre client e route.ts; telefone.ts é o telefone de todos
 ├── emails/<form>/        ← template e envio; _shared/ tem o transporter e o template-engine
 ├── images/<categoria>/   ← imagens importadas no código
 ├── blog/                 ← tipos, regras.ts e apresentacao.ts (puros), repositorio.ts (SQL); as portas são admin.ts (escrita) e leitura.ts (publicados)
@@ -94,7 +95,7 @@ scripts/                  ← admin-gerar-hash.mjs e banco-migrar.mjs (pre-deplo
 | Texto de página            | No componente da rota, em arrays `const` no topo. Lista grande vai em `lib/data/`                                                                                                                            |
 | Post do blog               | Pelo admin em `/admin/blog`. O post vive no banco (tabela `blog_posts`)                                                                                                                                      |
 | Mudança no banco           | Arquivo novo em `lib/banco/migracoes/` (`NNNN_nome.sql`), só aditivo. Migração aplicada não se edita                                                                                                         |
-| Formulário novo            | Schema zod em `lib/schemas/`, `app/api/<nome>/route.ts` e template em `lib/emails/<nome>/`                                                                                                                   |
+| Formulário novo            | Schema zod em `lib/schemas/` (telefone por `telefoneSchema`), `app/api/<nome>/route.ts`, template em `lib/emails/<nome>/`, envio por `enviarFormulario` e erros por `ErroDoCampo` com `ariaDoErro`           |
 | Helper                     | `lib/utils/`, com teste ao lado                                                                                                                                                                              |
 | Rota nova em `app/(site)`  | Entra em `TEMA_POR_ROTA` (`components/layout/temaDoTopo.ts`). Se o fim da página tem cor diferente do topo, entra também em `temaDoPe.ts`                                                                    |
 

@@ -2,22 +2,24 @@
 
 import { useEffect, useRef } from 'react';
 
+import { ErroDoCampo, ariaDoErro } from '@/components/erroDoCampo';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ContactFormData } from '@/lib/schemas/contact-form';
-import { cn } from '@/lib/utils';
 
+import { type CampoDoCep } from '../hooks/useContactForm';
 import * as m from 'motion/react-m';
 import { Control, Controller, FieldErrors } from 'react-hook-form';
 
 interface FormStep2Props {
   control: Control<ContactFormData>;
   errors: FieldErrors<ContactFormData>;
+  travados: CampoDoCep[];
 }
 
 const ESPERA_ANIMACAO_ENTRADA_MS = 300;
 
-export function FormStep2({ control, errors }: FormStep2Props) {
+export function FormStep2({ control, errors, travados }: FormStep2Props) {
   const numberInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -52,8 +54,8 @@ export function FormStep2({ control, errors }: FormStep2Props) {
                 {...field}
                 id='street'
                 placeholder='Rua das Flores'
-                disabled
-                className='!bg-muted text-muted-foreground disabled:opacity-80'
+                disabled={travados.includes('street')}
+                className='!bg-muted disabled:text-muted-foreground disabled:opacity-80'
               />
             )}
           />
@@ -70,20 +72,17 @@ export function FormStep2({ control, errors }: FormStep2Props) {
                   {...field}
                   ref={numberInputRef}
                   id='number'
-                  type='number'
-                  placeholder='Digite o número'
-                  className={cn(
-                    '!bg-muted',
-                    errors.number
-                      ? 'border-red-500 focus-visible:ring-red-500/20'
-                      : ''
-                  )}
+                  {...ariaDoErro('number', errors.number?.message)}
+                  placeholder='100 ou S/N'
+                  className='!bg-muted'
                 />
               )}
             />
-            {errors.number && (
-              <p className='text-sm text-red-500'>{errors.number.message}</p>
-            )}
+            <ErroDoCampo
+              campo='number'
+              mensagem={errors.number?.message}
+              className='text-sm text-red-500'
+            />
           </div>
 
           <div className='space-y-2'>
@@ -113,8 +112,8 @@ export function FormStep2({ control, errors }: FormStep2Props) {
                 {...field}
                 id='neighborhood'
                 placeholder='Centro'
-                disabled
-                className='!bg-muted text-muted-foreground disabled:opacity-80'
+                disabled={travados.includes('neighborhood')}
+                className='!bg-muted disabled:text-muted-foreground disabled:opacity-80'
               />
             )}
           />
@@ -130,20 +129,18 @@ export function FormStep2({ control, errors }: FormStep2Props) {
                 <Input
                   {...field}
                   id='city'
+                  {...ariaDoErro('city', errors.city?.message)}
                   placeholder='São Paulo'
-                  disabled
-                  className={cn(
-                    '!bg-muted text-muted-foreground disabled:opacity-80',
-                    errors.city
-                      ? 'border-red-500 focus-visible:ring-red-500/20'
-                      : ''
-                  )}
+                  disabled={travados.includes('city')}
+                  className='!bg-muted disabled:text-muted-foreground disabled:opacity-80'
                 />
               )}
             />
-            {errors.city && (
-              <p className='text-sm text-red-500'>{errors.city.message}</p>
-            )}
+            <ErroDoCampo
+              campo='city'
+              mensagem={errors.city?.message}
+              className='text-sm text-red-500'
+            />
           </div>
 
           <div className='space-y-2'>
@@ -155,20 +152,18 @@ export function FormStep2({ control, errors }: FormStep2Props) {
                 <Input
                   {...field}
                   id='state'
+                  {...ariaDoErro('state', errors.state?.message)}
                   placeholder='SP'
-                  disabled
-                  className={cn(
-                    '!bg-muted text-muted-foreground disabled:opacity-80',
-                    errors.state
-                      ? 'border-red-500 focus-visible:ring-red-500/20'
-                      : ''
-                  )}
+                  disabled={travados.includes('state')}
+                  className='!bg-muted disabled:text-muted-foreground disabled:opacity-80'
                 />
               )}
             />
-            {errors.state && (
-              <p className='text-sm text-red-500'>{errors.state.message}</p>
-            )}
+            <ErroDoCampo
+              campo='state'
+              mensagem={errors.state?.message}
+              className='text-sm text-red-500'
+            />
           </div>
         </div>
       </div>

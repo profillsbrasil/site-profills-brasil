@@ -1,23 +1,72 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import FormularioMontarFabrica from './formularioMontarFabrica';
-import { expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/image', () => ({ default: 'img' }));
 
-it('enviar em branco acusa os cinco campos em português', async () => {
-  render(<FormularioMontarFabrica />);
+vi.mock('@/components/layout/gridPatternBg', () => ({
+  GridPattern: () => null
+}));
 
-  fireEvent.click(screen.getByRole('button', { name: /Solicitar Orçamento/ }));
+vi.mock('@/components/magicui/highlighter', () => ({
+  Highlighter: ({ children }: { children: React.ReactNode }) => <>{children}</>
+}));
 
-  expect(await screen.findByText('Telefone é obrigatório')).toBeVisible();
+vi.mock('@/lib/analytics/indicacao', () => ({
+  registrarLeadIndicacao: vi.fn()
+}));
 
-  for (const aviso of [
-    'Nome é obrigatório',
-    'Empresa é obrigatória',
-    'E-mail é obrigatório',
-    'Mensagem é obrigatória'
-  ]) {
-    expect(screen.getByText(aviso)).toBeVisible();
-  }
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('FormularioMontarFabrica', () => {
+  it('liga cada erro ao campo dele', async () => {
+    render(<FormularioMontarFabrica />);
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Solicitar Orçamento' })
+    );
+
+    for (const [campo, erro] of [
+      ['Nome completo', 'Nome é obrigatório'],
+      ['Empresa', 'Empresa é obrigatória'],
+      ['E-mail', 'E-mail é obrigatório'],
+      ['Telefone', 'Telefone é obrigatório'],
+      ['Conte-nos sobre seu projeto', 'Mensagem é obrigatória']
+    ] as const) {
+      const entrada = await screen.findByLabelText(campo);
+
+      await waitFor(() => {
+        expect(entrada).toBeInvalid();
+      });
+      expect(entrada).toHaveAccessibleDescription(erro);
+    }
+  });
+
+  it('Enter num campo envia o pedido', async () => {
+    const enviar = vi.fn(async () =>
+      Response.json({ success: true, indicacao: null })
+    );
+
+    vi.stubGlobal('fetch', enviar);
+
+    const user = userEvent.setup();
+
+    render(<FormularioMontarFabrica />);
+    await user.type(
+      screen.getByLabelText('Conte-nos sobre seu projeto'),
+      'Fábrica de sachês de café'
+    );
+    await user.type(screen.getByLabelText('Nome completo'), 'Teste Unitário');
+    await user.type(screen.getByLabelText('Empresa'), 'Café Teste');
+    await user.type(screen.getByLabelText('E-mail'), 'teste@example.com');
+    await user.type(screen.getByLabelText('Telefone'), '4133334444{Enter}');
+
+    await waitFor(() => {
+      expect(enviar).toHaveBeenCalledTimes(1);
+    });
+  });
 });

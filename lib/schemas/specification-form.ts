@@ -1,3 +1,4 @@
+import { telefoneSchema } from './telefone';
 import { z } from 'zod';
 
 const textoAparado = z.string().trim().catch('');
@@ -20,12 +21,7 @@ export const specificationFormSchema = z.object({
     .string()
     .transform((v) => v.replace(/\s+/g, ' ').trim())
     .catch('')
-    .pipe(
-      z
-        .string()
-        .min(1, 'Telefone é obrigatório')
-        .regex(/^\(\d{2}\) \d{5}-\d{4}$/, 'ex. (11) 99999-9999')
-    ),
+    .pipe(telefoneSchema),
   empresa: optionalTrimmed,
   maquinaSlug: textoAparado.pipe(
     z.string().min(1, 'Slug da máquina é obrigatório')
