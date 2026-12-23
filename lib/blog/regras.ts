@@ -1,3 +1,4 @@
+import { blocoAparece } from './apresentacao';
 import { ErroBlog } from './erro';
 import type { Intencao, Post, PostGuardado } from './tipos';
 
@@ -43,6 +44,45 @@ export function conferirApagamento(
   conferirVersao(atual, versaoLida);
 
   if (atual.estado === 'publicado') throw new ErroBlog(MOTIVO_APAGAR_PUBLICADO);
+}
+
+function faltasParaPublicar({ titulo, resumo, capa, linhas }: Post) {
+  const temBloco = linhas.some((linha) => linha.colunas.some(blocoAparece));
+
+  return [
+    titulo.trim() ? null : 'o título',
+    resumo.trim() ? null : 'o resumo',
+    capa ? null : 'a capa',
+    temBloco ? null : 'um bloco com conteúdo'
+  ].filter((falta) => falta !== null);
+}
+
+const formatoLista = new Intl.ListFormat('pt-BR');
+
+/**
+ * Post no ar tem título, resumo, capa e um bloco com conteúdo. O que já estava
+ * publicado sem um deles continua editável, mas não perde mais nada.
+ */
+export function conferirPublicacao(
+  atual: PostGuardado | null,
+  post: Post,
+  intencao: Intencao
+) {
+  const noAr = atual?.estado === 'publicado' ? atual.post : null;
+
+  if (intencao === 'despublicar' || (intencao === 'salvar' && !noAr)) return;
+
+  const jaFaltava = noAr ? faltasParaPublicar(noAr) : [];
+
+  const faltas = faltasParaPublicar(post).filter(
+    (falta) => !jaFaltava.includes(falta)
+  );
+
+  if (faltas.length > 0) {
+    throw new ErroBlog(
+      `Para ficar no ar, falta ao post ${formatoLista.format(faltas)}.`
+    );
+  }
 }
 
 /**

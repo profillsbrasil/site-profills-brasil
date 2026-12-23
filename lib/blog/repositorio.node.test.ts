@@ -29,7 +29,7 @@ const post = (titulo: string) =>
     assunto: 'nota',
     titulo,
     resumo: 'Resumo',
-    capa: null,
+    capa: '/blog/post/capa-0123456789.webp',
     linhas: [
       {
         id: 'l1',
@@ -279,6 +279,17 @@ describe('repositório de posts no Postgres', () => {
     expect((await repo.ler(slug))?.estado).toBe('rascunho');
   });
 
+  it('recusa publicar post vazio e não grava nada', async () => {
+    const repo = repositorio();
+
+    const vazio: Post = { ...post(''), resumo: '', capa: null, linhas: [] };
+
+    await expect(
+      repo.gravar({ slug: null, versao: null, post: vazio }, 'publicar')
+    ).rejects.toThrow('Para ficar no ar');
+    expect(await repo.listar()).toEqual([]);
+  });
+
   it('publica um post novo direto, numa gravação só', async () => {
     const salvo = await repositorio().gravar(
       { slug: null, versao: null, post: post('Lançamento') },
@@ -318,7 +329,7 @@ describe('repositório de posts no Postgres', () => {
         titulo: 'Novo post',
         resumo: 'Resumo',
         assunto: 'nota',
-        capa: null
+        capa: '/blog/post/capa-0123456789.webp'
       },
       expect.objectContaining({ slug: 'velho' })
     ]);

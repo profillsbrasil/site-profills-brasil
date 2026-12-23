@@ -15,6 +15,7 @@ import { ErroBlog, motivosImagem } from './erro';
 import {
   SLUGS_RESERVADOS,
   conferirApagamento,
+  conferirPublicacao,
   conferirVersao,
   transicao
 } from './regras';
@@ -408,12 +409,15 @@ export function criarRepositorioBlog({
       const quando = agora().toISOString();
 
       if (entrada.slug === null) {
+        conferirPublicacao(null, entrada.post, intencao);
+
         return inserirNovo(entrada.post, intencao, quando);
       }
 
       const atual = await ler(entrada.slug);
 
       conferirVersao(atual, entrada.versao);
+      conferirPublicacao(atual, entrada.post, intencao);
 
       const novo = transicao(atual, entrada.post, intencao, quando, atual.slug);
 
