@@ -144,6 +144,7 @@ Teste que precisa de node (banco, `jose`, `NextRequest`, `fetch`, disco) termina
 - O login do admin pede `ADMIN_USUARIO`, `ADMIN_SENHA_HASH` (de `node scripts/admin-gerar-hash.mjs > arquivo`) e `ADMIN_SESSAO_SEGREDO`. Faltando um, o login fica fechado (ADR 0004). Para testar a UI local sem senha: `ADMIN_DEV_SEM_LOGIN=1 bun dev` sem `DATABASE_URL`.
 - Mais de 10 tentativas de login em 15 minutos fecham o login para todos. Para destravar antes, apague a linha `global` de `admin_tentativas_login`.
 - Toda página, action e route handler do admin abre por `abrirAdminBlog()`. O cookie `admin_sessao` é `sameSite: strict` em `path: /admin`, então um link de fora chega sem cookie e cai no login.
+- Post só fica no ar com título, resumo, capa e um bloco com conteúdo (`conferirPublicacao` em `lib/blog/regras.ts`).
 - As imagens do blog vivem no bucket privado da Railway e saem por `GET /blog/<slug>/<arquivo>`, nunca de `public/`. O nome leva o hash do conteúdo, e o cache é `immutable`. Sem `AWS_*`, o `bun dev` grava em `.dados/armazem`, e produção devolve erro de configuração no upload e 503 na leitura (ADR 0005).
 - `lib/images/blog/` guarda os sketches do fundo do blog, nunca capa de post.
 

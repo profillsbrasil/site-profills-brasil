@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { idYoutube } from '@/lib/blog/apresentacao';
+import { blocoAparece, idYoutube } from '@/lib/blog/apresentacao';
 import type { Bloco, Linha } from '@/lib/blog/tipos';
 import { getMaquinaBySlug } from '@/lib/data/maquinas';
 import { cn } from '@/lib/utils';
@@ -33,8 +33,6 @@ function Vazio({ children }: { children: string }) {
 
 const falta = ({ modo }: Contexto, rotulo: string) =>
   modo === 'previa' ? <Vazio>{rotulo}</Vazio> : null;
-
-const urlValida = (url: string) => /^https?:\/\/[^\s]+$/.test(url);
 
 const dominio = (url: string) => {
   try {
@@ -86,26 +84,22 @@ function Figura({
 function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
   const publico = ctx.modo === 'publico';
 
+  if (publico && !blocoAparece(bloco)) return null;
+
   switch (bloco.tipo) {
     case 'titulo':
-      if (publico && !bloco.texto.trim()) return null;
-
       return (
         <h2 className='mt-5 text-2xl leading-tight font-bold text-balance text-white first:mt-0'>
           {bloco.texto || falta(ctx, 'Título da seção')}
         </h2>
       );
     case 'paragrafo':
-      if (publico && !bloco.texto.trim()) return null;
-
       return (
         <p className='whitespace-pre-line'>
           {bloco.texto || falta(ctx, 'Parágrafo vazio')}
         </p>
       );
     case 'imagem':
-      if (publico && !bloco.src) return null;
-
       return (
         <Figura legenda={bloco.legenda || falta(ctx, 'Sem legenda')}>
           <Moldura className={ctx.emColuna ? 'aspect-[4/3]' : 'aspect-video'}>
@@ -131,8 +125,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     case 'lista': {
       const itens = bloco.itens.filter((t) => t.trim());
 
-      if (publico && itens.length === 0) return null;
-
       return (
         <ul className='grid list-disc gap-2 pl-5 marker:text-accent'>
           {itens.length > 0 ? (
@@ -145,8 +137,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     }
 
     case 'citacao':
-      if (publico && !bloco.texto.trim()) return null;
-
       return (
         <blockquote className='rounded-xs border border-dashed border-[rgba(148,178,235,0.3)] bg-[rgba(15,23,42,0.72)] px-5 py-4 text-lg leading-normal text-white'>
           {bloco.texto || falta(ctx, 'Citação')}
@@ -160,8 +150,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     case 'tabela': {
       const linhas = bloco.linhas.filter((l) => l.some((c) => c.trim()));
       const [cabeca = [], ...corpo] = linhas;
-
-      if (publico && linhas.length === 0) return null;
 
       return (
         <div className='overflow-x-auto rounded-xs border border-[rgba(148,178,235,0.3)]'>
@@ -204,8 +192,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     case 'video': {
       const id = idYoutube(bloco.url);
 
-      if (publico && !id) return null;
-
       return (
         <Figura legenda={bloco.legenda || falta(ctx, 'Sem legenda')}>
           {publico && id ? (
@@ -227,10 +213,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     }
 
     case 'link': {
-      if (publico && !(bloco.titulo.trim() && urlValida(bloco.url))) {
-        return null;
-      }
-
       const conteudo = (
         <CartaoArquivo
           titulo={bloco.titulo || falta(ctx, 'Título do link')}
@@ -259,8 +241,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     }
 
     case 'aviso':
-      if (publico && !(bloco.titulo.trim() || bloco.texto.trim())) return null;
-
       return (
         <div className='rounded-xs border border-[rgba(148,178,235,0.55)] bg-[rgba(59,128,246,0.1)] px-5 py-4'>
           <p className='font-semibold text-white'>
@@ -320,8 +300,6 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
     }
 
     case 'download': {
-      if (publico && !bloco.titulo.trim()) return null;
-
       const conteudo = (
         <CartaoArquivo
           titulo={bloco.titulo || falta(ctx, 'Título do arquivo')}

@@ -146,6 +146,34 @@ export function tamanhoDoArquivo(bytes: number) {
   return `${formatoMb.format(bytes / MIB)} MB`;
 }
 
+const urlValida = (url: string) => /^https?:\/\/[^\s]+$/.test(url);
+
+/** Se o bloco tem o mínimo para sair na página pública. O incompleto só aparece na prévia do editor. */
+export function blocoAparece(bloco: Bloco) {
+  switch (bloco.tipo) {
+    case 'titulo':
+    case 'paragrafo':
+    case 'citacao':
+      return bloco.texto.trim() !== '';
+    case 'imagem':
+      return bloco.src !== null;
+    case 'lista':
+      return bloco.itens.some((item) => item.trim());
+    case 'tabela':
+      return bloco.linhas.flat().some((celula) => celula.trim());
+    case 'video':
+      return idYoutube(bloco.url) !== null;
+    case 'link':
+      return bloco.titulo.trim() !== '' && urlValida(bloco.url);
+    case 'aviso':
+      return `${bloco.titulo}${bloco.texto}`.trim() !== '';
+    case 'maquina':
+      return true;
+    case 'download':
+      return bloco.titulo.trim() !== '';
+  }
+}
+
 const PALAVRAS_POR_MINUTO = 200;
 
 function textosDoBloco(bloco: Bloco) {
