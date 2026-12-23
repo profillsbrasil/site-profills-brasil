@@ -1,5 +1,6 @@
 import { validateDocument } from '@/lib/utils/validate-document';
 
+import { telefoneSchema } from './telefone';
 import { z } from 'zod';
 
 export const catalogRequestSchema = z.object({
@@ -11,13 +12,7 @@ export const catalogRequestSchema = z.object({
     .string()
     .min(1, 'CPF ou CNPJ é obrigatório')
     .refine(validateDocument, 'CPF ou CNPJ inválido'),
-  phone: z
-    .string()
-    .min(1, 'Telefone é obrigatório')
-    .regex(
-      /^\(\d{2}\) \d{4,5}-\d{4}$/,
-      'Telefone deve ter o formato (00) 00000-0000'
-    ),
+  phone: telefoneSchema,
   email: z.email('E-mail inválido').max(180, 'E-mail muito longo')
 });
 

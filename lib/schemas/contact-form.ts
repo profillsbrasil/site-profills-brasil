@@ -1,3 +1,4 @@
+import { telefoneSchema } from './telefone';
 import { z } from 'zod';
 
 const cepSchema = z
@@ -26,17 +27,9 @@ const cepSchema = z
     { message: 'CEP inválido' }
   );
 
-const phoneSchema = z
-  .string()
-  .min(1, 'Telefone é obrigatório')
-  .regex(
-    /^\(\d{2}\) \d{4,5}-\d{4}$/,
-    'Telefone deve ter o formato (00) 00000-0000'
-  );
-
 export const contactFormSchema = z.object({
   email: z.string().min(1, 'E-mail é obrigatório').email('E-mail inválido'),
-  phone: phoneSchema,
+  phone: telefoneSchema,
   cep: cepSchema,
 
   street: z.string().optional(),

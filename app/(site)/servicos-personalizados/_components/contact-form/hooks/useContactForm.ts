@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { registrarLeadIndicacao } from '@/lib/analytics/indicacao';
 import {
@@ -11,6 +11,7 @@ import {
   step3Schema
 } from '@/lib/schemas/contact-form';
 import { fetchAddressByCep } from '@/lib/utils/cep-utils';
+import { enviarFormulario } from '@/lib/utils/enviar-formulario';
 import { logger } from '@/lib/utils/logger';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -18,9 +19,15 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
+const CAMPOS_DO_CEP = ['street', 'neighborhood', 'city', 'state'] as const;
+
+export type CampoDoCep = (typeof CAMPOS_DO_CEP)[number];
+
 export function useContactForm() {
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoadingCep, setIsLoadingCep] = useState(false);
+  const [travados, setTravados] = useState<CampoDoCep[]>([]);
+  const cepConsultado = useRef('');
 
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
@@ -29,8 +36,10 @@ export function useContactForm() {
       email: '',
       phone: '',
       cep: '',
+      street: '',
       number: '',
       complement: '',
+      neighborhood: '',
       city: '',
       state: '',
       material: '',
@@ -40,29 +49,53 @@ export function useContactForm() {
     }
   });
 
+  const preencherEndereco = (endereco: Record<CampoDoCep, string>) => {
+    for (const campo of CAMPOS_DO_CEP) form.setValue(campo, endereco[campo]);
+
+    setTravados(CAMPOS_DO_CEP.filter((campo) => endereco[campo]));
+  };
+
+  const esquecerEnderecoDoCep = () => {
+    for (const campo of travados) form.setValue(campo, '');
+
+    setTravados([]);
+  };
+
   const handleCepComplete = async (cep: string) => {
-    if (cep.replace(/\D/g, '').length === 8) {
-      setIsLoadingCep(true);
+    const digitos = cep.replace(/\D/g, '');
 
-      try {
-        const data = await fetchAddressByCep(cep);
+    if (digitos === cepConsultado.current) return;
 
-        if (data) {
-          form.setValue('street', data.logradouro);
-          form.setValue('neighborhood', data.bairro);
-          form.setValue('city', data.localidade);
-          form.setValue('state', data.uf);
+    cepConsultado.current = digitos;
 
-          form.clearErrors('cep');
-        }
-      } catch (error) {
-        form.setError('cep', {
-          message: error instanceof Error ? error.message : 'Erro ao buscar CEP'
-        });
-      } finally {
-        setIsLoadingCep(false);
-      }
+    const completo = digitos.length === 8;
+
+    setIsLoadingCep(completo);
+
+    if (!completo) return;
+
+    try {
+      const data = await fetchAddressByCep(cep);
+
+      if (digitos !== cepConsultado.current) return;
+
+      preencherEndereco({
+        street: data.logradouro,
+        neighborhood: data.bairro,
+        city: data.localidade,
+        state: data.uf
+      });
+      form.clearErrors('cep');
+    } catch (error) {
+      if (digitos !== cepConsultado.current) return;
+
+      esquecerEnderecoDoCep();
+      form.setError('cep', {
+        message: error instanceof Error ? error.message : 'Erro ao buscar CEP'
+      });
     }
+
+    setIsLoadingCep(false);
   };
 
   const validateStep = async (step: number) => {
@@ -153,25 +186,9 @@ export function useContactForm() {
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      logger.info('Enviando dados do formulário:', data);
+      const codigo = await enviarFormulario('/api/contact', data);
 
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Erro ao enviar solicitação');
-      }
-
-      logger.info('✅ Solicitação enviada com sucesso:', result);
-
-      registrarLeadIndicacao('contato', result?.indicacao?.codigo ?? null);
+      registrarLeadIndicacao('contato', codigo);
 
       toast.success('Solicitação enviada com sucesso!', {
         description:
@@ -180,6 +197,8 @@ export function useContactForm() {
       });
 
       form.reset();
+      setTravados([]);
+      cepConsultado.current = '';
       setCurrentStep(1);
     } catch (error) {
       logger.error('❌ Erro ao enviar solicitação:', error);
@@ -198,8 +217,8 @@ export function useContactForm() {
     form,
     currentStep,
     isLoadingCep,
+    travados,
     handleCepComplete,
-    validateStep,
     nextStep,
     prevStep,
     onSubmit

@@ -3,6 +3,7 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import SpecificationModal from '../specificationModal';
+import { Toaster } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/analytics/indicacao', () => ({
@@ -18,7 +19,7 @@ async function abrirModal(user: ReturnType<typeof userEvent.setup>) {
   await act(() => import('../specificationForm'));
 }
 
-async function enviarFormulario() {
+async function enviarFormulario(telefone = '11999998888') {
   const user = userEvent.setup();
   render(
     <SpecificationModal
@@ -34,7 +35,7 @@ async function enviarFormulario() {
     'Fulano Teste'
   );
   await user.type(screen.getByLabelText(/E-mail/i), 'fulano@example.com');
-  await user.type(screen.getByLabelText(/Telefone/i), '11999998888');
+  await user.type(screen.getByLabelText(/Telefone/i), telefone);
 
   await user.click(screen.getByRole('button', { name: /Enviar solicitação/i }));
 }
@@ -112,6 +113,24 @@ describe('SpecificationModal', () => {
       maquinaSlug: 'linha-producao-completa-envase',
       maquinaNome: 'Linha de Produção Ponta a Ponta'
     });
+  });
+
+  it('aceita telefone fixo e, sem conexão, mantém o que foi digitado', async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockRejectedValue(new TypeError('Failed to fetch'));
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<Toaster />);
+    await enviarFormulario('4133334444');
+
+    expect(
+      await screen.findByText(/^Sem conexão com o servidor/)
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText(/Telefone/i)).toHaveValue('(41) 3333-4444');
+    expect(registrarLeadIndicacao).not.toHaveBeenCalled();
   });
 
   it('registra o lead com o código devolvido pela rota', async () => {

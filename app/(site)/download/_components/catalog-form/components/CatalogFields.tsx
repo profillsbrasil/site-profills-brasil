@@ -1,6 +1,7 @@
 'use client';
 
-import { Input } from '@/components/ui/input';
+import { ErroDoCampo, ariaDoErro } from '@/components/erroDoCampo';
+import { Input, classeInput } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { type CatalogRequestData } from '@/lib/schemas/catalog-request';
 import { cn } from '@/lib/utils';
@@ -16,9 +17,6 @@ interface CatalogFieldsProps {
 
 const fieldClass =
   '!bg-white/5 !border-white/15 !text-slate-100 placeholder:!text-slate-400 focus-visible:!ring-2 focus-visible:!ring-blue-400/40';
-
-const maskedInputClass =
-  'border-input file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] md:text-sm';
 
 export function CatalogFields({ control, errors }: CatalogFieldsProps) {
   return (
@@ -49,14 +47,17 @@ export function CatalogFields({ control, errors }: CatalogFieldsProps) {
               <Input
                 {...field}
                 id='name'
+                {...ariaDoErro('name', errors.name?.message)}
                 placeholder='João Silva ou Indústria XYZ Ltda'
                 className={cn(fieldClass, errors.name && '!border-red-400/70')}
               />
             )}
           />
-          {errors.name && (
-            <p className='text-xs text-red-300'>{errors.name.message}</p>
-          )}
+          <ErroDoCampo
+            campo='name'
+            mensagem={errors.name?.message}
+            className='text-red-300'
+          />
         </div>
 
         <div className='space-y-1.5'>
@@ -69,6 +70,7 @@ export function CatalogFields({ control, errors }: CatalogFieldsProps) {
             render={({ field }) => (
               <IMaskInput
                 id='document'
+                {...ariaDoErro('document', errors.document?.message)}
                 mask={[
                   { mask: '000.000.000-00', maxLength: 11 },
                   { mask: '00.000.000/0000-00' }
@@ -78,16 +80,18 @@ export function CatalogFields({ control, errors }: CatalogFieldsProps) {
                 placeholder='000.000.000-00 ou 00.000.000/0000-00'
                 inputMode='numeric'
                 className={cn(
-                  maskedInputClass,
+                  classeInput,
                   fieldClass,
                   errors.document && '!border-red-400/70'
                 )}
               />
             )}
           />
-          {errors.document && (
-            <p className='text-xs text-red-300'>{errors.document.message}</p>
-          )}
+          <ErroDoCampo
+            campo='document'
+            mensagem={errors.document?.message}
+            className='text-red-300'
+          />
         </div>
 
         <div className='space-y-1.5'>
@@ -100,6 +104,7 @@ export function CatalogFields({ control, errors }: CatalogFieldsProps) {
             render={({ field }) => (
               <IMaskInput
                 id='phone'
+                {...ariaDoErro('phone', errors.phone?.message)}
                 mask={['(00) 0000-0000', '(00) 00000-0000']}
                 value={field.value}
                 onAccept={(val) => field.onChange(String(val))}
@@ -107,16 +112,18 @@ export function CatalogFields({ control, errors }: CatalogFieldsProps) {
                 type='tel'
                 inputMode='numeric'
                 className={cn(
-                  maskedInputClass,
+                  classeInput,
                   fieldClass,
                   errors.phone && '!border-red-400/70'
                 )}
               />
             )}
           />
-          {errors.phone && (
-            <p className='text-xs text-red-300'>{errors.phone.message}</p>
-          )}
+          <ErroDoCampo
+            campo='phone'
+            mensagem={errors.phone?.message}
+            className='text-red-300'
+          />
         </div>
 
         <div className='space-y-1.5'>
@@ -130,15 +137,18 @@ export function CatalogFields({ control, errors }: CatalogFieldsProps) {
               <Input
                 {...field}
                 id='email'
+                {...ariaDoErro('email', errors.email?.message)}
                 type='email'
                 placeholder='seu@email.com'
                 className={cn(fieldClass, errors.email && '!border-red-400/70')}
               />
             )}
           />
-          {errors.email && (
-            <p className='text-xs text-red-300'>{errors.email.message}</p>
-          )}
+          <ErroDoCampo
+            campo='email'
+            mensagem={errors.email?.message}
+            className='text-red-300'
+          />
         </div>
       </div>
     </m.div>

@@ -1,5 +1,7 @@
 'use client';
 
+import { type SubmitEvent } from 'react';
+
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
@@ -19,6 +21,7 @@ export default function ContactForm() {
     form,
     currentStep,
     isLoadingCep,
+    travados,
     handleCepComplete,
     nextStep,
     prevStep,
@@ -31,7 +34,9 @@ export default function ContactForm() {
     formState: { errors, isSubmitting }
   } = form;
 
-  const handleContinue = async () => {
+  const handleContinue = async (evento: SubmitEvent<HTMLFormElement>) => {
+    evento.preventDefault();
+
     if (currentStep === 3) {
       await handleSubmit(onSubmit)();
     } else {
@@ -51,7 +56,9 @@ export default function ContactForm() {
           />
         );
       case 2:
-        return <FormStep2 control={control} errors={errors} />;
+        return (
+          <FormStep2 control={control} errors={errors} travados={travados} />
+        );
       case 3:
         return <FormStep3 control={control} errors={errors} />;
       default:
@@ -75,7 +82,10 @@ export default function ContactForm() {
       </div>
 
       <div className='flex h-full w-full items-center justify-center p-4 md:min-h-[65vh] md:w-1/2 md:px-6 md:py-0 lg:px-0'>
-        <div className='mx-auto flex h-fit w-full max-w-md flex-col items-center justify-center gap-6 rounded-xs md:gap-10'>
+        <form
+          noValidate
+          onSubmit={(evento) => void handleContinue(evento)}
+          className='mx-auto flex h-fit w-full max-w-md flex-col items-center justify-center gap-6 rounded-xs md:gap-10'>
           <div className='relative'>
             <ProgressIndicator currentStep={currentStep} />
           </div>
@@ -112,8 +122,7 @@ export default function ContactForm() {
               )}
 
               <Button
-                type='button'
-                onClick={handleContinue}
+                type='submit'
                 disabled={isSubmitting || isLoadingCep}
                 className={cn(
                   'bg-slate-900 text-white transition-colors hover:bg-slate-800',
@@ -142,7 +151,7 @@ export default function ContactForm() {
               </Button>
             </m.div>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );

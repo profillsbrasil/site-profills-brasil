@@ -39,7 +39,7 @@ describe('specificationFormSchema', () => {
       'E-mail é obrigatório',
       'E-mail inválido',
       'Telefone é obrigatório',
-      'ex. (11) 99999-9999',
+      'Telefone deve ter o formato (00) 00000-0000',
       'Slug da máquina é obrigatório',
       'Nome da máquina é obrigatório'
     ]);
