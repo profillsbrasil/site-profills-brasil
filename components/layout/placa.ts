@@ -300,12 +300,17 @@ export const RUMO_INCLINACAO = 0.1;
 export const RUMO_RECUO_PX = 56;
 export const RUMO_FOLGA_PX = 2;
 
+/** Teto do rastro: tremer sem parar num raio menor que o recuo não o faz crescer. */
+export const RASTRO_MAX = 256;
+
 /** Subir e depois descer isto dentro do rastro é uma virada, não tremor. */
 export const RUMO_VIRADA_PX = 3;
 
 /**
  * O rastro do gesto: do ponto mais recente a RUMO_RECUO_PX ou mais do atual
- * até o atual. Depois de PARADO_MS sem mover, recomeça no ponto de repouso.
+ * até o atual, com no máximo RASTRO_MAX pontos. Depois de PARADO_MS sem
+ * mover, recomeça no ponto de repouso. Um ponto só é o ponteiro chegando, e
+ * quem chega não está a caminho da gaveta.
  */
 export function estenderRastro(
   rastro: readonly PontoNoTempo[],
@@ -326,7 +331,7 @@ export function estenderRastro(
     ponto
   ];
 
-  return estendido;
+  return estendido.slice(-RASTRO_MAX);
 }
 
 /**
@@ -480,7 +485,7 @@ export function usePlaca(ordem: readonly IdMenu[]) {
         menu,
         agora,
         real,
-        rumoAGaveta: real && rumoAGaveta(rastro)
+        rumoAGaveta: real && rastro.length > 1 && rumoAGaveta(rastro)
       });
     };
 
@@ -495,6 +500,7 @@ export function usePlaca(ordem: readonly IdMenu[]) {
       if (e.pointerType === 'touch') return;
 
       sob = null;
+      rastro = [];
       setNaZona(false);
       despachar({ tipo: 'ponteiro-saiu-da-zona' });
     };
