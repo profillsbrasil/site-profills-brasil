@@ -45,9 +45,9 @@ export default function CadeiaSuprimentos() {
               <div className='mx-auto mb-4 w-fit rounded-full bg-orange-100 p-4 backdrop-blur-sm'>
                 <Users className='h-10 w-10 text-orange-600' />
               </div>
-              <h4 className='mb-2 font-bold text-gray-800'>
+              <h3 className='mb-2 font-bold text-gray-800'>
                 Pequenas Empresas
-              </h4>
+              </h3>
               <p className='text-sm text-gray-600'>
                 Produtores individuais e empresas locais
               </p>
@@ -58,7 +58,7 @@ export default function CadeiaSuprimentos() {
               <div className='mx-auto mb-4 w-fit rounded-full bg-green-100 p-4 backdrop-blur-sm'>
                 <Package className='h-10 w-10 text-green-600' />
               </div>
-              <h4 className='mb-2 font-bold text-gray-800'>Processamento</h4>
+              <h3 className='mb-2 font-bold text-gray-800'>Processamento</h3>
               <p className='text-sm text-gray-600'>
                 Soluções de embalagem e processamento
               </p>
@@ -69,7 +69,7 @@ export default function CadeiaSuprimentos() {
               <div className='mx-auto mb-4 w-fit rounded-full bg-blue-100 p-4 backdrop-blur-sm'>
                 <Network className='h-10 w-10 text-blue-600' />
               </div>
-              <h4 className='mb-2 font-bold text-gray-800'>Distribuição</h4>
+              <h3 className='mb-2 font-bold text-gray-800'>Distribuição</h3>
               <p className='text-sm text-gray-600'>
                 Rede global de distribuição
               </p>
@@ -80,7 +80,7 @@ export default function CadeiaSuprimentos() {
               <div className='mx-auto mb-4 w-fit rounded-full bg-purple-100 p-4 backdrop-blur-sm'>
                 <Apple className='h-10 w-10 text-purple-600' />
               </div>
-              <h4 className='mb-2 font-bold text-gray-800'>Mercado Global</h4>
+              <h3 className='mb-2 font-bold text-gray-800'>Mercado Global</h3>
               <p className='text-sm text-gray-600'>
                 Consumidores internacionais
               </p>

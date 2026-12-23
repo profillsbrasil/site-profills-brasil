@@ -121,6 +121,7 @@ export default function carrosselProdutos() {
               className='absolute -right-px -bottom-px z-10 size-2 border-r border-b border-accent'
             />
             <Carousel
+              aria-label='Exemplos de embalagem'
               teclaAnterior='ArrowLeft'
               plugins={[Autoplay({ delay: 5000 })]}>
               <AnimatedContainer delay={0.3}>

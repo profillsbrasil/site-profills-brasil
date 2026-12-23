@@ -59,28 +59,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-green-200 bg-gradient-to-br from-green-50 to-emerald-100 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Heart className='h-8 w-8 text-green-600 transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Alimentação Segura</h3>
+                <p className='text-sm font-semibold'>Alimentação Segura</p>
                 <p className='text-xs text-gray-600'>Projeto Pocket</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-green-200 bg-gradient-to-br from-green-50 to-emerald-100 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <GraduationCap className='h-8 w-8 text-green-600 transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Educação</h3>
+                <p className='text-sm font-semibold'>Educação</p>
                 <p className='text-xs text-gray-600'>Profills School</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-green-200 bg-gradient-to-br from-green-50 to-emerald-100 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Leaf className='h-8 w-8 text-green-600 transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Sustentabilidade</h3>
+                <p className='text-sm font-semibold'>Sustentabilidade</p>
                 <p className='text-xs text-gray-600'>Consumo consciente</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-green-200 bg-gradient-to-br from-green-50 to-emerald-100 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <TrendingUp className='h-8 w-8 text-green-600 transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Desenvolvimento</h3>
+                <p className='text-sm font-semibold'>Desenvolvimento</p>
                 <p className='text-xs text-gray-600'>Futuro sustentável</p>
               </div>
             </div>

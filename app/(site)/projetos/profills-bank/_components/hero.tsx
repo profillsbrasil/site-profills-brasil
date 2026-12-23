@@ -54,28 +54,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Shield className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Segurança</h3>
+                <p className='text-sm font-semibold'>Segurança</p>
                 <p className='text-xs text-gray-600'>Proteção de dados</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Globe className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Digital</h3>
+                <p className='text-sm font-semibold'>Digital</p>
                 <p className='text-xs text-gray-600'>Banco 100% digital</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <CreditCard className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Pagamentos</h3>
+                <p className='text-sm font-semibold'>Pagamentos</p>
                 <p className='text-xs text-gray-600'>Gestão completa</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Building2 className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>B2B & B2C</h3>
+                <p className='text-sm font-semibold'>B2B & B2C</p>
                 <p className='text-xs text-gray-600'>Empresas e pessoas</p>
               </div>
             </div>

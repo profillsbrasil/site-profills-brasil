@@ -22,6 +22,23 @@ describe('SubNavMaquina', () => {
     );
   });
 
+  it('o botão fica fora da faixa que rola de lado', () => {
+    render(
+      <SubNavMaquina nome='Pouch Speed' secoes={secoes}>
+        <button type='button'>Solicitar proposta</button>
+      </SubNavMaquina>
+    );
+
+    const faixa = screen.getByRole('link', {
+      name: 'Visão geral'
+    }).parentElement;
+
+    expect(faixa).toHaveClass('overflow-x-auto');
+    expect(faixa).not.toContainElement(
+      screen.getByRole('button', { name: 'Solicitar proposta' })
+    );
+  });
+
   it('não inventa âncoras além das recebidas', () => {
     render(<SubNavMaquina nome='X' secoes={[secoes[0]]} />);
     expect(screen.getAllByRole('link')).toHaveLength(1);

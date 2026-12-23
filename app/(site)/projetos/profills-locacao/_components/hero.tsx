@@ -59,28 +59,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Calendar className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Mensalidade Flexível</h3>
+                <p className='text-sm font-semibold'>Mensalidade Flexível</p>
                 <p className='text-xs text-gray-600'>Pagamento facilitado</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <CreditCard className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Baixo Investimento</h3>
+                <p className='text-sm font-semibold'>Baixo Investimento</p>
                 <p className='text-xs text-gray-600'>Acesso facilitado</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Settings className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Manutenção Incluída</h3>
+                <p className='text-sm font-semibold'>Manutenção Incluída</p>
                 <p className='text-xs text-gray-600'>Suporte completo</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <TrendingUp className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Crescimento Seguro</h3>
+                <p className='text-sm font-semibold'>Crescimento Seguro</p>
                 <p className='text-xs text-gray-600'>Redução de riscos</p>
               </div>
             </div>

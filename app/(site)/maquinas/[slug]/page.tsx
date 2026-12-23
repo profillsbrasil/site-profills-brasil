@@ -120,6 +120,7 @@ export default async function MaquinaPage({ params }: MaquinaPageProps) {
             maquinaSlug={maquina.slug}
             maquinaNome={maquina.nome}
             triggerClassName='h-9 px-4 text-xs'
+            compacto
           />
         </SubNavMaquina>
 

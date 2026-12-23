@@ -152,7 +152,11 @@ function BlocoPost({ bloco, ctx }: { bloco: Bloco; ctx: Contexto }) {
       const [cabeca = [], ...corpo] = linhas;
 
       return (
-        <div className='overflow-x-auto rounded-xs border border-[rgba(148,178,235,0.3)]'>
+        <div
+          role='region'
+          aria-label={`Tabela: ${cabeca.filter(Boolean).join(', ')}`}
+          tabIndex={0}
+          className='overflow-x-auto rounded-xs border border-[rgba(148,178,235,0.3)]'>
           <table className='w-full border-collapse bg-[rgba(15,23,42,0.72)] text-[0.92rem]'>
             <thead>
               <tr>

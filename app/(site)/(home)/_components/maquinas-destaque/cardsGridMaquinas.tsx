@@ -130,6 +130,7 @@ export function FeatureCard({
             className='absolute -right-px -bottom-px z-10 h-2 w-2 border-r border-b border-accent'
           />
           <Carousel
+            aria-label={`Fotos: ${machine.nome}`}
             className='relative h-full'
             opts={{ loop: true }}
             plugins={

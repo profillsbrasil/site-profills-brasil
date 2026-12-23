@@ -36,7 +36,11 @@ const servicos = [
 
 export default function CarrosselServicos() {
   return (
-    <div className='scrollbar-hide flex h-48 w-full flex-row items-center justify-center gap-2 overflow-x-auto px-3 md:h-96 md:gap-3'>
+    <div
+      role='region'
+      aria-label='Processos que fazemos'
+      tabIndex={0}
+      className='scrollbar-hide flex h-48 w-full flex-row items-center gap-2 overflow-x-auto px-3 md:h-96 md:gap-3'>
       {servicos.map((servico) => (
         <div
           key={servico.title}
@@ -47,9 +51,9 @@ export default function CarrosselServicos() {
             sizes='(min-width: 768px) 576px, 288px'
             className='h-48 w-full rounded-xs object-cover md:h-96'
           />
-          <h3 className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-sm font-semibold text-white md:text-xl'>
+          <p className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-sm font-semibold text-white md:text-xl'>
             {servico.title}
-          </h3>
+          </p>
         </div>
       ))}
     </div>

@@ -57,28 +57,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Globe className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Expansão Global</h3>
+                <p className='text-sm font-semibold'>Expansão Global</p>
                 <p className='text-xs text-gray-600'>Presença mundial</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <MapPin className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Rede de Filiais</h3>
+                <p className='text-sm font-semibold'>Rede de Filiais</p>
                 <p className='text-xs text-gray-600'>Brasil + Internacional</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Building2 className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Cadeia Suprimentos</h3>
+                <p className='text-sm font-semibold'>Cadeia Suprimentos</p>
                 <p className='text-xs text-gray-600'>Conexão de mercados</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Zap className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Soluções Completas</h3>
+                <p className='text-sm font-semibold'>Soluções Completas</p>
                 <p className='text-xs text-gray-600'>
                   Processamento + Engenharia
                 </p>

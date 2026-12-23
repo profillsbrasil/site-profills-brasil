@@ -161,9 +161,9 @@ export default function Footer() {
                   aria-hidden
                   className={cn(classeMarca, '-top-1.5 -left-1.5')}
                 />
-                <h3 className='text-[0.95rem] font-semibold text-(--rodape-titulo)'>
+                <h2 className='text-[0.95rem] font-semibold text-(--rodape-titulo)'>
                   {setor.titulo}
-                </h3>
+                </h2>
                 <a
                   href={setor.aguardando ? undefined : setor.whatsapp}
                   aria-label={setor.ariaLabel}
@@ -203,14 +203,20 @@ export default function Footer() {
             </p>
             <button
               type='button'
-              aria-label='Copiar CNPJ'
               onClick={handleCopyCnpj}
               className={cn(
                 'w-fit cursor-copy font-mono tabular-nums',
                 classeLink
               )}>
               <span aria-live='polite'>
-                {copiedCnpj ? 'CNPJ copiado' : `CNPJ ${CNPJ}`}
+                {copiedCnpj ? (
+                  'CNPJ copiado'
+                ) : (
+                  <>
+                    <span className='sr-only'>Copiar</span>
+                    {` CNPJ ${CNPJ}`}
+                  </>
+                )}
               </span>
             </button>
             <Link
