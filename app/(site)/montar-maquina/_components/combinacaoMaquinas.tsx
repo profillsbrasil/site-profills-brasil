@@ -28,9 +28,9 @@ const productTypeMapping = new Map<string, CategoriaProduto>([
  * Recomenda a melhor máquina de prateleira (não-engenharia) do catálogo para
  * a combinação de embalagem + tipo de produto escolhida na UI.
  *
- * A embalagem é filtro obrigatório (a máquina precisa suportar fisicamente o
- * tipo escolhido); o tipo de produto pontua as candidatas via
- * `aplicacoes.categorias`, e a capacidade máxima desempata pontuações iguais.
+ * A máquina precisa aceitar a embalagem e o produto; entre as que aceitam,
+ * vence a de maior capacidade. Sem nenhuma, devolve `null` e a página mostra o
+ * formulário de orçamento.
  */
 export function getBestMachineRecommendation(
   selectedPackaging: string,
@@ -46,32 +46,28 @@ export function getBestMachineRecommendation(
   const candidatas = maquinasCatalogo.filter(
     (maquina) =>
       maquina.tipoPagina !== 'engenharia' &&
-      maquina.embalagensCompativeis.includes(embalagemAlvo)
+      maquina.embalagensCompativeis.includes(embalagemAlvo) &&
+      aceitaProduto(maquina, categoriaAlvo)
   );
 
   if (candidatas.length === 0) {
     return null;
   }
 
-  const melhor = candidatas.reduce((atual, candidata) => {
-    const scoreAtual = pontuarProduto(atual, categoriaAlvo);
-    const scoreCandidata = pontuarProduto(candidata, categoriaAlvo);
-
-    if (scoreCandidata !== scoreAtual) {
-      return scoreCandidata > scoreAtual ? candidata : atual;
-    }
-
-    const capacidadeAtual = atual.capacidadeMaxima ?? 0;
-    const capacidadeCandidata = candidata.capacidadeMaxima ?? 0;
-
-    return capacidadeCandidata > capacidadeAtual ? candidata : atual;
-  });
+  const melhor = candidatas.reduce((atual, candidata) =>
+    (candidata.capacidadeMaxima ?? 0) > (atual.capacidadeMaxima ?? 0)
+      ? candidata
+      : atual
+  );
 
   return { machine: melhor };
 }
 
-function pontuarProduto(maquina: MaquinaCatalogo, categoria: CategoriaProduto) {
-  return maquina.aplicacoes.categorias.includes(categoria) ? 1 : 0;
+function aceitaProduto(maquina: MaquinaCatalogo, categoria: CategoriaProduto) {
+  const { categorias } = maquina.aplicacoes;
+  const recebeEmbalagemFechada = categorias.length === 0;
+
+  return recebeEmbalagemFechada || categorias.includes(categoria);
 }
 
 /** Dados do formulário de contato quando não há máquina compatível. */
