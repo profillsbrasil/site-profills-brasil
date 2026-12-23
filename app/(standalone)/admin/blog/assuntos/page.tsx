@@ -57,7 +57,9 @@ export default async function AssuntosPage({
         usuario={autor?.usuario ?? null}
       />
 
-      <main className='my-2 mr-2 flex min-h-0 flex-col overflow-hidden rounded-xs bg-admin-chao text-admin-texto'>
+      <main
+        id='main-content'
+        className='my-2 mr-2 flex min-h-0 flex-col overflow-hidden rounded-xs bg-admin-chao text-admin-texto'>
         <header className='flex min-h-14 items-center gap-3 border-b border-admin-borda bg-white px-5 py-3'>
           <h1 className='text-lg font-semibold'>Assuntos</h1>
         </header>

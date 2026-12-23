@@ -11,7 +11,9 @@ export default function ErroAdmin({
   unstable_retry: () => void;
 }) {
   return (
-    <main className='grid min-h-dvh place-items-center bg-white px-4 text-sm text-admin-texto'>
+    <main
+      id='main-content'
+      className='grid min-h-dvh place-items-center bg-white px-4 text-sm text-admin-texto'>
       <div role='alert' className='grid max-w-sm gap-3'>
         <h1 className='text-lg font-semibold'>O banco do blog não respondeu</h1>
         <p className='text-admin-apagado'>

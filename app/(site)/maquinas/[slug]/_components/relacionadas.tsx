@@ -28,7 +28,7 @@ export function Relacionadas({ maquina }: { maquina: MaquinaCatalogo }) {
   return (
     <section className='w-full py-10 md:py-14'>
       <AnimatedContainer>
-        <Carousel opts={{ align: 'start' }}>
+        <Carousel aria-label='Máquinas relacionadas' opts={{ align: 'start' }}>
           <div className='mx-auto mb-4 flex w-full max-w-7xl items-center justify-between px-4 md:px-8'>
             <h2 className='text-lg font-bold text-white md:text-xl'>
               Máquinas relacionadas

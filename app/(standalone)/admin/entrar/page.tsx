@@ -20,7 +20,9 @@ export default async function EntrarPage({
   if (await autorAtual()) redirect(volta);
 
   return (
-    <main className='grid min-h-dvh place-items-center bg-white px-4 text-sm text-admin-texto'>
+    <main
+      id='main-content'
+      className='grid min-h-dvh place-items-center bg-white px-4 text-sm text-admin-texto'>
       <div className='grid w-full max-w-sm gap-6'>
         <Image src={logo} alt='Profills' sizes='131px' className='h-6 w-auto' />
         <div className='grid gap-1'>

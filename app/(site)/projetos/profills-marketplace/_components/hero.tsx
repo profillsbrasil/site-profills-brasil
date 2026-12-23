@@ -55,28 +55,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Globe className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Mercado Digital</h3>
+                <p className='text-sm font-semibold'>Mercado Digital</p>
                 <p className='text-xs text-gray-600'>Presença online</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Smartphone className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Mobile First</h3>
+                <p className='text-sm font-semibold'>Mobile First</p>
                 <p className='text-xs text-gray-600'>Compras pelo celular</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Shield className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Segurança Total</h3>
+                <p className='text-sm font-semibold'>Segurança Total</p>
                 <p className='text-xs text-gray-600'>Profills Bank</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Users className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Hub de Negócios</h3>
+                <p className='text-sm font-semibold'>Hub de Negócios</p>
                 <p className='text-xs text-gray-600'>Conexões estratégicas</p>
               </div>
             </div>

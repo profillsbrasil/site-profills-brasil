@@ -481,7 +481,9 @@ export function EditorBlog({
           aoNavegar={aoNavegar}
         />
 
-        <div className='my-2 mr-2 flex min-h-0 flex-col overflow-hidden rounded-xs bg-admin-chao text-admin-texto'>
+        <main
+          id='main-content'
+          className='my-2 mr-2 flex min-h-0 flex-col overflow-hidden rounded-xs bg-admin-chao text-admin-texto'>
           <header className='flex flex-wrap items-center gap-3 border-b border-admin-borda bg-white px-5 py-3'>
             <h1 className='text-lg font-semibold'>
               {gravacao ? 'Editar post' : 'Novo post'}
@@ -653,7 +655,7 @@ export function EditorBlog({
               </Tabs>
             </section>
           </div>
-        </div>
+        </main>
       </div>
 
       <Dialog

@@ -135,17 +135,17 @@ export default function SolucoesIntegradas() {
             </p>
             <div className='flex flex-col gap-3 text-left'>
               <div className='rounded-xs bg-green-50 p-3'>
-                <h5 className='mb-1 text-xs font-semibold text-gray-800'>
+                <h4 className='mb-1 text-xs font-semibold text-gray-800'>
                   Análise de Mercado
-                </h5>
+                </h4>
                 <p className='text-xs text-gray-600'>
                   Tendências e oportunidades
                 </p>
               </div>
               <div className='rounded-xs bg-green-50 p-3'>
-                <h5 className='mb-1 text-xs font-semibold text-gray-800'>
+                <h4 className='mb-1 text-xs font-semibold text-gray-800'>
                   Decisões Estratégicas
-                </h5>
+                </h4>
                 <p className='text-xs text-gray-600'>Dados para crescimento</p>
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function SolucoesIntegradas() {
         <div className='relative overflow-hidden rounded-xs bg-slate-900 p-6 text-white md:p-10'>
           <GridPattern />
           <div className='relative text-center'>
-            <h3 className='decoration-accent md:text-3xls mb-4 text-2xl font-bold underline underline-offset-4'>
+            <h3 className='decoration-accent md:text-3xl mb-4 text-2xl font-bold underline underline-offset-4'>
               Soluções Interligadas
             </h3>
             <p className='mx-auto mb-8 max-w-3xl text-sm leading-relaxed md:text-xl'>

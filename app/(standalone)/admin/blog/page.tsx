@@ -50,7 +50,9 @@ export default async function PostsPage({ searchParams }: Busca) {
         usuario={autor?.usuario ?? null}
       />
 
-      <main className='my-2 mr-2 flex min-h-0 flex-col overflow-hidden rounded-xs bg-admin-chao text-admin-texto'>
+      <main
+        id='main-content'
+        className='my-2 mr-2 flex min-h-0 flex-col overflow-hidden rounded-xs bg-admin-chao text-admin-texto'>
         <AvisosDeApagar
           cabecalho={
             <header className='flex min-h-14 items-center gap-3 border-b border-admin-borda bg-white px-5 py-3'>

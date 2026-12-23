@@ -42,12 +42,14 @@ export default function ListaServicos() {
   return (
     <div className='flex w-full max-w-6xl flex-col items-center justify-center gap-4 py-8 md:gap-5 md:py-10'>
       <div className='flex w-full flex-col items-start justify-start'>
-        <Highlighter
-          action='underline'
-          animationDuration={4000}
-          textColor='text-2xl font-bold mb-3 md:text-3xl md:mb-2'>
-          O que podemos fazer?
-        </Highlighter>
+        <h2>
+          <Highlighter
+            action='underline'
+            animationDuration={4000}
+            textColor='text-2xl font-bold mb-3 md:text-3xl md:mb-2'>
+            O que podemos fazer?
+          </Highlighter>
+        </h2>
         <p className='text-muted-foreground text-sm md:text-base'>
           Conheça alguns dos nossos serviços personalizados
         </p>

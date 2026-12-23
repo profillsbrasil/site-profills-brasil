@@ -190,6 +190,12 @@
     // O autoFocus da busca de clientes só ocorre depois do clique que abre o campo.
     "jsx-a11y/no-autofocus": "off",
 
+    // Região que rola de lado recebe foco para o teclado alcançar o resto dela.
+    "jsx-a11y/no-noninteractive-tabindex": [
+      "error",
+      { "tags": [], "roles": ["tabpanel", "region"] }
+    ],
+
     // Plugin local (tools/oxlint/profills): padrões de carregamento medidos na auditoria.
     "profills/image-precisa-de-sizes": "error",
     "profills/image-com-caixa": "error",

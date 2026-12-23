@@ -56,30 +56,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Brain className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>
-                  Inteligência Artificial
-                </h3>
+                <p className='text-sm font-semibold'>Inteligência Artificial</p>
                 <p className='text-xs text-gray-600'>IA aplicada</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Factory className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Indústria 4.0</h3>
+                <p className='text-sm font-semibold'>Indústria 4.0</p>
                 <p className='text-xs text-gray-600'>Conectividade total</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Cpu className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Automação</h3>
+                <p className='text-sm font-semibold'>Automação</p>
                 <p className='text-xs text-gray-600'>Processos otimizados</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <TrendingUp className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Melhoria Contínua</h3>
+                <p className='text-sm font-semibold'>Melhoria Contínua</p>
                 <p className='text-xs text-gray-600'>Evolução constante</p>
               </div>
             </div>

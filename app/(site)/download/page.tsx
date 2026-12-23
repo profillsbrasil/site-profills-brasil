@@ -21,7 +21,7 @@ export const metadata: Metadata = metadataDaPagina(pagina);
 
 export default function DownloadPage() {
   return (
-    <main className='relative flex min-h-screen w-full items-center justify-center overflow-hidden'>
+    <div className='relative flex min-h-screen w-full items-center justify-center overflow-hidden'>
       <SchemaDaPagina {...pagina} />
       <Image
         src={fabricaBg}
@@ -40,6 +40,6 @@ export default function DownloadPage() {
         </Suspense>
         <CatalogForm />
       </div>
-    </main>
+    </div>
   );
 }

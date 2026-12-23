@@ -26,12 +26,14 @@ interface SpecificationModalProps {
   maquinaSlug: string;
   maquinaNome: string;
   triggerClassName?: string;
+  compacto?: boolean;
 }
 
 export default function SpecificationModal({
   maquinaSlug,
   maquinaNome,
-  triggerClassName
+  triggerClassName,
+  compacto = false
 }: SpecificationModalProps) {
   const [open, setOpen] = useState(false);
   const rascunho = useRef<Partial<SpecificationFormData>>({});
@@ -46,7 +48,12 @@ export default function SpecificationModal({
             'bg-accent hover:bg-accent/85 h-12 rounded-xs px-6 font-semibold text-white',
             triggerClassName
           )}>
-          Solicitar proposta técnica e comercial
+          <span>
+            Solicitar proposta{' '}
+            <span className={cn(compacto && 'max-lg:sr-only')}>
+              técnica e comercial
+            </span>
+          </span>
         </Button>
       </DialogTrigger>
       <DialogContent className='sm:max-w-[500px]'>

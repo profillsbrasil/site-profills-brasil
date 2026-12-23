@@ -54,30 +54,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <BarChart3 className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>
-                  Relatórios Inteligentes
-                </h3>
+                <p className='text-sm font-semibold'>Relatórios Inteligentes</p>
                 <p className='text-xs text-gray-600'>Fáceis de gerar</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Cloud className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Baseado em Nuvem</h3>
+                <p className='text-sm font-semibold'>Baseado em Nuvem</p>
                 <p className='text-xs text-gray-600'>Mobilidade total</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Users className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Integração Total</h3>
+                <p className='text-sm font-semibold'>Integração Total</p>
                 <p className='text-xs text-gray-600'>Gestão unificada</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <AlertTriangle className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Menos Erros</h3>
+                <p className='text-sm font-semibold'>Menos Erros</p>
                 <p className='text-xs text-gray-600'>Automação segura</p>
               </div>
             </div>

@@ -59,28 +59,28 @@ export default function Hero() {
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <BookOpen className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Cursos Online</h3>
+                <p className='text-sm font-semibold'>Cursos Online</p>
                 <p className='text-xs text-gray-600'>Educação à distância</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <GraduationCap className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Formação Técnica</h3>
+                <p className='text-sm font-semibold'>Formação Técnica</p>
                 <p className='text-xs text-gray-600'>Know-how especializado</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Users className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Impacto Social</h3>
+                <p className='text-sm font-semibold'>Impacto Social</p>
                 <p className='text-xs text-gray-600'>Juventude e baixa renda</p>
               </div>
             </div>
             <div className='group flex items-center gap-3 rounded-xs border border-gray-200 bg-white/80 p-4 shadow-xl backdrop-blur-md hover:shadow-md'>
               <Zap className='h-8 w-8 text-[#2d62ef] transition-all duration-300 group-hover:scale-105' />
               <div>
-                <h3 className='text-sm font-semibold'>Inovação</h3>
+                <p className='text-sm font-semibold'>Inovação</p>
                 <p className='text-xs text-gray-600'>Cenários futuros</p>
               </div>
             </div>
