@@ -20,7 +20,7 @@ tester.run('profills/sem-3d-direto', sem3dDiretoRule, {
     },
     {
       code: '<model-viewer src={src} />',
-      filename: '/repo/components/modelo3d/caixaHome3d.tsx'
+      filename: '/repo/components/modelo3d/optimizedEmbalagem3d.tsx'
     },
     {
       code: "import type { GlobeMethods } from 'react-globe.gl';",

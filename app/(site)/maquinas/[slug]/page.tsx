@@ -19,7 +19,6 @@ import { HeroDossie } from './_components/heroDossie';
 import { Relacionadas } from './_components/relacionadas';
 import SpecificationModal from './_components/specificationModal';
 import { SubNavMaquina } from './_components/subNavMaquina';
-import { VideoMaquina } from './_components/videoMaquina';
 import { VisaoGeral } from './_components/visaoGeral';
 
 interface MaquinaPageProps {
@@ -134,16 +133,8 @@ export default async function MaquinaPage({ params }: MaquinaPageProps) {
               mensagem={`Olá! Tenho interesse na ${maquina.nome}.`}
               className='text-muted-foreground hover:text-foreground inline-flex h-12 items-center rounded-xs border border-[rgba(148,178,235,0.4)] px-6 text-sm font-semibold transition-colors'
             />
-            {maquina.video && (
-              <a
-                href='#video'
-                className='text-accent px-2 py-2.5 text-sm font-mono'>
-                ▶ Ver máquina em operação
-              </a>
-            )}
           </HeroDossie>
           <VisaoGeral maquina={maquina} />
-          <VideoMaquina video={maquina.video} nome={maquina.nome} />
           {maquina.tipoPagina === 'engenharia' &&
             maquina.conteudoEngenharia && (
               <EscopoEngenharia conteudo={maquina.conteudoEngenharia} />

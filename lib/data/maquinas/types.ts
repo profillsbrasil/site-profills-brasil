@@ -56,7 +56,6 @@ export interface MaquinaCatalogo {
     embalagemClassName?: string;
   };
   embalagem3d?: Embalagem3d;
-  video?: { src: string; poster?: string; width: number; height: number };
   specsMaquina: EspecificacaoItem[];
   specsEmbalagem: EspecificacaoItem[];
   capacidadeMaxima?: number;
