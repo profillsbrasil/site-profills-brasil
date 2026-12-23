@@ -99,7 +99,9 @@ export default function HeroCarrossel() {
             <span className='h-0.5 w-[130px] overflow-hidden bg-[rgba(148,178,235,0.18)]'>
               <i
                 key={atual}
-                className='block h-full origin-left animate-[hero-track_7s_linear_1_forwards] bg-accent'
+                data-testid='barra-autoplay'
+                className='block h-full origin-left animate-[hero-track_linear_1_forwards] bg-accent'
+                style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
               />
             </span>
           )}

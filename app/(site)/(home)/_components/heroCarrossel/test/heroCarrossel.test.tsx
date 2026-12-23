@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import HeroCarrossel from '../heroCarrossel';
+import { AUTOPLAY_MS } from '../slideData';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const reducedMotionMock = vi.fn(() => false);
@@ -54,7 +55,7 @@ describe('HeroCarrossel', () => {
     expect(screen.getByAltText('Envasadora Linha TP')).toBeInTheDocument();
   });
 
-  it('seta próximo avança para o TC4s (h2, rota /maquinas/2, índice 02)', () => {
+  it('seta próximo avança para o TC4s (h2, rota da ficha, índice 02)', () => {
     render(<HeroCarrossel />);
     fireEvent.click(screen.getByRole('button', { name: 'Próximo slide' }));
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
@@ -62,7 +63,7 @@ describe('HeroCarrossel', () => {
     );
     expect(screen.getByRole('link', { name: /conhecer/i })).toHaveAttribute(
       'href',
-      '/maquinas/2'
+      '/maquinas/envasadora-saches-4-soldas-tc4s-1-via'
     );
     expect(screen.getByTestId('indice-atual')).toHaveTextContent('02');
     expect(screen.getByText('Stick · 1 a 4 vias')).toBeInTheDocument();
@@ -75,6 +76,13 @@ describe('HeroCarrossel', () => {
       'Alta velocidade para'
     );
     expect(screen.getByTestId('indice-atual')).toHaveTextContent('04');
+  });
+
+  it('a barra de progresso dura o tempo do autoplay', () => {
+    render(<HeroCarrossel />);
+    expect(screen.getByTestId('barra-autoplay').style.animationDuration).toBe(
+      `${AUTOPLAY_MS}ms`
+    );
   });
 
   it('autoplay avança sozinho após 7s', () => {

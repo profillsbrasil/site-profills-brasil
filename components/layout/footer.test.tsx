@@ -113,6 +113,11 @@ describe('Footer', () => {
     ).toHaveAttribute('href', '/politica-de-privacidade');
   });
 
+  it('mostra o logo da Pro-Fills Cartons sem link', () => {
+    renderFooter();
+    expect(screen.getByAltText('Pro-Fills Cartons').closest('a')).toBeNull();
+  });
+
   it('com Indicação troca só o card Vendas/Peças', () => {
     document.cookie = `profills_indicacao=${jwtFalso({
       codigo: 'MARIA-10',

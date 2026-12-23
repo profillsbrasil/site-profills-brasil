@@ -14,7 +14,7 @@ import { waLink } from '@/lib/utils/whatsapp';
 import logoProfills from '@/public/logo-branco.png';
 import logoProfillsCor from '@/public/logo.png';
 import logoCartonsEscuro from '@/public/profills-cartons-escuro.png';
-import logoCartoonsRanca from '@/public/profills-cartoons-ranca.png';
+import logoCartonsBranco from '@/public/profills-cartoons-ranca.png';
 
 import { GridPattern } from './gridPatternBg';
 import { NAVEGACAO } from './navegacao';
@@ -219,20 +219,17 @@ export default function Footer() {
               Política de Privacidade
             </Link>
           </div>
-          <Link
-            href='#'
-            aria-label='Conheça também: Profills Cartoons Branca'
-            className='group flex w-fit items-center gap-2.5'>
+          <div className='flex w-fit items-center gap-2.5'>
             <span className='text-[0.68rem] tracking-wider uppercase'>
               Conheça também
             </span>
             <Image
-              src={claro ? logoCartonsEscuro : logoCartoonsRanca}
-              alt='Profills Cartoons Ranca'
+              src={claro ? logoCartonsEscuro : logoCartonsBranco}
+              alt='Pro-Fills Cartons'
               sizes='119px'
-              className='h-7 w-auto transition duration-300 group-hover:brightness-110'
+              className='h-7 w-auto'
             />
-          </Link>
+          </div>
         </div>
       </div>
     </footer>

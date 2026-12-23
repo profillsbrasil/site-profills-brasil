@@ -3,15 +3,18 @@
 import { useContatoComercial } from './useContatoComercial';
 
 /**
- * "Falar com um especialista" das fichas de máquina. Client Component para
- * que a página (SSG) continue estática e só este link troque com a Indicação.
+ * Link para o WhatsApp comercial, com o rótulo "Falar com um especialista"
+ * quando não recebe outro. Client Component para que a página (SSG) continue
+ * estática e só este link troque com a Indicação.
  */
 export function BotaoEspecialista({
   mensagem,
-  className
+  className,
+  children = 'Falar com um especialista'
 }: {
   mensagem: string;
   className: string;
+  children?: React.ReactNode;
 }) {
   const comercial = useContatoComercial();
 
@@ -24,7 +27,7 @@ export function BotaoEspecialista({
         rel: 'noopener noreferrer'
       })}
       className={className}>
-      Falar com um especialista
+      {children}
     </a>
   );
 }

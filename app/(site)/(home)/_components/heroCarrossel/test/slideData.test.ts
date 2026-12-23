@@ -18,10 +18,14 @@ describe('SLIDES do hero-carrossel', () => {
   });
 
   it('cada slide aponta para a rota da sua máquina', () => {
-    expect(SLIDES[0].rota).toBe('/maquinas/1');
-    expect(SLIDES[1].rota).toBe('/maquinas/2');
-    expect(SLIDES[2].rota).toBe('/maquinas/9');
-    expect(SLIDES[3].rota).toBe('/maquinas/16');
+    expect(SLIDES[0].rota).toBe(
+      '/maquinas/envasadora-saches-liquidos-linha-tp'
+    );
+    expect(SLIDES[1].rota).toBe(
+      '/maquinas/envasadora-saches-4-soldas-tc4s-1-via'
+    );
+    expect(SLIDES[2].rota).toBe('/maquinas/envasadora-stick-tc3sc-1-a-4-vias');
+    expect(SLIDES[3].rota).toBe('/maquinas/envasadora-stand-up-pouch-speed');
   });
 
   it('títulos têm exatamente 2 linhas (quebra controlada)', () => {

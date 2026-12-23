@@ -26,7 +26,7 @@ describe('HeroSlideCopy', () => {
     expect(screen.getByText('3.000')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /conhecer/i })).toHaveAttribute(
       'href',
-      '/maquinas/1'
+      '/maquinas/envasadora-saches-liquidos-linha-tp'
     );
   });
 
@@ -57,7 +57,7 @@ describe('HeroSlideCopy', () => {
     expect(h1).toHaveTextContent('precisão e versatilidade');
     expect(screen.getByRole('link', { name: /conhecer/i })).toHaveAttribute(
       'href',
-      '/maquinas/1'
+      '/maquinas/envasadora-saches-liquidos-linha-tp'
     );
   });
 });

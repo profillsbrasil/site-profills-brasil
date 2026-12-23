@@ -1,7 +1,7 @@
 /**
  * Contatos padrão da Profills, por setor. Única origem do número e do e-mail
  * usados em UI, SEO e e-mails. Telefones só com dígitos e DDI (formato wa.me).
- * TODO: trocar Suporte e Compras quando o comercial confirmar os números.
+ * Suporte e Compras atendem no mesmo WhatsApp de Vendas; só o e-mail muda.
  */
 export const CONTATO_PADRAO = {
   vendas: {

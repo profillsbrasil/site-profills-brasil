@@ -13,6 +13,7 @@ import { type Destino, ehAtual } from '@/components/layout/navegacao';
  */
 export function LinkDaArvore({
   alvo,
+  children,
   ...resto
 }: { alvo: Destino } & Omit<ComponentProps<typeof Link>, 'href'>) {
   const pathname = usePathname();
@@ -22,7 +23,8 @@ export function LinkDaArvore({
       {...resto}
       href={alvo.href}
       data-nav={alvo.id}
-      aria-current={ehAtual(alvo, pathname) ? 'page' : undefined}
-    />
+      aria-current={ehAtual(alvo, pathname) ? 'page' : undefined}>
+      {children}
+    </Link>
   );
 }
