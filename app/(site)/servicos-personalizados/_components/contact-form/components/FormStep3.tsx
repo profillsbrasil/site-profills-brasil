@@ -141,7 +141,7 @@ export function FormStep3({ control, errors }: FormStep3Props) {
           )}
         </div>
 
-        <div className='w-full space-y-2 md:min-w-[450px]'>
+        <div className='w-full space-y-2'>
           <Label htmlFor='details'>Detalhes Adicionais</Label>
           <Controller
             name='details'

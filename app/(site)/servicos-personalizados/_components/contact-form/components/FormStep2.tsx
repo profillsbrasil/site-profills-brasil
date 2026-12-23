@@ -41,7 +41,7 @@ export function FormStep2({ control, errors }: FormStep2Props) {
         </p>
       </div>
 
-      <div className='z-10 w-full space-y-4 md:min-w-[450px]'>
+      <div className='z-10 w-full space-y-4'>
         <div className='z-10 space-y-2'>
           <Label htmlFor='street'>Rua/Logradouro</Label>
           <Controller
