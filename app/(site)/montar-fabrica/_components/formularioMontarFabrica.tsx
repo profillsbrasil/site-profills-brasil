@@ -36,7 +36,14 @@ export default function FormularioMontarFabrica() {
     reset,
     control
   } = useForm<MonteFabricaFormData>({
-    resolver: zodResolver(monteFabricaFormSchema)
+    resolver: zodResolver(monteFabricaFormSchema),
+    defaultValues: {
+      nome: '',
+      email: '',
+      telefone: '',
+      empresa: '',
+      mensagem: ''
+    }
   });
 
   const onSubmit = async (data: MonteFabricaFormData) => {
