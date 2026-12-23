@@ -206,6 +206,48 @@ describe('usePlaca: hover na hora', () => {
     );
   });
 
+  it('sair pelo topo da janela e voltar por outro gatilho troca na hora', () => {
+    vi.useFakeTimers();
+    render(<Banco />);
+    abrirPorHover('maquinas');
+    mover(screen.getByText('maquinas'), 100, 20);
+
+    fireEvent.pointerLeave(screen.getByTestId('raiz'), MOUSE);
+    passar(PARADO_MS + 10);
+    mover(screen.getByText('servicos'), 300, 60);
+
+    expect(screen.getByText('servicos')).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
+  });
+
+  it('com o menu aberto pelo teclado, o primeiro movimento sobre outro gatilho troca na hora', () => {
+    vi.useFakeTimers();
+    render(<Banco />);
+    fireEvent.keyDown(screen.getByText('maquinas'), { key: 'ArrowDown' });
+
+    mover(screen.getByText('servicos'), 300);
+
+    expect(screen.getByText('servicos')).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
+  });
+
+  it('depois de a rolagem pôr outro gatilho sob o ponteiro, andar de lado troca na hora', () => {
+    vi.useFakeTimers();
+    render(<Banco />);
+    abrirPorHover('maquinas');
+
+    const servicos = screen.getByText('servicos');
+
+    mover(servicos, 100);
+    mover(servicos, 130);
+
+    expect(servicos).toHaveAttribute('aria-expanded', 'true');
+  });
+
   it('andar de lado para outro gatilho troca na hora', () => {
     vi.useFakeTimers();
     render(<Banco />);

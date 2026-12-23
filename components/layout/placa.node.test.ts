@@ -3,6 +3,7 @@ import {
   type EventoPlaca,
   PARADO_MS,
   PLACA_INICIAL,
+  RASTRO_MAX,
   ehMovimentoReal,
   estenderRastro,
   menuVisivel,
@@ -592,6 +593,17 @@ describe('placa: rumo à gaveta', () => {
 
     expect(rastro.length).toBeLessThan(20);
     expect(rastro.at(-1)?.x).toBe(500);
+  });
+
+  it('tremer 10 s sem parar não faz o rastro crescer sem fim', () => {
+    let rastro: ReturnType<typeof estenderRastro> = [];
+
+    for (let i = 0; i < 625; i++) {
+      rastro = estenderRastro(rastro, { x: 100 + (i % 7), y: 44, t: i * 16 });
+    }
+
+    expect(rastro).toHaveLength(RASTRO_MAX);
+    expect(rastro.at(-1)?.t).toBe(624 * 16);
   });
 
   it('sem rastro não é rumo', () => {
