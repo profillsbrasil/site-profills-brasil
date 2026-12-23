@@ -47,3 +47,22 @@ describe('gerarSlug', () => {
     }
   });
 });
+
+describe('PADRAO_SLUG', () => {
+  it('recusa caminho, barra, maiúscula e hífen solto', () => {
+    for (const slug of [
+      '..',
+      '../x',
+      'a/b',
+      'a\\b',
+      'Post',
+      '-a',
+      'a-',
+      'a--b',
+      '',
+      'a.json'
+    ]) {
+      expect(slug).not.toMatch(PADRAO_SLUG);
+    }
+  });
+});
